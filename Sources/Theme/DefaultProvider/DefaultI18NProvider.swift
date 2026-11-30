@@ -1,5 +1,5 @@
 //
-//  I18NManager.swift
+//  DefaultI18NProvider.swift
 //  DTBKit
 //
 //  Created by moonShadow on 2025/9/26
@@ -11,7 +11,7 @@
 
 import UIKit
 
-extension DTB.I18NManager: DTB.Providers.StringProvider {
+extension DTB.DefaultI18NProvider: DTB.Providers.StringProvider {
 
     @inline(__always)
     public func create(_ param: Any?) -> String {
@@ -26,7 +26,7 @@ extension DTB.I18NManager: DTB.Providers.StringProvider {
 
 extension DTB {
 
-    final class I18NManager {
+    final class DefaultI18NProvider {
 
         init() {}
 

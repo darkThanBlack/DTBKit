@@ -12,7 +12,7 @@
 import UIKit
 
 /// 默认 ColorProvider 实现
-extension DTB.ColorManager: DTB.Providers.ColorProvider {
+extension DTB.DefaultColorProvider: DTB.Providers.ColorProvider {
     
     /// 实现 ColorProvider 协议
     @inline(__always)
@@ -35,7 +35,7 @@ extension DTB {
     /// 颜色管理器
     ///
     /// 对应 "colors.json" 文件
-    final class ColorManager {
+    final class DefaultColorProvider {
         
         init() {}
         

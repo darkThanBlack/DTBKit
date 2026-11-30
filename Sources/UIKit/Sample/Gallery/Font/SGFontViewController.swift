@@ -39,7 +39,7 @@ extension DTB {
         }
 
         private func reload() {
-            names = DTB.FontManager.shared.customFontNames.sorted()
+            names = DTB.ThemeManager.shared.customFontNames.sorted()
             tableView.reloadData()
         }
 

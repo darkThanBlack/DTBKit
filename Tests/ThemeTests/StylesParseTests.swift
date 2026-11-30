@@ -135,8 +135,8 @@ final class StylesParseTests: XCTestCase {
         XCTAssertNotNil(style)
     }
 
-    func testFontManagerParsesDict() {
-        let font = DTB.FontManager.shared.create(["size": 15, "weight": "medium"])
+    func testFontProviderParsesDict() {
+        let font = DTB.DefaultFontProvider().create(["size": 15, "weight": "medium"])
         XCTAssertNotNil(font)
         XCTAssertEqual(font?.pointSize, 15)
     }
