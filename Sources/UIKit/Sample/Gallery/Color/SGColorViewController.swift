@@ -14,7 +14,7 @@ import UIKit
 
 extension DTB {
 
-    /// 叶子 item VC：渲染主题色板（直接读 `ColorManager.mapper` 的解析结果）。
+    /// 叶子 item VC：渲染主题色板（直接读 `ThemeManager.colorMapper` 的解析结果）。
     final class SGColorViewController: DTB.BaseViewController {
 
         private var keys: [String] = []
@@ -50,23 +50,14 @@ extension DTB {
         // MARK: - Data
 
         private func reload() {
-            keys = DTB.ColorManager.shared.mapper.keys.sorted()
+            keys = DTB.ThemeManager.shared.colorMapper.keys.sorted()
             tableView.reloadData()
             refreshHeader()
         }
 
         /// 高亮当前 mode 对应的列。
         private func refreshHeader() {
-            let index: Int? = {
-                switch DTB.ColorManager.shared.currentMode ?? .followSystem {
-                case .light:    return 0
-                case .dark:     return 1
-                case .autoDark: return 2
-                case .followSystem:
-                    return DTB.ColorManager.systemColorStyle() == "dark" ? 1 : 0
-                case .custom:   return nil
-                }
-            }()
+            let index: Int? = DTB.ThemeManager.shared.context.colorMode.key == "dark" ? 1 : 0
             for (i, label) in headerLabels.enumerated() {
                 let active = (i == index)
                 label.textColor = active ? DTB.SampleDepends.themeColor() : DTB.SampleDepends.text2Color()
@@ -105,7 +96,7 @@ extension DTB.SGColorViewController: UITableViewDataSource, UITableViewDelegate 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell: DTB.SGColorCell = tableView.dtb.dequeueReusableCellEnsured(indexPath)
         let key = keys[indexPath.row]
-        let dict = DTB.ColorManager.shared.mapper[key] ?? [:]
+        let dict = DTB.ThemeManager.shared.colorMapper[key] ?? [:]
         let light = dict["light"] ?? .clear
         let dark = dict["dark"]
         let autoDark = light.dtb.luminanceInvertedColor()

@@ -20,7 +20,7 @@ extension DTB {
         /// 条目：只存数据
         private struct Item {
             
-            /// 与 ``DTB.ColorManager/Mode`` 对应；nil = follow system
+            /// 与 ``DTB.ColorMode`` 对应；nil = follow system
             let key: String?
             
             let title: String
@@ -48,12 +48,6 @@ extension DTB {
                 key: "dark",
                 title: .dtb.create("dtb.deep.color.dark"),
                 detail: .dtb.create("dtb.deep.color.dark.desc"),
-                cardStyle: "dtb.card_mid"
-            ),
-            Item(
-                key: "auto_dark",
-                title: .dtb.create("dtb.deep.color.dark.auto"),
-                detail: .dtb.create("dtb.deep.color.dark.auto.desc"),
                 cardStyle: "dtb.card_bottom"
             ),
         ]
@@ -102,18 +96,16 @@ extension DTB {
             }
         }
         
-        /// 当前选中项（跟随 ``DTB.ColorManager`` 的实际状态）
+        /// 当前选中项（跟随 ``DTB.ThemeManager`` 的实际状态）
         private func refreshSelection() {
             let selected: Int = {
-                switch DTB.ColorManager.shared.currentMode ?? .followSystem {
-                case .followSystem, .custom:
+                switch DTB.ThemeManager.shared.context.colorMode {
+                case .followSystem:
                     return 0
                 case .light:
                     return 1
                 case .dark:
                     return 2
-                case .autoDark:
-                    return 3
                 }
             }()
             
@@ -133,13 +125,11 @@ extension DTB {
             alert.addAction(UIAlertAction(title: .dtb.create("dtb.common.ensure"), style: .default, handler: { _ in
                 switch item.key {
                 case "light":
-                    DTB.ColorManager.shared.update(mode: .light)
+                    DTB.ThemeManager.shared.update(colorMode: .light)
                 case "dark":
-                    DTB.ColorManager.shared.update(mode: .dark)
-                case "auto_dark":
-                    DTB.ColorManager.shared.update(mode: .autoDark)
+                    DTB.ThemeManager.shared.update(colorMode: .dark)
                 default:
-                    DTB.ColorManager.shared.update(mode: .followSystem)
+                    DTB.ThemeManager.shared.update(colorMode: .followSystem)
                 }
                 NotificationCenter.default.post(name: DTB.Notifications.appNeedRestart, object: nil)
             }))
