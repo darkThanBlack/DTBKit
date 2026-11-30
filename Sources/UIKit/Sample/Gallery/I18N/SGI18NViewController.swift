@@ -14,7 +14,6 @@ import UIKit
 
 extension DTB {
 
-    /// 叶子 item VC：展示 `string_zh.json` 解析后的文案（读 `I18NManager.mapper`）。
     final class SGI18NViewController: DTB.BaseViewController {
 
         private var keys: [String] = []
@@ -32,44 +31,47 @@ extension DTB {
         }
 
         private func loadViews(in box: UIView) {
-            box.addSubview(headerLabel)
+            box.addSubview(headerStack)
             box.addSubview(tableView)
 
-            headerLabel.snp.makeConstraints { make in
+            headerStack.snp.makeConstraints { make in
                 make.top.equalToSuperview()
-                // 与 value 列左缘对齐（16 边距 + key 列宽 + 12 间距）
                 make.leading.equalToSuperview().inset(16 + SGI18NCell.keyWidth + 12)
                 make.trailing.equalToSuperview().inset(16)
                 make.height.equalTo(36)
             }
             tableView.snp.makeConstraints { make in
-                make.top.equalTo(headerLabel.snp.bottom)
+                make.top.equalTo(headerStack.snp.bottom)
                 make.left.right.bottom.equalToSuperview()
             }
         }
 
         private func reload() {
-            keys = DTB.I18NManager.shared.mapper.keys.sorted()
+            keys = DTB.ThemeManager.shared.stringMapper.keys.sorted()
             refreshHeader()
             tableView.reloadData()
         }
 
-        /// 表头：只展示当前语言 key（内存里只有单语言，故单列，区别于 color 的 mode 多列）。
         private func refreshHeader() {
-            headerLabel.text = {
-                if let key = DTB.I18NManager.shared.currentKey, !key.isEmpty {
-                    return key
-                }
-                return DTB.I18NManager.shared.systemLanguageCode() ?? "?"
-            }()
+            let current = DTB.ThemeManager.shared.context.language.key
+            for label in headerLabels {
+                let active = label.text == current
+                label.textColor = active ? DTB.SampleDepends.themeColor() : DTB.SampleDepends.text2Color()
+                label.font = UIFont.systemFont(ofSize: 12, weight: active ? .bold : .medium)
+            }
         }
 
-        private lazy var headerLabel: UILabel = {
+        private lazy var headerLabels: [UILabel] = DTB.LanguageMode.supported.map { mode in
             let lb = UILabel()
+            lb.text = mode.rawValue
+            lb.textAlignment = .center
             lb.font = UIFont.systemFont(ofSize: 12, weight: .medium)
-            lb.textColor = DTB.SampleDepends.themeColor()
+            lb.textColor = DTB.SampleDepends.text2Color()
             return lb
-        }()
+        }
+
+        private lazy var headerStack = UIStackView(arrangedSubviews: headerLabels)
+            .dtb.axis(.horizontal).distribution(.fillEqually).spacing(8).value
 
         private lazy var tableView: UITableView = {
             let tv = UITableView.dtb.plain(self, cells: [DTB.SGI18NCell.self])
@@ -89,7 +91,7 @@ extension DTB.SGI18NViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell: DTB.SGI18NCell = tableView.dtb.dequeueReusableCellEnsured(indexPath)
         let key = keys[indexPath.row]
-        cell.config(key: key, value: DTB.I18NManager.shared.mapper[key] ?? "")
+        cell.config(key: key, values: DTB.ThemeManager.shared.stringMapper[key] ?? [:])
         return cell
     }
 }

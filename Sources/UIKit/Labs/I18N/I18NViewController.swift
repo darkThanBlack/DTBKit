@@ -20,8 +20,7 @@ extension DTB {
         /// 条目：只存数据
         private struct Item {
             
-            /// 与 ``DTB.I18NManager/currentKey`` 对应；nil = follow system
-            let key: String?
+            let mode: DTB.LanguageMode
             
             let title: String
             
@@ -31,17 +30,17 @@ extension DTB {
         
         private let items: [Item] = [
             Item(
-                key: nil,
+                mode: .followSystem,
                 title: .dtb.create("dtb.deep.follow_system"),
                 cardStyle: "dtb.card_top"
             ),
             Item(
-                key: "en",
+                mode: .en,
                 title: "English",
                 cardStyle: "dtb.card_mid"
             ),
             Item(
-                key: "zh",
+                mode: .zh,
                 title: "简体中文",
                 cardStyle: "dtb.card_bottom"
             ),
@@ -91,10 +90,10 @@ extension DTB {
             }
         }
         
-        /// 当前选中项（跟随 ``DTB.I18NManager`` 的实际状态）
+        /// 当前选中项（跟随 ``DTB.ThemeManager`` 的实际状态）
         private func refreshSelection() {
-            let current = DTB.I18NManager.shared.currentKey
-            let selected = items.firstIndex(where: { $0.key == current }) ?? 0
+            let current = DTB.ThemeManager.shared.context.language
+            let selected = items.firstIndex(where: { $0.mode == current }) ?? 0
             
             rows.enumerated().forEach { index, row in
                 guard let item = items.dtb[index] else { return }
@@ -108,33 +107,33 @@ extension DTB {
             guard let item = items.dtb[sender.view?.tag] else { return }
             
             let title: String = {
-                switch item.key {
-                case "en":  return "Hint"
-                case "zh":  return "提示"
+                switch item.mode {
+                case .en:   return "Hint"
+                case .zh:   return "提示"
                 default:    return .dtb.create("dtb.common.hint")
                 }
             }()
             
             let message: String = {
-                switch item.key {
-                case "en":  return "Switching languages requires restarting APP. Continue?"
-                case "zh":  return "切换语言需要重启 APP，是否继续？"
+                switch item.mode {
+                case .en:   return "Switching languages requires restarting APP. Continue?"
+                case .zh:   return "切换语言需要重启 APP，是否继续？"
                 default:    return .dtb.create("dtb.deep.i18n.ensure")
                 }
             }()
             
             let cancel: String = {
-                switch item.key {
-                case "en":  return "Cancel"
-                case "zh":  return "取消"
+                switch item.mode {
+                case .en:   return "Cancel"
+                case .zh:   return "取消"
                 default:    return .dtb.create("dtb.common.cancel")
                 }
             }()
             
             let ensure: String = {
-                switch item.key {
-                case "en":  return "Ensure"
-                case "zh":  return "确定"
+                switch item.mode {
+                case .en:   return "Ensure"
+                case .zh:   return "确定"
                 default:    return .dtb.create("dtb.common.ensure")
                 }
             }()
@@ -142,7 +141,7 @@ extension DTB {
             let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
             alert.addAction(UIAlertAction(title: cancel, style: .default))
             alert.addAction(UIAlertAction(title: ensure, style: .default, handler: { _ in
-                DTB.I18NManager.shared.update(key: item.key)
+                DTB.ThemeManager.shared.update(language: item.mode)
                 NotificationCenter.default.post(name: DTB.Notifications.appNeedRestart, object: nil)
             }))
             present(alert, animated: true)

@@ -27,12 +27,11 @@ extension DTB {
                let ctx = try? JSONDecoder().decode(DTB.ThemeContext.self, from: data) {
                 context = ctx
             }
-            if DTB.Providers.get(DTB.Providers.colorKey) == nil {
-                DTB.Providers.register(color, key: DTB.Providers.colorKey)
-            }
         }
         
         private let color = ColorManager()
+        
+        private let i18n = I18NManager()
         
         /// 有序 bundle 链：头部优先（后覆盖），业务自己的 bundle 放前面，默认主题包放后面。
         ///
@@ -44,9 +43,17 @@ extension DTB {
         public var colorMapper: [String: [String: UIColor]] {
             return color.mapper
         }
+        
+        public var stringMapper: [String: [String: String]] {
+            return i18n.mapper
+        }
 
         public func setup(bundles: [Bundle] = []) {
             self.bundles = bundles.isEmpty ? [.main] : bundles
+            
+            DTB.Providers.register(color, key: DTB.Providers.colorKey)
+            DTB.Providers.register(i18n, key: DTB.Providers.stringKey)
+            reloadData()
         }
         
         public func updateContext(_ context: DTB.ThemeContext) {
@@ -61,6 +68,12 @@ extension DTB {
             reloadData()
         }
         
+        public func update(language: DTB.LanguageMode) {
+            context.language = language
+            saveContext()
+            i18n.reload(language: language)
+        }
+        
         private func saveContext() {
             guard let data = try? JSONEncoder().encode(context) else { return }
             UserDefaults.standard.set(data, forKey: contextKey.key_)
@@ -71,7 +84,7 @@ extension DTB {
             // 颜色
             color.reload(mode: context.colorMode)
             // 国际化字符串
-            DTB.I18NManager.shared.reloadData()
+            i18n.reload(language: context.language)
             // 字体
             DTB.FontManager.shared.loadCustomFonts()
             // Styles 里的具体字段解析依赖于前面的 provider

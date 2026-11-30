@@ -121,7 +121,6 @@ extension DTB {
             // --- Provider 注册示例 ---
             
             // UI Style 最优先，其他控件可能依赖于它们
-            DTB.Providers.register(DTB.I18NManager.shared, key: DTB.Providers.stringKey)
             DTB.Providers.register(DTB.FontManager.shared, key: DTB.Providers.fontKey)
             DTB.Providers.register(DTB.DefaultStylesProvider.shared, key: DTB.Providers.stylesKey)
             

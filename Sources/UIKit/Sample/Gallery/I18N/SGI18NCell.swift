@@ -14,15 +14,15 @@ import UIKit
 
 extension DTB {
 
-    /// 国际化 cell：左 key + 右 value，对标 `SGColorCell` 的左右布局。
     final class SGI18NCell: DTB.BaseTableViewCell {
 
-        /// key 列固定宽，value 列填剩余，与表头对齐。
-        static let keyWidth: CGFloat = 140
+        static let keyWidth: CGFloat = 120
 
-        func config(key: String, value: String) {
+        func config(key: String, values: [String: String]) {
             keyLabel.text = key
-            valueLabel.text = value
+            valueLabels.enumerated().forEach { index, label in
+                label.text = values[DTB.LanguageMode.supported[index].rawValue] ?? ""
+            }
         }
 
         override init(style: UITableViewCell.CellStyle, reuseIdentifier: String?) {
@@ -44,8 +44,13 @@ extension DTB {
             }
         }
 
-        private lazy var contentStack = UIStackView(arrangedSubviews: [keyLabel, valueLabel])
+        private lazy var contentStack = UIStackView(arrangedSubviews: [keyLabel, valueStack])
             .dtb.axis(.horizontal).alignment(.top).spacing(12).value
+
+        private lazy var valueStack = UIStackView(arrangedSubviews: valueLabels)
+            .dtb.axis(.horizontal).distribution(.fillEqually).spacing(8).value
+
+        private lazy var valueLabels: [UILabel] = DTB.LanguageMode.supported.map { _ in makeValueLabel() }
 
         private lazy var keyLabel: UILabel = {
             let lb = UILabel()
@@ -55,12 +60,12 @@ extension DTB {
             return lb
         }()
 
-        private lazy var valueLabel: UILabel = {
+        private func makeValueLabel() -> UILabel {
             let lb = UILabel()
             lb.font = UIFont.systemFont(ofSize: 15, weight: .regular)
             lb.textColor = DTB.SampleDepends.textColor()
             lb.numberOfLines = 0
             return lb
-        }()
+        }
     }
 }

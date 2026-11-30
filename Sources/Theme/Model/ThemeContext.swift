@@ -17,8 +17,21 @@ extension DTB {
 
         public var colorMode: ColorMode
 
-        public init(colorMode: ColorMode = .followSystem) {
+        public var language: LanguageMode
+
+        public init(colorMode: ColorMode = .followSystem, language: LanguageMode = .followSystem) {
             self.colorMode = colorMode
+            self.language = language
+        }
+
+        private enum CodingKeys: String, CodingKey {
+            case colorMode, language
+        }
+
+        public init(from decoder: Decoder) throws {
+            let container = try decoder.container(keyedBy: CodingKeys.self)
+            colorMode = try container.decodeIfPresent(ColorMode.self, forKey: .colorMode) ?? .followSystem
+            language = try container.decodeIfPresent(LanguageMode.self, forKey: .language) ?? .followSystem
         }
     }
 }
