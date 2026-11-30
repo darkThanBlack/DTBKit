@@ -16,14 +16,6 @@ extension DTB {
     
     public struct TextStyle {
         
-        /// Convert to attr
-        public var attr: [NSAttributedString.Key : Any] {
-            return [
-                .font: UIFont.dtb.create(font),
-                .foregroundColor: textColor
-            ]
-        }
-        
         public var font: UIFont?
         
         public var textColor: UIColor?
