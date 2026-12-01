@@ -12,7 +12,8 @@
 import UIKit
 
 extension DTB {
-
+    
+    ///
     @frozen
     public enum ColorMode: String, CaseIterable, Codable {
 

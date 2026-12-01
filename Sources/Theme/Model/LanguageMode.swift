@@ -12,8 +12,8 @@
 import UIKit
 
 extension DTB {
-
-    /// 语言模式
+    
+    ///
     @frozen
     public enum LanguageMode: String, CaseIterable, Codable {
 
@@ -32,7 +32,7 @@ extension DTB {
             return result
         }
 
-        /// 从后往前拆分，避免单独解出 "US"
+        /// e.g: "zh-Hans-US" => ["zh-Hans-US","zh-Hans", "zh"]; separator:  bcp47 == "-", icu / cldr == "_", Locale.IdentifierType
         private func systemLanguageKey() -> String? {
             for code in Self.systemLanguageCodes() {
                 let prefix = code.split(whereSeparator: { $0 == "-" || $0 == "_" }).first.map(String.init) ?? code

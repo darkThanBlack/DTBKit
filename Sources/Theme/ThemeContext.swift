@@ -12,7 +12,8 @@
 import Foundation
 
 extension DTB {
-
+    
+    ///
     public struct ThemeContext: Codable {
 
         public var colorMode: ColorMode

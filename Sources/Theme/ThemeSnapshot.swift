@@ -13,7 +13,7 @@ import UIKit
 
 extension DTB {
 
-    /// 主题解析结果的调试快照
+    /// 
     struct ThemeSnapshot {
 
         let colors: [String: [String: UIColor]]
