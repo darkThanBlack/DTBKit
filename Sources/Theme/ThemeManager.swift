@@ -68,6 +68,10 @@ extension DTB {
             DTB.Providers.register(font, key: DTB.Providers.fontKey)
             DTB.Providers.register(styles, key: DTB.Providers.stylesKey)
             
+            if DTB.Providers.get(DTB.Providers.localImageKey) == nil {
+                DTB.Providers.register(DTB.DefaultLocalImageProvider(), key: DTB.Providers.localImageKey)
+            }
+            
             font.reload()
             
             reloadData()

@@ -129,8 +129,6 @@ extension DTB {
             // 确保 topMost 方法无误，最稳妥的方法就是直接传入 window 实例
             DTB.Providers.register(DTB.DefaultWindowProvider(window), key: DTB.Providers.windowKey)
             
-            // UIImage
-            DTB.Providers.register(DTB.DefaultLocalImageProvider(), key: DTB.Providers.localImageKey)
             // 选型上互斥的三方库
 #if canImport(Kingfisher)
             DTB.Providers.register(DTB.KFRemoteImageProvider(), key: DTB.Providers.remoteImageKey)
@@ -165,8 +163,6 @@ extension DTB {
             case .sport:
                 DTB.ThemeManager.shared.setup(bundles: [.dtb.create("DTBKitSportTheme")].compactMap({ $0 }))
             }
-            
-            DTB.ThemeManager.shared.reloadData()
         }
         
         /// 通过摧毁和重建 rootViewController 来实现
