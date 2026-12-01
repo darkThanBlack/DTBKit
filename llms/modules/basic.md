@@ -109,20 +109,18 @@ UserDefaults.dtb.isVaild(key)           // → Bool
 ```swift
 // 静态扩展
 Bundle.dtb.allBundleUrls()              // → [URL]（搜索 app 内所有 bundle）
-Bundle.dtb.create(SomeClass.self)       // → Bundle?（通过 Class 创建）
-Bundle.dtb.create(bundleURL)            // → Bundle?（通过 URL 创建）
-Bundle.dtb.create("bundleName")         // → Bundle?（通过名称搜索）
+Bundle.dtb(SomeClass.self)       // → Bundle?（通过 Class 创建）
+Bundle.dtb(bundleURL)            // → Bundle?（通过 URL 创建）
+Bundle.dtb("bundleName")         // → Bundle?（通过名称搜索）
 ```
 
 ### Error — NSError 创建
 
 ```swift
-// 静态扩展
-NSError.dtb.create("网络错误")          // → NSError（localizedDescription = message）
-NSError.dtb.create("网络错误", code: 404) // 自定义错误码
-NSError.dtb.empty("optionalName")       // → NSError（"xxx is nil" 格式）
-NSError.dtb.ignore()                    // → NSError（空描述，code: 0）
-NSError.dtb.reason("原因")              // → NSError
+NSError.dtb("网络错误")            // → NSError（localizedDescription = message）
+NSError.dtb("网络错误", code: 404) // 自定义错误码
+NSError.dtb(nil)                   // → NSError（description = " is nil"）
+NSError.dtb.ignore()               // → NSError（空描述，code: 0）
 ```
 
 ### NSRange

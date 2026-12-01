@@ -115,7 +115,7 @@ extension DTB {
             let lb = UILabel()
             lb.numberOfLines = 0
             lb.font = UIFont.systemFont(ofSize: 17.0, weight: .regular)
-            lb.textColor = UIColor.dtb.create("dtb.text")
+            lb.textColor = UIColor.dtb("dtb.text")
             return lb
         }()
         
@@ -124,14 +124,14 @@ extension DTB {
             let lb = UILabel()
             lb.numberOfLines = 0
             lb.font = UIFont.systemFont(ofSize: 13.0, weight: .regular)
-            lb.textColor = UIColor.dtb.create("dtb.text2")
+            lb.textColor = UIColor.dtb("dtb.text2")
             return lb
         }()
         
         private lazy var rightImageView: UIImageView = {
             let iv = UIImageView()
             iv.contentMode = .scaleAspectFit
-            iv.tintColor = UIColor.dtb.create("dtb.arrow")
+            iv.tintColor = UIColor.dtb("dtb.arrow")
             iv.image = UIImage.dtb.local("chevron.right")
             return iv
         }()

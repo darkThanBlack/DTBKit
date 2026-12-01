@@ -132,7 +132,7 @@ extension DTB {
             } else {
                 button.setTitle(action.title, for: .normal)
                 button.setFont(UIFont.systemFont(ofSize: 17, weight: .regular))
-                button.setTextColor(.dtb.create("dtb.theme"), for: .normal)
+                button.setTextColor(.dtb("dtb.theme"), for: .normal)
             }
             button.addTarget(self, action: #selector(actionTapped(_:)), for: .touchUpInside)
             button.snp.makeConstraints { make in
@@ -162,7 +162,7 @@ extension DTB {
             let container = DTB.Container(
                 child: stack,
                 style: DTB.ContainerStyle(
-                    backgroundColor: .dtb.create("dtb.bg2"),
+                    backgroundColor: .dtb("dtb.bg2"),
                     shape: DTB.ShapeStyle(corners: [.allCorners], radius: .fixed(14.0))
                 )
             )
@@ -182,7 +182,7 @@ extension DTB {
             let label = DTB.Label()
             label.updateUI(DTB.LabelStyle(
                 contentEdgeInsets: UIEdgeInsets(top: 20, left: 16, bottom: 0, right: 16),
-                textColor: .dtb.create("dtb.text"),
+                textColor: .dtb("dtb.text"),
                 font: UIFont.systemFont(ofSize: 17, weight: .semibold),
                 numberOfLines: 0,
                 textAlignment: .center
@@ -195,7 +195,7 @@ extension DTB {
             let label = DTB.Label()
             label.updateUI(DTB.LabelStyle(
                 contentEdgeInsets: UIEdgeInsets(top: 8, left: 16, bottom: 20, right: 16),
-                textColor: .dtb.create("dtb.text2"),
+                textColor: .dtb("dtb.text2"),
                 font: UIFont.systemFont(ofSize: 13, weight: .regular),
                 numberOfLines: 0,
                 textAlignment: .center
@@ -206,7 +206,7 @@ extension DTB {
 
         private lazy var separator: UIView = {
             let v = UIView()
-            v.backgroundColor = .dtb.create("dtb.border")
+            v.backgroundColor = .dtb("dtb.border")
             v.snp.makeConstraints { make in
                 make.height.equalTo(0.5)
             }

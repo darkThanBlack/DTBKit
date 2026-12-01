@@ -37,12 +37,14 @@
 
 适用于 `Type.dtb(...)` 这类匿名构造入口（`DTB.StaticWrapper` + `callAsFunction`），以及所有同名重载。
 
-### `callAsFunction` 作为构造入口
+### `callAsFunction` 作为取值入口
 
 - `Type.dtb` 本身是 `DTB.StaticWrapper<Type>` 实例，实现 `callAsFunction` 后可直接调用：`UIEdgeInsets.dtb(all: 8)`
-- 只在「用参数构造一个值」时使用；「按 key / 路径查找资源」保留语义名：
-  - `UIColor.dtb.create("dtb.bg")`、`UIColor.dtb.hex("#FF0000")` —— 同为 String 入参、语义不同，不能匿名
-  - `Bundle.dtb.create(...)` —— 是查找，不是构造
+- `.dtb(...)` 统一表示「从 dtb 命名空间取一个值」，构造与按 key / 路径查找都用它：
+  - `UIColor.dtb("dtb.bg")` 查主题 key；`UIColor.dtb.hex("#FF0000")` 仍走语义名，字面量色值不匿名
+  - `Bundle.dtb(SomeClass.self)` / `Bundle.dtb("name")`
+- 调用语法只匹配 `callAsFunction`，不会回落到同名具名方法（`hex` 等不受影响）
+- Provider 协议实现层（`ColorProvider.create` / `FontProvider.create` / `StringProvider.create` / `LocalImageProvider.create` / `StylesProvider.create*Style`）不是 `StaticWrapper` 入口，保持 `create` 命名
 - 标签原样保留，`callAsFunction` 只省掉方法名，不改变重载区分方式
 
 ### 重载约束
@@ -59,7 +61,7 @@
 
 ### 适用文件
 
-`Sources/Basic/Factory/` 下五个工厂（`UIEdgeInsets` / `CGSize` / `CGRect` / `NSRange` / `Date`）全部以 `callAsFunction` 提供；其他模块新增工厂遵循同一组约束。
+`Sources/Basic/Factory/` 下六个工厂（`UIEdgeInsets` / `CGSize` / `CGRect` / `NSRange` / `Date` / `NSError`）全部以 `callAsFunction` 提供；`NSDecimalNumber.dtb(_:)`、`UIFont.dtb(size:weight:name:)`、`UIFont.Weight.dtb(_:)` 同为构造入口，遵循同一组约束。查找型入口（`UIColor` / `String` / `UIFont` / `UIImage` / `Bundle`）同样以 `callAsFunction` 提供；Provider 协议实现层的 `create*` 保持不变。
 
 
 ## 进行中的组件设计
@@ -83,7 +85,7 @@
   - 是否重新触发 VC 生命周期：`addChild` 在 `pageFor` 首次走一次，`didMove(toParent:)` 延迟到 `willShowPageAt` 用 `movedIndexes`（index 为 key）保证只触发一次——`movedIndexes` 有「泄露实现细节 + index 随 `childPages` 变化错位」两个问题，应改为按 child VC 身份记录，或直接理顺 reload 时是否需重新 `addChild`。
 
 ### Sample 画廊
-- **颜色收束**：Sample 内部颜色一律经 `DTB.SampleDepends` 写死 HEX（`UIColor.dtb.hex("…")`），不走 `.dtb.create`——画廊自身 UI 不随当前 mode 变化；值对应 `SportTheme/colors.json` 的 light 值。
+- **颜色收束**：Sample 内部颜色一律经 `DTB.SampleDepends` 写死 HEX（`UIColor.dtb.hex("…")`），不走 `.dtb(...)`——画廊自身 UI 不随当前 mode 变化；值对应 `SportTheme/colors.json` 的 light 值。
 - **目录**：`Sources/UIKit/Sample/Gallery/` 下按 json/资源拆子文件夹，每个 SG VC 展示一类资源：`Button` / `Label` / `Color` / `I18N` / `Font` / `Shape` / `Gradient` / `Container` / `Text`。
 - **组件 demo 页**：`SGGridViewController`（Grid）/ `SGFlowViewController`（Flow）已从 Labs 迁入画廊，命名对齐画廊 `SG<Name>ViewController` 规范；demo item 视图 `GridDemoItem` / `FlowDemoItem` 亦随页迁入 `Sample/Gallery/{Grid,Flow}/`（离开 `Classes/View/Collection/`）；demo 页最外层统一「scrollview + stackview」包裹——内容超长可滚、未来头部加说明 label 无需动约束。
 - **已暴露的读入口**：`ThemeManager.debugSnapshot`（internal）聚合 colors / strings / fonts / styles，供 SG 页直接读解析结果。

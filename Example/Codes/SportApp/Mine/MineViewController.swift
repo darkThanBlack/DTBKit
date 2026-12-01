@@ -28,7 +28,7 @@ class MineViewController: UIViewController, DTB.SimpleNavigationBarHandler {
     )
     
     private let items: [ArrowRow.Item] = [
-        ArrowRow.Item(key: "dtb.setting", title: .dtb.create("dtb.setting")),
+        ArrowRow.Item(key: "dtb.setting", title: .dtb("dtb.setting")),
     ]
     
     override func viewDidLoad() {
@@ -36,7 +36,7 @@ class MineViewController: UIViewController, DTB.SimpleNavigationBarHandler {
         
         hidesBottomBarWhenPushed = false
         
-        view.backgroundColor = .dtb.create("dtb.bg")
+        view.backgroundColor = .dtb("dtb.bg")
         
         loadViews(in: view)
     }

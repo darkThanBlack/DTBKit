@@ -129,20 +129,20 @@ Supported. The `Package.swift` in the repository root is manually edited, but up
     .value
   ```
 
-* Most class methods for quickly creating objects are named `create` and don't require unwrapping:
+* Most static factories are exposed through `callAsFunction` on the `Type.dtb` namespace, so there is no `create` prefix and no unwrapping:
 
   ```swift
   // Create custom font.
-  UILabel().font = .dtb.create(10, name: "Lora")
-  let frame = CGRect.dtb.create(8.0, 12.0, 20.0, 20.0)
+  UILabel().font = .dtb(size: 10, name: "Lora")
+  let frame = CGRect.dtb(8.0, 12.0, 20.0, 20.0)
   
   // Creator for special dict.
   let attr = NSAttributedString(
       string: "attr",
-      attributes: .dtb.create
-          .foregroundColor(.black)
-          .font(.dtb.create("Gloock", size: 13.0, weight: .regular))
-          .value
+      attributes: DTB.AttributedStyle(
+          foregroundColor: .black,
+          font: .dtb(size: 13.0, name: "Gloock")
+      ).attr
   )
   ```
 

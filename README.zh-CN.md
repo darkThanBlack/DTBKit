@@ -136,20 +136,20 @@ pod 'DTBKit', tag: '0.0.1'
       .value
     ```
 
-* 绝大多数用于快速创建对象的类方法会以 ``create`` 命名，同时不需要拆箱：
+* 绝大多数用于快速创建对象的静态方法以 ``callAsFunction`` 提供，挂在 ``Type.dtb`` 命名空间上，同时不需要拆箱：
 
     ```swift
     // Create custom font.
-    UILabel().font = .dtb.create("Lora", size: 10)
-    let frame = CGRect.dtb.create(8.0, 12.0, 20.0, 20.0)
+    UILabel().font = .dtb(size: 10, name: "Lora")
+    let frame = CGRect.dtb(8.0, 12.0, 20.0, 20.0)
     
     // Creater for special dict.
     let attr = NSAttributedString(
         string: "attr",
-        attributes: .dtb.create
-            .foregroundColor(.black)
-            .font(.dtb.create("Gloock", size: 13.0, weight: .regular))
-            .value
+        attributes: DTB.AttributedStyle(
+            foregroundColor: .black,
+            font: .dtb(size: 13.0, name: "Gloock")
+        ).attr
     )
     ```
 

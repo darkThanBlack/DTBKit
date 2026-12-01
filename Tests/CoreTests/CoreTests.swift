@@ -67,7 +67,7 @@ final class CoreTests: XCTestCase {
         
         // 测试 DTB.StaticWrapper 命名空间访问
         XCTAssertNoThrow({
-            _ = UIColor.dtb.create("#FF0000")
+            _ = UIColor.dtb("#FF0000")
             _ = DTB.NumberFormatterConfig.decimal(2)
             _ = DTB.NumberFormatterConfig.CNY()
         }())

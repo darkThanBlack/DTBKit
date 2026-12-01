@@ -56,7 +56,7 @@ int.dtb.weekDayString(.gregorian) // → String?（1=周日）
 
 ```swift
 // 创建（失败返回 notANumber）
-NSDecimalNumber.dtb.create("123.45")   // 支持: String, Double, Int64, NSDecimalNumber
+NSDecimalNumber.dtb("123.45")   // 支持: String, Double, Int64, NSDecimalNumber
 
 // 转换
 num.dtb.double()?.value    // → Double?（notANumber 返回 nil）
@@ -71,19 +71,6 @@ num.dtb.multi(3.0)         // *
 num.dtb.div(2.0)           // / | 除数为 0 返回 notANumber
 num.dtb.power(2)           // ^ | 幂运算
 num.dtb.multiPower10(3)    // * 10^ | 10 的幂次方
-```
-
-### NSNumber
-
-```swift
-// 创建
-NSNumber.dtb.create(value)  // 支持: Double, Float, Int, NSNumber
-NSNumber.dtb.create(42)     // 失败返回 Double.nan
-
-// 转换
-nsNumber.dtb.int().value    // → Int
-nsNumber.dtb.int64().value  // → Int64
-nsNumber.dtb.double().value // → Double
 ```
 
 ## 时间

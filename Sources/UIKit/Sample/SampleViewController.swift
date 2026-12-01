@@ -22,7 +22,7 @@ extension DTB {
         override func viewDidLoad() {
             super.viewDidLoad()
 
-            setupNavigatonBar(with: .init(title: .dtb.create("dtb.deep.labs")))
+            setupNavigatonBar(with: .init(title: .dtb("dtb.deep.labs")))
             loadViews(in: view)
         }
 

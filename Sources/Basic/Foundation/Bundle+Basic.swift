@@ -87,7 +87,7 @@ extension DTB.StaticWrapper where T: Bundle {
     /// - 如果传入 AnyClass, 直接通过 Bundle(for:) 创建
     /// - 如果传入 URL，认为是 *.bundle 的 path url
     /// - 如果传入 String, 认为是 *.bundle 的文件名
-    public func create(_ param: Any?) -> Bundle? {
+    public func callAsFunction(_ param: Any?) -> Bundle? {
         
         if let c = param as? AnyClass {
             return Bundle(for: c)

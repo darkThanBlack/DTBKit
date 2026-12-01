@@ -29,19 +29,19 @@ final class ThemeValueTests: XCTestCase {
         XCTAssertEqual(DTB.CornerRadiusStyle.heightPercent(0.5).radii(), .zero)
     }
 
-    func testFontWeightCreate() {
-        XCTAssertEqual(UIFont.Weight.dtb.create("ultralight"), .ultraLight)
-        XCTAssertEqual(UIFont.Weight.dtb.create("thin"), .thin)
-        XCTAssertEqual(UIFont.Weight.dtb.create("light"), .light)
-        XCTAssertEqual(UIFont.Weight.dtb.create("regular"), .regular)
-        XCTAssertEqual(UIFont.Weight.dtb.create("medium"), .medium)
-        XCTAssertEqual(UIFont.Weight.dtb.create("semibold"), .semibold)
-        XCTAssertEqual(UIFont.Weight.dtb.create("bold"), .bold)
-        XCTAssertEqual(UIFont.Weight.dtb.create("heavy"), .heavy)
-        XCTAssertEqual(UIFont.Weight.dtb.create("black"), .black)
-        XCTAssertEqual(UIFont.Weight.dtb.create(CGFloat(0.5)), UIFont.Weight(rawValue: 0.5))
-        XCTAssertNil(UIFont.Weight.dtb.create("bogus"))
-        XCTAssertNil(UIFont.Weight.dtb.create(nil))
+    func testFontWeight() {
+        XCTAssertEqual(UIFont.Weight.dtb("ultralight"), .ultraLight)
+        XCTAssertEqual(UIFont.Weight.dtb("thin"), .thin)
+        XCTAssertEqual(UIFont.Weight.dtb("light"), .light)
+        XCTAssertEqual(UIFont.Weight.dtb("regular"), .regular)
+        XCTAssertEqual(UIFont.Weight.dtb("medium"), .medium)
+        XCTAssertEqual(UIFont.Weight.dtb("semibold"), .semibold)
+        XCTAssertEqual(UIFont.Weight.dtb("bold"), .bold)
+        XCTAssertEqual(UIFont.Weight.dtb("heavy"), .heavy)
+        XCTAssertEqual(UIFont.Weight.dtb("black"), .black)
+        XCTAssertEqual(UIFont.Weight.dtb(CGFloat(0.5)), UIFont.Weight(rawValue: 0.5))
+        XCTAssertNil(UIFont.Weight.dtb("bogus"))
+        XCTAssertNil(UIFont.Weight.dtb(nil))
     }
 
     func testFontWeightVariant() {

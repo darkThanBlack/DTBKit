@@ -15,15 +15,15 @@ import UIKit
 class AboutUsViewController: DTB.BaseViewController {
     
     private let items: [ArrowRow.Item] = [
-        ArrowRow.Item(key: "dtb.app.update", title: .dtb.create("dtb.app.update")),
-        ArrowRow.Item(key: "dtb.policy.ts", title: .dtb.create("dtb.policy.ts")),
-        ArrowRow.Item(key: "dtb.policy.pp", title: .dtb.create("dtb.policy.pp")),
+        ArrowRow.Item(key: "dtb.app.update", title: .dtb("dtb.app.update")),
+        ArrowRow.Item(key: "dtb.policy.ts", title: .dtb("dtb.policy.ts")),
+        ArrowRow.Item(key: "dtb.policy.pp", title: .dtb("dtb.policy.pp")),
     ]
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        setupNavigatonBar(with: .init(title: .dtb.create("dtb.setting.about")))
+        setupNavigatonBar(with: .init(title: .dtb("dtb.setting.about")))
         loadViews(in: view)
     }
     

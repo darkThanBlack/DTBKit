@@ -161,7 +161,7 @@ extension DTB {
         private func parsers() {
             switch currentTheme {
             case .sport:
-                DTB.ThemeManager.shared.setup(bundles: [Bundle.dtb.create("DTBKitSportTheme"), Bundle.main].compactMap({ $0 }))
+                DTB.ThemeManager.shared.setup(bundles: [Bundle.dtb("DTBKitSportTheme"), Bundle.main].compactMap({ $0 }))
             }
         }
         
@@ -182,17 +182,17 @@ extension DTB {
             tabVC.setupTabBarItems([
                 DTB.TabBarItemModel(
                     rootViewController: HomeViewController(),
-                    title: .dtb.create("dtb.tabbar.0"),
-                    image: .dtb.create("tab_bar_0_unselect"),
-                    selectedImage: .dtb.create("tab_bar_0_select"),
-                    font: .dtb.create(11.0)
+                    title: .dtb("dtb.tabbar.0"),
+                    image: .dtb("tab_bar_0_unselect"),
+                    selectedImage: .dtb("tab_bar_0_select"),
+                    font: .dtb(11.0)
                 ),
                 DTB.TabBarItemModel(
                     rootViewController: MineViewController(),
-                    title: .dtb.create("dtb.tabbar.1"),
-                    image: .dtb.create("tab_bar_1_unselect"),
-                    selectedImage: .dtb.create("tab_bar_1_select"),
-                    font: .dtb.create(11.0)
+                    title: .dtb("dtb.tabbar.1"),
+                    image: .dtb("tab_bar_1_unselect"),
+                    selectedImage: .dtb("tab_bar_1_select"),
+                    font: .dtb(11.0)
                 )
             ])
             return tabVC
@@ -202,25 +202,25 @@ extension DTB {
             let tabVC = DTB.CustomTabBarController(customTabBar: DTB.SimpleTabBar())
             tabVC.setupTabBar(
                 DTB.TabBarModel(
-                    backgroundColor: .dtb.create("dtb.bg2"),
-                    unSelectTintColor: .dtb.create("dtb.text2"),
-                    selectedTintColor: .dtb.create("dtb.theme")
+                    backgroundColor: .dtb("dtb.bg2"),
+                    unSelectTintColor: .dtb("dtb.text2"),
+                    selectedTintColor: .dtb("dtb.theme")
                 )
             )
             tabVC.setupTabBarItems([
                 DTB.TabBarItemModel(
                     rootViewController: HomeViewController(),
-                    title: .dtb.create("dtb.tabbar.0"),
-                    image: .dtb.create("tab_bar_0_unselect"),
-                    selectedImage: .dtb.create("tab_bar_0_select"),
-                    font: .dtb.create(11.0)
+                    title: .dtb("dtb.tabbar.0"),
+                    image: .dtb("tab_bar_0_unselect"),
+                    selectedImage: .dtb("tab_bar_0_select"),
+                    font: .dtb(11.0)
                 ),
                 DTB.TabBarItemModel(
                     rootViewController: MineViewController(),
-                    title: .dtb.create("dtb.tabbar.1"),
-                    image: .dtb.create("tab_bar_1_unselect"),
-                    selectedImage: .dtb.create("tab_bar_1_select"),
-                    font: .dtb.create(11.0)
+                    title: .dtb("dtb.tabbar.1"),
+                    image: .dtb("tab_bar_1_unselect"),
+                    selectedImage: .dtb("tab_bar_1_select"),
+                    font: .dtb(11.0)
                 )
             ])
             return tabVC

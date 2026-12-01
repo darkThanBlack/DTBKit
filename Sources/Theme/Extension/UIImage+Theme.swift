@@ -34,7 +34,7 @@ extension DTB.StaticWrapper where T: UIImage {
     }
     
     /// TODO: adapter design
-    public func create(_ param: Any?) -> UIImage? {
+    public func callAsFunction(_ param: Any?) -> UIImage? {
         return local(param)
     }
     

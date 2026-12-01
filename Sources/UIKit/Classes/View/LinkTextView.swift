@@ -17,7 +17,7 @@ extension DTB.Wrapper where Base: DTB.LinkTextView {
     /// 如果 value 为空则尝试用 key 本地创建
     @discardableResult
     public func addLink(_ key: String, value: String? = nil) -> Self {
-        me.multiLinks[key] = value ?? .dtb.create(key)
+        me.multiLinks[key] = value ?? .dtb(key)
         return self
     }
     
@@ -73,12 +73,12 @@ extension DTB {
                 .alignment(.left)
                 .lineSpacing(5.0)
                 .value,
-            foregroundColor: .dtb.create("dtb.text")
+            foregroundColor: .dtb("dtb.text")
         ).attr
         
         /// (默认)链接文本样式
         public var linkAttr: [NSAttributedString.Key: Any] = DTB.AttributedStyle(
-            foregroundColor: .dtb.create("dtb.theme")
+            foregroundColor: .dtb("dtb.theme")
         ).attr
         
         /// 使当前配置生效

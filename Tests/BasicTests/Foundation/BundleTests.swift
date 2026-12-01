@@ -28,26 +28,26 @@ final class BundleTests: XCTestCase {
     }
 
     func testCreateFromClass() {
-        let bundle = Bundle.dtb.create(BundleToken.self)
+        let bundle = Bundle.dtb(BundleToken.self)
         XCTAssertEqual(bundle?.bundleURL, Bundle(for: BundleToken.self).bundleURL)
     }
 
     func testCreateFromURL() {
-        let bundle = Bundle.dtb.create(Bundle.main.bundleURL)
+        let bundle = Bundle.dtb(Bundle.main.bundleURL)
         XCTAssertEqual(bundle?.bundleURL, Bundle.main.bundleURL)
     }
 
     func testCreateFromUnknownParam() {
-        XCTAssertNil(Bundle.dtb.create("dtb.not.exist.bundle"))
-        XCTAssertNil(Bundle.dtb.create(123))
-        XCTAssertNil(Bundle.dtb.create(nil))
+        XCTAssertNil(Bundle.dtb("dtb.not.exist.bundle"))
+        XCTAssertNil(Bundle.dtb(123))
+        XCTAssertNil(Bundle.dtb(nil))
     }
 
     func testCreateFromName() {
         let tokenBundle = Bundle(for: BundleToken.self)
         let name = tokenBundle.bundleURL.deletingPathExtension().lastPathComponent
         DTB.app.set([tokenBundle.bundleURL], key: cacheKey)
-        let bundle = Bundle.dtb.create(name)
+        let bundle = Bundle.dtb(name)
         XCTAssertEqual(bundle?.bundleURL, tokenBundle.bundleURL)
     }
 

@@ -21,7 +21,7 @@ class ParserPlugin: PluginType {
             
             /// 其他 HTTP 返回码全部转换成错误对象
             func getError(_ message: String) -> MoyaError {
-                return MoyaError.underlying(NSError.dtb.create(message, code: response.statusCode), response)
+                return MoyaError.underlying(NSError.dtb(message, code: response.statusCode), response)
             }
             
             switch response.statusCode {
@@ -30,13 +30,13 @@ class ParserPlugin: PluginType {
             case 401:
                 // TODO: kick out
                 // DTB.user.kickout()
-                return .failure(getError(.dtb.create("dtb.user.kickout.desc")))
+                return .failure(getError(.dtb("dtb.user.kickout.desc")))
             case 403:
-                return .failure(getError(.dtb.create("dtb.error.403")))
+                return .failure(getError(.dtb("dtb.error.403")))
             case 500:
-                return .failure(getError(.dtb.create("dtb.error.500")))
+                return .failure(getError(.dtb("dtb.error.500")))
             default:
-                return .failure(getError(.dtb.create("dtb.error.http.code") + "\(response.statusCode)"))
+                return .failure(getError(.dtb("dtb.error.http.code") + "\(response.statusCode)"))
             }
         case .failure(_):
             return result

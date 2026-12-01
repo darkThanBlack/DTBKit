@@ -18,7 +18,7 @@ extension DTB.StaticWrapper where T == String {
     ///
     /// 字符串 调用收束
     @inline(__always)
-    public func create(_ param: Any?) -> String {
+    public func callAsFunction(_ param: Any?) -> String {
         return DTB.Providers.get(DTB.Providers.stringKey)?.create(param) ?? ""
     }
     
@@ -26,7 +26,7 @@ extension DTB.StaticWrapper where T == String {
     ///
     /// 字符串 调用收束
     @inline(__always)
-    public func create(format key: String, _ args: String...) -> String {
+    public func callAsFunction(format key: String, _ args: String...) -> String {
         return DTB.Providers.get(DTB.Providers.stringKey)?.create(format: key, args) ?? ""
     }
 }

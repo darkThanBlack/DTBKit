@@ -121,7 +121,7 @@ extension DTB {
             let lb = UILabel()
             lb.numberOfLines = 0
             lb.font = UIFont.systemFont(ofSize: 17.0, weight: .regular)
-            lb.textColor = UIColor.dtb.create("dtb.text")
+            lb.textColor = UIColor.dtb("dtb.text")
             return lb
         }()
         
@@ -130,7 +130,7 @@ extension DTB {
             let lb = UILabel()
             lb.numberOfLines = 0
             lb.font = UIFont.systemFont(ofSize: 13.0, weight: .regular)
-            lb.textColor = UIColor.dtb.create("dtb.text2")
+            lb.textColor = UIColor.dtb("dtb.text2")
             return lb
         }()
         
@@ -138,7 +138,7 @@ extension DTB {
             let iv = UIImageView()
             iv.contentMode = .scaleAspectFit
             /// 内容由调用方传入，这里只给主题里的「尾部指示色」作默认
-            iv.tintColor = UIColor.dtb.create("dtb.arrow")
+            iv.tintColor = UIColor.dtb("dtb.arrow")
             return iv
         }()
     }

@@ -17,7 +17,7 @@ extension DTB.StaticWrapper where T: UIFont {
     ///
     /// 字体调用收束
     @inline(__always)
-    public func create(_ param: Any?) -> UIFont {
+    public func callAsFunction(_ param: Any?) -> UIFont {
         return DTB.Providers.get(DTB.Providers.fontKey)?.create(param) ?? .systemFont(ofSize: 13.0)
     }
     
@@ -25,8 +25,8 @@ extension DTB.StaticWrapper where T: UIFont {
     ///
     /// 字体调用收束
     @inline(__always)
-    public func create(size: CGFloat, weight: UIFont.Weight = .regular, name: String? = nil) -> UIFont {
-        return create([
+    public func callAsFunction(size: CGFloat, weight: UIFont.Weight = .regular, name: String? = nil) -> UIFont {
+        return self([
             "size": size,
             "weight": weight,
             "name": name ?? ""

@@ -32,8 +32,8 @@ public protocol ColorProvider {
 ### UIColor 扩展
 
 ```swift
-UIColor.dtb.create("dtb.bg")            // 颜色，失败回落 .red
-UIColor.dtb.create(nullable: "dtb.bg")  // 颜色，失败返回 nil
+UIColor.dtb("dtb.bg")            // 颜色，失败回落 .red
+UIColor.dtb(nullable: "dtb.bg")  // 颜色，失败返回 nil
 ```
 
 ## Font — 字体系统
@@ -61,8 +61,8 @@ public struct FontStyle {
 ### UIFont 扩展
 
 ```swift
-UIFont.dtb.create(size: 13.0, weight: .regular, name: "Lora")
-UIFont.dtb.create(["size": 13.0, "weight": "medium"])
+UIFont.dtb(size: 13.0, weight: .regular, name: "Lora")
+UIFont.dtb(["size": 13.0, "weight": "medium"])
 ```
 
 ## I18N — 国际化
@@ -83,8 +83,8 @@ public protocol StringProvider {
 ### String 扩展
 
 ```swift
-String.dtb.create("dtb.common.hint")              // → String
-String.dtb.create(format: "dtb.deep.disk.load.time", "12:00")
+String.dtb("dtb.common.hint")              // → String
+String.dtb(format: "dtb.deep.disk.load.time", "12:00")
 ```
 
 ## Image — 图片管理

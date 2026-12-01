@@ -73,7 +73,7 @@ class ArrowRow: UIView {
     private lazy var titleLabel = UILabel().dtb.textStyle("dtb.h3").value
     
     private lazy var rightImageView = UIImageView().dtb
-        .tintColor(.dtb.create("dtb.arrow"))
+        .tintColor(.dtb("dtb.arrow"))
         .image(.dtb.local("chevron.right"))
         .contentMode(.scaleAspectFit)
         .value

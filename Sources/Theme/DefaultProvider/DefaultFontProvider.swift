@@ -103,7 +103,7 @@ extension DTB.FontStyle {
         let weight: UIFont.Weight
         if let value = dict["weight"] as? UIFont.Weight {
             weight = value
-        } else if let value = UIFont.Weight.dtb.create(dict["weight"]) {
+        } else if let value = UIFont.Weight.dtb(dict["weight"]) {
             weight = value
         } else {
             weight = .regular

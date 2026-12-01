@@ -29,16 +29,16 @@ extension DTB {
         }
         
         private let items: [Item] = [
-            Item(key: "dtb.deep.disk",   title: .dtb.create("dtb.deep.disk"),   detail: .dtb.create("dtb.deep.disk.desc")),
-            Item(key: "dtb.deep.i18n",   title: .dtb.create("dtb.deep.i18n"),   detail: .dtb.create("dtb.deep.i18n.desc")),
-            Item(key: "dtb.deep.color",  title: .dtb.create("dtb.deep.color"),  detail: .dtb.create("dtb.deep.color.desc")),
-            Item(key: "dtb.deep.sample", title: .dtb.create("dtb.deep.sample"), detail: .dtb.create("dtb.deep.sample.desc")),
+            Item(key: "dtb.deep.disk",   title: .dtb("dtb.deep.disk"),   detail: .dtb("dtb.deep.disk.desc")),
+            Item(key: "dtb.deep.i18n",   title: .dtb("dtb.deep.i18n"),   detail: .dtb("dtb.deep.i18n.desc")),
+            Item(key: "dtb.deep.color",  title: .dtb("dtb.deep.color"),  detail: .dtb("dtb.deep.color.desc")),
+            Item(key: "dtb.deep.sample", title: .dtb("dtb.deep.sample"), detail: .dtb("dtb.deep.sample.desc")),
         ]
         
         public override func viewDidLoad() {
             super.viewDidLoad()
             
-            setupNavigatonBar(with: .init(title: .dtb.create("dtb.deep.labs")))
+            setupNavigatonBar(with: .init(title: .dtb("dtb.deep.labs")))
             loadViews(in: view)
         }
         
@@ -71,13 +71,13 @@ extension DTB {
             row.update(
                 title: nil,
                 titleAttr: NSAttributedString(
-                    string: .dtb.create("dtb.common.warning"),
+                    string: .dtb("dtb.common.warning"),
                     attributes: DTB.AttributedStyle(
-                        font: .dtb.create(size: 17.0),
-                        foregroundColor: .dtb.create("dtb.warning")
+                        font: .dtb(size: 17.0),
+                        foregroundColor: .dtb("dtb.warning")
                     ).attr
                 ),
-                detail: .dtb.create("dtb.deep.labs.desc"),
+                detail: .dtb("dtb.deep.labs.desc"),
                 showArrow: false
             )
             
@@ -89,8 +89,8 @@ extension DTB {
                     shape: DTB.ShapeStyle(
                         corners: [.allCorners],
                         radius: .fixed(12.0),
-                        fillColor: .dtb.create("dtb.bg3"),
-                        strokeColor: .dtb.create("dtb.warning"),
+                        fillColor: .dtb("dtb.bg3"),
+                        strokeColor: .dtb("dtb.warning"),
                         lineWidth: 1.0
                     )
                 )

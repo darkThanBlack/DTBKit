@@ -110,8 +110,8 @@ extension DTB.ShapeStyle {
         return DTB.ShapeStyle(
             corners: DTB.any.rectCorner(dict["corners"]),
             radius: DTB.CornerRadiusStyle.parse(dict["radius"]),
-            fillColor: UIColor.dtb.create(nullable: dict["fillColor"]),
-            strokeColor: UIColor.dtb.create(nullable: dict["strokeColor"]),
+            fillColor: UIColor.dtb(nullable: dict["fillColor"]),
+            strokeColor: UIColor.dtb(nullable: dict["strokeColor"]),
             strokeStart: DTB.any.cgFloat(dict["strokeStart"]),
             strokeEnd: DTB.any.cgFloat(dict["strokeEnd"]),
             lineWidth: DTB.any.cgFloat(dict["lineWidth"]),
@@ -149,7 +149,7 @@ extension DTB.GradientStyle {
         }
         return DTB.GradientStyle(
             shapeMask: DTB.ShapeStyle.style(dict["shapeMask"]),
-            colors: (dict["colors"] as? [Any])?.compactMap({ UIColor.dtb.create(nullable: $0)?.cgColor }),
+            colors: (dict["colors"] as? [Any])?.compactMap({ UIColor.dtb(nullable: $0)?.cgColor }),
             locations: dict["locations"] as? [NSNumber],
             startPoint: startPoint,
             endPoint: endPoint,
@@ -169,8 +169,8 @@ extension DTB.TextStyle {
         }
         guard let dict = param as? [String: Any] else { return nil }
         return DTB.TextStyle(
-            font: UIFont.dtb.create(dict["font"]),
-            textColor: UIColor.dtb.create(dict["textColor"])
+            font: UIFont.dtb(dict["font"]),
+            textColor: UIColor.dtb(dict["textColor"])
         )
     }
 }
@@ -188,7 +188,7 @@ extension DTB.ContainerStyle {
         return DTB.ContainerStyle(
             margin: DTB.any.uiEdgeInsets(dict["margin"]),
             padding: DTB.any.uiEdgeInsets(dict["padding"]),
-            backgroundColor: UIColor.dtb.create(nullable: dict["backgroundColor"]),
+            backgroundColor: UIColor.dtb(nullable: dict["backgroundColor"]),
             shape: DTB.ShapeStyle.style(dict["shape"]),
             gradient: DTB.GradientStyle.style(dict["gradient"])
         )
@@ -206,14 +206,14 @@ extension DTB.ButtonStyle {
         }
         guard let dict = param as? [String: Any] else { return nil }
         return DTB.ButtonStyle(
-            backgroundColor: UIColor.dtb.create(nullable: dict["backgroundColor"]),
+            backgroundColor: UIColor.dtb(nullable: dict["backgroundColor"]),
             contentEdgeInsets: parseEdgeInsets(dict, keys: ["contentEdgeInsets", "padding"]),
             title: dict["title"] as? String,
-            textColor: dict["textColor"] == nil ? nil : UIColor.dtb.create(dict["textColor"]),
-            font: dict["font"] == nil ? nil : UIFont.dtb.create(dict["font"]),
+            textColor: dict["textColor"] == nil ? nil : UIColor.dtb(dict["textColor"]),
+            font: dict["font"] == nil ? nil : UIFont.dtb(dict["font"]),
             attributedText: nil,
-            image: UIImage.dtb.create(dict["image"]),
-            tintColor: UIColor.dtb.create(nullable: dict["tintColor"]),
+            image: UIImage.dtb(dict["image"]),
+            tintColor: UIColor.dtb(nullable: dict["tintColor"]),
             imageSize: DTB.any.cgSize(dict["imageSize"]),
             imageDirection: DTB.FourDirection(rawValue: (dict["imageDirection"] as? String) ?? ""),
             imageOffset: DTB.any.cgVector(dict["imageOffset"]),
@@ -234,10 +234,10 @@ extension DTB.LabelStyle {
         }
         guard let dict = param as? [String: Any] else { return nil }
         return DTB.LabelStyle(
-            backgroundColor: UIColor.dtb.create(nullable: dict["backgroundColor"]),
+            backgroundColor: UIColor.dtb(nullable: dict["backgroundColor"]),
             contentEdgeInsets: parseEdgeInsets(dict, keys: ["contentEdgeInsets", "padding"]),
-            textColor: dict["textColor"] == nil ? nil : UIColor.dtb.create(dict["textColor"]),
-            font: dict["font"] == nil ? nil : UIFont.dtb.create(dict["font"]),
+            textColor: dict["textColor"] == nil ? nil : UIColor.dtb(dict["textColor"]),
+            font: dict["font"] == nil ? nil : UIFont.dtb(dict["font"]),
             numberOfLines: DTB.any.int(dict["numberOfLines"]),
             textAlignment: DTB.any.textAlignment(dict["textAlignment"]),
             shape: DTB.ShapeStyle.style(dict["shape"]),

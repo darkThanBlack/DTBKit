@@ -86,7 +86,7 @@ extension DTB {
         private lazy var detailLabel = UILabel().dtb.textStyle("dtb.b6").value
         
         private lazy var rightImageView = UIImageView().dtb
-            .tintColor(.dtb.create("dtb.theme"))
+            .tintColor(.dtb("dtb.theme"))
             .image(.dtb.local("checkmark.circle.fill"))
             .contentMode(.scaleAspectFit)
             .value

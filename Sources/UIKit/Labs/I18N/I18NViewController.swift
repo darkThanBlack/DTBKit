@@ -31,7 +31,7 @@ extension DTB {
         private let items: [Item] = [
             Item(
                 mode: .followSystem,
-                title: .dtb.create("dtb.deep.follow_system"),
+                title: .dtb("dtb.deep.follow_system"),
                 cardStyle: "dtb.card_top"
             ),
             Item(
@@ -52,7 +52,7 @@ extension DTB {
         public override func viewDidLoad() {
             super.viewDidLoad()
             
-            setupNavigatonBar(with: .init(title: .dtb.create("dtb.deep.i18n")))
+            setupNavigatonBar(with: .init(title: .dtb("dtb.deep.i18n")))
             loadViews(in: view)
         }
         
@@ -110,7 +110,7 @@ extension DTB {
                 switch item.mode {
                 case .en:   return "Hint"
                 case .zh:   return "提示"
-                default:    return .dtb.create("dtb.common.hint")
+                default:    return .dtb("dtb.common.hint")
                 }
             }()
             
@@ -118,7 +118,7 @@ extension DTB {
                 switch item.mode {
                 case .en:   return "Switching languages requires restarting APP. Continue?"
                 case .zh:   return "切换语言需要重启 APP，是否继续？"
-                default:    return .dtb.create("dtb.deep.i18n.ensure")
+                default:    return .dtb("dtb.deep.i18n.ensure")
                 }
             }()
             
@@ -126,7 +126,7 @@ extension DTB {
                 switch item.mode {
                 case .en:   return "Cancel"
                 case .zh:   return "取消"
-                default:    return .dtb.create("dtb.common.cancel")
+                default:    return .dtb("dtb.common.cancel")
                 }
             }()
             
@@ -134,7 +134,7 @@ extension DTB {
                 switch item.mode {
                 case .en:   return "Ensure"
                 case .zh:   return "确定"
-                default:    return .dtb.create("dtb.common.ensure")
+                default:    return .dtb("dtb.common.ensure")
                 }
             }()
             

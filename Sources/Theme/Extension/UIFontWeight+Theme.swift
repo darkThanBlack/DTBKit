@@ -14,7 +14,7 @@ import UIKit
 
 extension DTB.StaticWrapper where T == UIFont.Weight {
     
-    public func create(_ param: Any?) -> UIFont.Weight? {
+    public func callAsFunction(_ param: Any?) -> UIFont.Weight? {
         if let variant = param as? String {
             switch variant.lowercased() {
             case  "ultralight":  return UIFont.Weight.ultraLight

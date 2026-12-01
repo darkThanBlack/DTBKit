@@ -15,16 +15,16 @@ import UIKit
 class SettingViewController: DTB.BaseViewController {
     
     private let items: [ArrowRow.Item] = [
-        ArrowRow.Item(key: "dtb.setting.about", title: .dtb.create("dtb.setting.about")),
-        ArrowRow.Item(key: "dtb.deep.labs", title: .dtb.create("dtb.deep.labs")),
-        ArrowRow.Item(key: "dtb.login", title: .dtb.create("dtb.login")),
-        ArrowRow.Item(key: "dtb.user.logout", title: .dtb.create("dtb.user.logout")),
+        ArrowRow.Item(key: "dtb.setting.about", title: .dtb("dtb.setting.about")),
+        ArrowRow.Item(key: "dtb.deep.labs", title: .dtb("dtb.deep.labs")),
+        ArrowRow.Item(key: "dtb.login", title: .dtb("dtb.login")),
+        ArrowRow.Item(key: "dtb.user.logout", title: .dtb("dtb.user.logout")),
     ]
     
     override func viewDidLoad() {
         super.viewDidLoad()
         
-        view.backgroundColor = .dtb.create("dtb.bg")
+        view.backgroundColor = .dtb("dtb.bg")
         
         setupNavigatonBar(with: .init(title: "设置"))
         loadViews(in: view)

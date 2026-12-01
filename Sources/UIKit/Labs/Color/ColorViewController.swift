@@ -34,20 +34,20 @@ extension DTB {
         private let items: [Item] = [
             Item(
                 key: nil,
-                title: .dtb.create("dtb.deep.follow_system"),
+                title: .dtb("dtb.deep.follow_system"),
                 detail: nil,
                 cardStyle: "dtb.card_top"
             ),
             Item(
                 key: "light",
-                title: .dtb.create("dtb.deep.color.light"),
+                title: .dtb("dtb.deep.color.light"),
                 detail: nil,
                 cardStyle: "dtb.card_mid"
             ),
             Item(
                 key: "dark",
-                title: .dtb.create("dtb.deep.color.dark"),
-                detail: .dtb.create("dtb.deep.color.dark.desc"),
+                title: .dtb("dtb.deep.color.dark"),
+                detail: .dtb("dtb.deep.color.dark.desc"),
                 cardStyle: "dtb.card_bottom"
             ),
         ]
@@ -58,7 +58,7 @@ extension DTB {
         public override func viewDidLoad() {
             super.viewDidLoad()
             
-            setupNavigatonBar(with: .init(title: .dtb.create("dtb.deep.color")))
+            setupNavigatonBar(with: .init(title: .dtb("dtb.deep.color")))
             loadViews(in: view)
         }
         
@@ -120,9 +120,9 @@ extension DTB {
         @objc private func listItemEvent(_ sender: UITapGestureRecognizer) {
             guard let item = items.dtb[sender.view?.tag] else { return }
             
-            let alert = UIAlertController(title: .dtb.create("dtb.common.hint"), message: .dtb.create("dtb.deep.color.ensure"), preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: .dtb.create("dtb.common.cancel"), style: .default))
-            alert.addAction(UIAlertAction(title: .dtb.create("dtb.common.ensure"), style: .default, handler: { _ in
+            let alert = UIAlertController(title: .dtb("dtb.common.hint"), message: .dtb("dtb.deep.color.ensure"), preferredStyle: .alert)
+            alert.addAction(UIAlertAction(title: .dtb("dtb.common.cancel"), style: .default))
+            alert.addAction(UIAlertAction(title: .dtb("dtb.common.ensure"), style: .default, handler: { _ in
                 switch item.key {
                 case "light":
                     DTB.ThemeManager.shared.update(colorMode: .light)

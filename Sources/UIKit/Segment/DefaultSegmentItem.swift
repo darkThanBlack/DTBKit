@@ -25,8 +25,8 @@ extension DTB {
         }
         
         public override func reloadAppearance() {
-            titleLabel.textColor = .dtb.create(isSelected ? "dtb.text" : "dtb.text2")
-            titleLabel.font = .dtb.create(isSelected ? 15.0 : 13.0)
+            titleLabel.textColor = .dtb(isSelected ? "dtb.text" : "dtb.text2")
+            titleLabel.font = .dtb(isSelected ? 15.0 : 13.0)
             indicator.isHidden = !isSelected
         }
         
@@ -67,7 +67,7 @@ extension DTB {
         
         private lazy var indicator: UIView = {
             let v = UIView()
-            v.backgroundColor = .dtb.create("dtb.theme")
+            v.backgroundColor = .dtb("dtb.theme")
             v.isHidden = true
             return v
         }()

@@ -125,7 +125,7 @@ class PhoneLoginView: UIView {
     private lazy var titleLabel: UILabel = {
         let label = UILabel().dtb
             .textStyle("dtb.h1")
-            .text(.dtb.create("dtb.login.sms"))
+            .text(.dtb("dtb.login.sms"))
             .isUserInteractionEnabled(true)
             .value
         let singleTap = UITapGestureRecognizer(target: self, action: #selector(titleLabelEvent(gesture:)))
@@ -137,7 +137,7 @@ class PhoneLoginView: UIView {
     
     private lazy var descLabel = UILabel().dtb
         .textStyle("dtb.placeholder")
-        .text(.dtb.create("dtb.login.sms.desc"))
+        .text(.dtb("dtb.login.sms.desc"))
         .value
     
     private lazy var titleStack = UIStackView(arrangedSubviews: [titleLabel, descLabel]).dtb
@@ -154,14 +154,14 @@ class PhoneLoginView: UIView {
     
     private lazy var phoneField: UITextField = {
         let field = UITextField()
-        field.font = .dtb.create(size: 19.0, weight: .bold)
-        field.textColor = .dtb.create("dtb.text")
-        field.backgroundColor = .dtb.create("dtb.bg2")
+        field.font = .dtb(size: 19.0, weight: .bold)
+        field.textColor = .dtb("dtb.text")
+        field.backgroundColor = .dtb("dtb.bg2")
         field.attributedPlaceholder = .init(
-            string: .dtb.create("dtb.login.sms.placeholder.phone"),
+            string: .dtb("dtb.login.sms.placeholder.phone"),
             attributes: DTB.AttributedStyle(
-                font: .dtb.create(15.0),
-                foregroundColor: .dtb.create("dtb.text_disabled")
+                font: .dtb(15.0),
+                foregroundColor: .dtb("dtb.text_disabled")
             ).attr
         )
         field.delegate = self
@@ -182,7 +182,7 @@ class PhoneLoginView: UIView {
             DTB.ShapeStyle(
                 corners: .allCorners,
                 radius: .fixed(8.0),
-                fillColor: .dtb.create("dtb.bg2")
+                fillColor: .dtb("dtb.bg2")
             )
         )
         return view
@@ -199,7 +199,7 @@ class PhoneLoginView: UIView {
         let button = DTB.Button()
         button.setImageDirection(.left)
         button.setContentEdgeInsets(.init(top: 8.0, left: 16.0, bottom: 8.0, right: 0.0))
-        button.setTintColor(.dtb.create("dtb.danger"))
+        button.setTintColor(.dtb("dtb.danger"))
         button.setImage(.dtb.local("square"))
         button.addTarget(self, action: #selector(policyButtonEvent), for: .touchUpInside)
         return button
@@ -207,10 +207,10 @@ class PhoneLoginView: UIView {
     
     private lazy var policyTexts = {
         let view = DTB.LinkTextView()
-        view.text = .dtb.create(format: "dtb.login.policy.check", .dtb.create("dtb.policy.ts"), .dtb.create("dtb.policy.pp"))
+        view.text = .dtb(format: "dtb.login.policy.check", .dtb("dtb.policy.ts"), .dtb("dtb.policy.pp"))
         view.multiLinks = [
-            "dtb.policy.ts": .dtb.create("dtb.policy.ts"),
-            "dtb.policy.pp": .dtb.create("dtb.policy.pp")
+            "dtb.policy.ts": .dtb("dtb.policy.ts"),
+            "dtb.policy.pp": .dtb("dtb.policy.pp")
         ]
         view.linkConfigsFinished()
         return view
@@ -219,7 +219,7 @@ class PhoneLoginView: UIView {
     private lazy var sendButton = {
         let button = DTB.Button()
         button.setConfig(.style("dtb.large01"))
-        button.setTitle(.dtb.create("dtb.login.sms.send"), for: .normal)
+        button.setTitle(.dtb("dtb.login.sms.send"), for: .normal)
         button.addTarget(self, action: #selector(sendButtonEvent), for: .touchUpInside)
         return button
     }()

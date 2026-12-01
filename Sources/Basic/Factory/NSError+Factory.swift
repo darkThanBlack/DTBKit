@@ -13,7 +13,13 @@ import UIKit
 
 extension DTB.StaticWrapper where T == NSError {
 
-    public func create(_ message: String?, code: Int = -1) -> NSError {
+    @inline(__always)
+    public func callAsFunction(_ message: String?) -> T {
+        return self(message, code: -1)
+    }
+
+    @inline(__always)
+    public func callAsFunction(_ message: String?, code: Int) -> T {
         guard let str = message, str.isEmpty == false else {
             return NSError(
                 domain: "dtb.error",
@@ -28,7 +34,7 @@ extension DTB.StaticWrapper where T == NSError {
         )
     }
 
-    public func ignore() -> NSError {
+    public func ignore() -> T {
         return NSError(
             domain: "dtb.error",
             code: 0,

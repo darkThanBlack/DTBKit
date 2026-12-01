@@ -38,7 +38,7 @@ extension DTB {
         
         private lazy var scrimView: UIView = {
             let v = UIView()
-            v.backgroundColor = UIColor.dtb.create("scrim")
+            v.backgroundColor = UIColor.dtb("scrim")
             v.alpha = 0
             v.isUserInteractionEnabled = false
             return v

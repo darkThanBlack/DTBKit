@@ -27,7 +27,7 @@ extension DTB {
 extension DTB.PromisePageRequestable {
     
     func requestPagePromise(current: Int64, size: Int64) -> Promise<DTB.Pager<ItemModel>> {
-        return Promise.init(error: NSError.dtb.create("fatal error: 错误的方法调用，或子类没有正确实现"))
+        return Promise.init(error: NSError.dtb("fatal error: 错误的方法调用，或子类没有正确实现"))
     }
     
     func updateDataListPromise(isRefresh: Bool, list: [ItemModel]) -> Promise<[ItemModel]> {
@@ -93,7 +93,7 @@ extension DTB {
         /// isRefresh: 是下拉刷新，重置 currentPage
         public func requestPage(isRefresh: Bool) -> Promise<[Model.ItemModel]> {
             guard let data = dataProvider, let ui = uiProvider else {
-                return Promise(error: NSError.dtb.create("fatal error: dataProvider or uiProvider is nil"))
+                return Promise(error: NSError.dtb("fatal error: dataProvider or uiProvider is nil"))
             }
             // 已经没有更多数据，直接结束
             guard data.hasNextPage else {

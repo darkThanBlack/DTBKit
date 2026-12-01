@@ -25,36 +25,36 @@ extension DTB {
     ///   尺寸与布局常量（图标盒、留白、字号）就地写字面量 —— 它们跟着布局走，收在这里反而看不出来。
     ///
     /// - Note: 若某个业务想彻底脱开主题（像 ``DTB.SampleDepends`` 那样写死 HEX），
-    ///   把下面的 `.dtb.create("…")` 换成 `UIColor.dtb.hex("…")` 即可，组件侧一行都不用动。
+    ///   把下面的 `.dtb("…")` 换成 `UIColor.dtb.hex("…")` 即可，组件侧一行都不用动。
     struct FileBrowserDepends {
 
         // MARK: - Text
 
         /// 取内容期间的状态文案（列表藏起来，居中显示其中一句）
-        static func loadingText() -> String { return .dtb.create("dtb.file.browser.loading") }
+        static func loadingText() -> String { return .dtb("dtb.file.browser.loading") }
 
         /// 这一层确实没有内容
-        static func emptyText() -> String { return .dtb.create("dtb.file.browser.empty") }
+        static func emptyText() -> String { return .dtb("dtb.file.browser.empty") }
 
         // MARK: - Color
 
         /// 路径条 / 列表背景
-        static func backgroundColor() -> UIColor { return .dtb.create("dtb.bg2") }
+        static func backgroundColor() -> UIColor { return .dtb("dtb.bg2") }
 
         /// 强调色：当前层文字 / 文件夹图标
-        static func themeColor() -> UIColor { return .dtb.create("dtb.theme") }
+        static func themeColor() -> UIColor { return .dtb("dtb.theme") }
 
         /// 行标题
-        static func textColor() -> UIColor { return .dtb.create("dtb.text") }
+        static func textColor() -> UIColor { return .dtb("dtb.text") }
 
         /// 祖先层文字 / 行副标题 / 文件图标
-        static func lightTextColor() -> UIColor { return .dtb.create("dtb.text2") }
+        static func lightTextColor() -> UIColor { return .dtb("dtb.text2") }
 
         /// 分隔符 / 尾部箭头
-        static func disabledTextColor() -> UIColor { return .dtb.create("dtb.text_disabled") }
+        static func disabledTextColor() -> UIColor { return .dtb("dtb.text_disabled") }
 
         /// 行图标底色
-        static func iconBackgroundColor() -> UIColor { return .dtb.create("dtb.bg3") }
+        static func iconBackgroundColor() -> UIColor { return .dtb("dtb.bg3") }
 
         // MARK: - Font
 

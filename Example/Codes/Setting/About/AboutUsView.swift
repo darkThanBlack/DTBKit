@@ -50,7 +50,7 @@ class AboutUsView: UIView {
         
         // logo.kf.setImage(with: URL(string: "https://image.xiaomaiketang.com/xm/internal/4eKBnm5M5C.png"))
         
-        self.backgroundColor = .dtb.create("dtb.bg")
+        self.backgroundColor = .dtb("dtb.bg")
     }
     
     required init?(coder: NSCoder) {

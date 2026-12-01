@@ -51,7 +51,7 @@ public extension DTB.PageRequestable {
     var pageSize: Int64 { return 20 }
     
     func requestPage(current: Int64, size: Int64, completedHandler: @escaping (Swift.Result<DTB.Pager<ItemModel>, Error>) -> Void) {
-        completedHandler(.failure(NSError.dtb.create("fatal error: 错误的方法调用，或子类没有正确实现")))
+        completedHandler(.failure(NSError.dtb("fatal error: 错误的方法调用，或子类没有正确实现")))
     }
     
     func updateDataList(isRefresh: Bool, list: [ItemModel], completedHandler: @escaping ((_ dataList: [ItemModel]) -> ())) {

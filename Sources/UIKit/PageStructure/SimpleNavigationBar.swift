@@ -294,7 +294,7 @@ extension DTB {
             button.setConfig(
                 DTB.ButtonStyle(
                     image: .dtb.local("chevron.left"),
-                    tintColor: .dtb.create("dtb.arrow"),
+                    tintColor: .dtb("dtb.arrow"),
                     imageSize: CGSize(width: popWidth, height: imageHeight),
                 )
             )
@@ -310,7 +310,7 @@ extension DTB {
             button.setConfig(
                 DTB.ButtonStyle(
                     image: .dtb.local("xmark"),
-                    tintColor: .dtb.create("dtb.arrow"),
+                    tintColor: .dtb("dtb.arrow"),
                     imageSize: CGSize(width: dismissWidth, height: imageHeight),
                 )
             )
@@ -326,7 +326,7 @@ extension DTB {
             button.setConfig(
                 DTB.ButtonStyle(
                     image: .dtb.local("ellipsis"),
-                    tintColor: .dtb.create("dtb.arrow"),
+                    tintColor: .dtb("dtb.arrow"),
                     imageSize: CGSize(width: moreWidth, height: imageHeight),
                 )
             )

@@ -34,6 +34,10 @@ NSRange.dtb(0, 10)
 
 Date.dtb(s: 1764000000)
 Date.dtb(ms: 1764000000000)
+
+NSError.dtb("网络错误")
+NSError.dtb("网络错误", code: 404)
+NSError.dtb.ignore()
 ```
 
 重载约束见 `CLAUDE.md` 的「便捷初始化与重载规范」：位置参数重载必须全参数、同参数个数不并存可隐式互转的类型、语义不同用标签区分。

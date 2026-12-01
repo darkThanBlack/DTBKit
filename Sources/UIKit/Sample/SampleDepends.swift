@@ -15,7 +15,7 @@ import UIKit
 extension DTB {
 
     /// Sample 自身的依赖收束：画廊内部使用的「固定颜色」一律写死 HEX，
-    /// 不通过 `.dtb.create` 走主题，保证画廊自身 UI 不随当前 mode 变化。
+    /// 不通过 `.dtb(...)` 走主题，保证画廊自身 UI 不随当前 mode 变化。
     ///
     /// 参照 ``DTB.DiskUsageDepends`` 的形式。颜色对应 `SportTheme/colors.json` 的 light 值。
     struct SampleDepends {

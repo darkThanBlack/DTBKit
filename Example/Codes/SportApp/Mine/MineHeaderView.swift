@@ -64,7 +64,7 @@ class MineHeaderView: UIView {
             { role in
                 let label = UILabel()
                 label.font = UIFont.systemFont(ofSize: 13.0, weight: .regular)
-                label.textColor = .dtb.create("dtb.text3")
+                label.textColor = .dtb("dtb.text3")
                 label.text = role
                 label.numberOfLines = 1
                 label.textAlignment = .center
@@ -73,7 +73,7 @@ class MineHeaderView: UIView {
                     child: label,
                     style: DTB.ContainerStyle(
                         padding: UIEdgeInsets(top: 4.0, left: 8.0, bottom: 4.0, right: 8.0),
-                        backgroundColor: .dtb.create("dtb.bg3"),
+                        backgroundColor: .dtb("dtb.bg3"),
                         shape: .style("dtb.circle")
                     )
                 )
@@ -122,10 +122,10 @@ class MineHeaderView: UIView {
     private lazy var avatarButton: UIButton = {
         let button = UIButton()
         button.titleLabel?.font = UIFont.systemFont(ofSize: 32.0)
-        button.setTitleColor(UIColor.dtb.create("dtb.text2"), for: .normal)
-        button.backgroundColor = UIColor.dtb.create("dtb.bg3")
+        button.setTitleColor(UIColor.dtb("dtb.text2"), for: .normal)
+        button.backgroundColor = UIColor.dtb("dtb.bg3")
         button.layer.borderWidth = 2.0
-        button.layer.borderColor = UIColor.dtb.create("dtb.bg2").cgColor
+        button.layer.borderColor = UIColor.dtb("dtb.bg2").cgColor
         button.layer.cornerRadius = 40.0
         button.clipsToBounds = true
         button.imageView?.contentMode = .scaleAspectFill
@@ -135,7 +135,7 @@ class MineHeaderView: UIView {
     
     private lazy var containerView: UIView = {
         let view = UIView().dtb
-            .backgroundColor(UIColor.dtb.create("dtb.bg2"))
+            .backgroundColor(UIColor.dtb("dtb.bg2"))
             .value
         view.layer.cornerRadius = 12.0
         view.layer.masksToBounds = true
@@ -143,14 +143,14 @@ class MineHeaderView: UIView {
     }()
     
     private lazy var nicknameLabel = UILabel().dtb
-        .font(.dtb.create(size: 23.0, weight: .medium))
-        .textColor(.dtb.create("dtb.text"))
+        .font(.dtb(size: 23.0, weight: .medium))
+        .textColor(.dtb("dtb.text"))
         .numberOfLines(1)
         .value
     
     private func createRoleLabel() -> UILabel {
         let label = UILabel().dtb.textStyle("dtb.b1")
-            .backgroundColor(.dtb.create("dtb.border"))
+            .backgroundColor(.dtb("dtb.border"))
             .value
         label.layer.cornerRadius = 11.0
         return label

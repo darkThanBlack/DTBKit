@@ -40,7 +40,7 @@ class VerifyCodeViewModel: LoginViewModel {
 //        return Promise { seal in
 //            /// 在外层 clear user
 //            func errorHandler(_ message: String?) {
-//                seal.reject(NSError.dtb.create(message))
+//                seal.reject(NSError.dtb(message))
 //            }
 //            
 //            let _ = provider.rx
@@ -48,15 +48,15 @@ class VerifyCodeViewModel: LoginViewModel {
 //                .mapObject(type: LoginResultVO.self)
 //                .subscribe { result in
 //                    guard let token = result.authToken, token.isEmpty == false else {
-//                        errorHandler("token" + .dtb.create("dtb.error.required"))
+//                        errorHandler("token" + .dtb("dtb.error.required"))
 //                        return
 //                    }
 //                    guard let userId = result.userId?.dtb.string().value, userId.isEmpty == false else {
-//                        errorHandler("userId" + .dtb.create("dtb.error.required"))
+//                        errorHandler("userId" + .dtb("dtb.error.required"))
 //                        return
 //                    }
 //                    guard let domain = result.domain, domain.isEmpty == false else {
-//                        errorHandler("domain" + .dtb.create("dtb.error.required"))
+//                        errorHandler("domain" + .dtb("dtb.error.required"))
 //                        return
 //                    }
 //                    

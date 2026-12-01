@@ -166,7 +166,7 @@ extension DTB {
                         } else {
                             // TODO: parse appMessage if needed
                             let code = Int(vo.code ?? "") ?? -1
-                            completion?(.failure(NSError.dtb.create(vo.message, code: code)))
+                            completion?(.failure(NSError.dtb(vo.message, code: code)))
                         }
                     } catch {
                         guard autoParse else {

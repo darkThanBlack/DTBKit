@@ -15,7 +15,7 @@ import UIKit
 extension DTB.StaticWrapper where T == NSDecimalNumber {
     
     /// Return NSDecimalNumber.notANumber when fail.
-    public func create(_ value: Any) -> NSDecimalNumber {
+    public func callAsFunction(_ value: Any) -> NSDecimalNumber {
         if let v = value as? NSDecimalNumber {
             return v
         }
@@ -99,7 +99,7 @@ extension DTB.Wrapper where Base == NSDecimalNumber {
     /// - Parameters:
     /// - value: Support NSDecimalNumber / String / Double / Int64.
     public func plus(_ value: Any, scale: Int16? = nil, rounding: NSDecimalNumber.RoundingMode? = nil) -> Self {
-        return me.adding(.dtb.create(value), withBehavior: getBehavior(scale, rounding)).dtb
+        return me.adding(.dtb(value), withBehavior: getBehavior(scale, rounding)).dtb
     }
     
     /// "-" | 精度减法
@@ -111,7 +111,7 @@ extension DTB.Wrapper where Base == NSDecimalNumber {
     /// - Parameters:
     /// - value: Support NSDecimalNumber / String / Double / Int64.
     public func minus(_ value: Any, scale: Int16? = nil, rounding: NSDecimalNumber.RoundingMode? = nil) -> Self {
-        return me.subtracting(.dtb.create(value), withBehavior: getBehavior(scale, rounding)).dtb
+        return me.subtracting(.dtb(value), withBehavior: getBehavior(scale, rounding)).dtb
     }
     
     /// "*" | 精度乘法
@@ -124,7 +124,7 @@ extension DTB.Wrapper where Base == NSDecimalNumber {
     /// - value: Support NSDecimalNumber / String / Double / Int64.
     /// - Returns: ``nil`` when isNaN. | 会过滤 notANumber
     public func multi(_ value: Any, scale: Int16? = nil, rounding: NSDecimalNumber.RoundingMode? = nil) -> Self {
-        return me.multiplying(by: .dtb.create(value), withBehavior: getBehavior(scale, rounding)).dtb
+        return me.multiplying(by: .dtb(value), withBehavior: getBehavior(scale, rounding)).dtb
     }
     
     /// "/" | 精度除法
@@ -136,7 +136,7 @@ extension DTB.Wrapper where Base == NSDecimalNumber {
     /// - Parameters:
     /// - value: Support NSDecimalNumber / String / Double / Int64.
     public func div(_ value: Any, scale: Int16? = nil, rounding: NSDecimalNumber.RoundingMode? = nil) -> Self {
-        let number = NSDecimalNumber.dtb.create(value)
+        let number = NSDecimalNumber.dtb(value)
         guard number.doubleValue != 0 else {
             return NSDecimalNumber.notANumber.dtb
         }
