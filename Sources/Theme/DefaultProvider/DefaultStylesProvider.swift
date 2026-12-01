@@ -15,11 +15,9 @@ import UIKit
 extension DTB {
     
     /// 偏业务的 style 放在一起
-    public final class DefaultStylesProvider: DTB.Providers.StylesProvider {
+    final class DefaultStylesProvider: DTB.Providers.StylesProvider {
         
-        public static let shared = DefaultStylesProvider()
-        
-        private init() {}
+        init() {}
         
         /// { "json_file_name": { "key": "value" } }（示例/调试器可直接读取解析后的 style）
         private(set) var mapper: [String: [String: Any]] = [:]
@@ -54,7 +52,7 @@ extension DTB {
             return mapper["label_style"]?[key] as? DTB.LabelStyle
         }
 
-        public func reloadData() {
+        func reload() {
             // style 之间有依赖，注意解析顺序
             [
                 "shape_style",

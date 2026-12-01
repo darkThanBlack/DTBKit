@@ -41,7 +41,7 @@ extension DTB {
         }
 
         private func reload() {
-            styles = (DTB.DefaultStylesProvider.shared.mapper["container_style"] as? [String: DTB.ContainerStyle]) ?? [:]
+            styles = (DTB.ThemeManager.shared.styleMapper["container_style"] as? [String: DTB.ContainerStyle]) ?? [:]
             keys = styles.keys.sorted()
             tableView.reloadData()
         }

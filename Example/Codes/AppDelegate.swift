@@ -121,7 +121,6 @@ extension DTB {
             // --- Provider 注册示例 ---
             
             // UI Style 最优先，其他控件可能依赖于它们
-            DTB.Providers.register(DTB.DefaultStylesProvider.shared, key: DTB.Providers.stylesKey)
             
             // scene 主要是为了 keyWindow 的自动实现
             if #available(iOS 13.0, *) {

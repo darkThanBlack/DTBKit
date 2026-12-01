@@ -35,6 +35,8 @@ extension DTB {
         
         private let font = DefaultFontProvider()
         
+        private let styles = DefaultStylesProvider()
+        
         /// 有序 bundle 链：头部优先（后覆盖），业务自己的 bundle 放前面，默认主题包放后面。
         ///
         /// 各 reader 遍历顺序约定：
@@ -53,6 +55,10 @@ extension DTB {
         public var customFontNames: Set<String> {
             return font.customFontNames
         }
+        
+        public var styleMapper: [String: [String: Any]] {
+            return styles.mapper
+        }
 
         public func setup(bundles: [Bundle] = []) {
             self.bundles = bundles.isEmpty ? [.main] : bundles
@@ -60,6 +66,7 @@ extension DTB {
             DTB.Providers.register(color, key: DTB.Providers.colorKey)
             DTB.Providers.register(i18n, key: DTB.Providers.stringKey)
             DTB.Providers.register(font, key: DTB.Providers.fontKey)
+            DTB.Providers.register(styles, key: DTB.Providers.stylesKey)
             
             font.reload()
             
@@ -96,7 +103,7 @@ extension DTB {
             // 国际化字符串
             i18n.reload(language: context.language)
             // Styles 里的具体字段解析依赖于前面的 provider
-            DTB.DefaultStylesProvider.shared.reloadData()
+            styles.reload()
         }
         
     }

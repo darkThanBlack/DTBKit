@@ -41,7 +41,7 @@ extension DTB {
         }
 
         private func reload() {
-            styles = (DTB.DefaultStylesProvider.shared.mapper["gradient_style"] as? [String: DTB.GradientStyle]) ?? [:]
+            styles = (DTB.ThemeManager.shared.styleMapper["gradient_style"] as? [String: DTB.GradientStyle]) ?? [:]
             keys = styles.keys.sorted()
             tableView.reloadData()
         }
