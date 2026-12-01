@@ -75,7 +75,7 @@ extension DTB {
 
         private func i18nMapParser() {
             mapper.removeAll()
-            for bundle in DTB.ThemeManager.shared.bundles.reversed() {
+            for bundle in DTB.ThemeManager.shared.bundles {
                 for language in DTB.LanguageMode.supported {
                     guard let dict = getMapperBy(key: language.rawValue, in: bundle) else { continue }
                     for (key, value) in dict {

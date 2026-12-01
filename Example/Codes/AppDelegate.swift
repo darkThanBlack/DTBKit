@@ -161,7 +161,7 @@ extension DTB {
         private func parsers() {
             switch currentTheme {
             case .sport:
-                DTB.ThemeManager.shared.setup(bundles: [.dtb.create("DTBKitSportTheme")].compactMap({ $0 }))
+                DTB.ThemeManager.shared.setup(bundles: [Bundle.dtb.create("DTBKitSportTheme"), Bundle.main].compactMap({ $0 }))
             }
         }
         

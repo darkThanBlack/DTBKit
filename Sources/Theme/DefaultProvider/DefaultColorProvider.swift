@@ -1,5 +1,5 @@
 //
-//  ColorManager.swift
+//  DefaultColorProvider.swift
 //  DTBKit
 //
 //  Created by moonShadow on 2025/9/26
@@ -56,8 +56,8 @@ extension DTB {
         @objc private func colorMapParser() {
             mapper.removeAll()
             
-            // 尾→头遍历：默认主题包（尾）先写入，业务 bundle（头）后写入覆盖
-            for bundle in DTB.ThemeManager.shared.bundles.reversed() {
+            // 头→尾遍历：先写入的被后写入的覆盖
+            for bundle in DTB.ThemeManager.shared.bundles {
                 guard let fileUrl = bundle.url(forResource: "colors", withExtension: "json") else {
                     continue
                 }

@@ -62,9 +62,9 @@ extension DTB {
                 "button_style",
                 "label_style"
             ].forEach { fileName in
-                // 尾→头遍历：默认主题包先填，业务 bundle 覆盖
+                // 头→尾遍历：先写入的被后写入的覆盖
                 var merged: [String: [String: Any]] = [:]
-                for bundle in ThemeManager.shared.bundles.reversed() {
+                for bundle in ThemeManager.shared.bundles {
                     guard let fileUrl = bundle.url(forResource: fileName, withExtension: "json") else {
                         continue
                     }

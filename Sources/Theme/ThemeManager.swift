@@ -13,7 +13,7 @@ import UIKit
 
 extension DTB {
     
-    /// 主题管理器，根据其他 manager 的复杂程度来决定要不要实现
+    /// If you use default providers.
     public class ThemeManager {
         
         public static let shared = ThemeManager()
@@ -37,11 +37,6 @@ extension DTB {
         
         private let styles = DefaultStylesProvider()
         
-        /// 有序 bundle 链：头部优先（后覆盖），业务自己的 bundle 放前面，默认主题包放后面。
-        ///
-        /// 各 reader 遍历顺序约定：
-        /// - 颜色 / 字符串 / 样式：`reversed()` 遍历（尾先填、头后填 = 头覆盖尾）
-        /// - 字体 / 图片：正序遍历（先来先赢 = 头优先）
         public private(set) var bundles: [Bundle] = [.main]
         
         var debugSnapshot: DTB.ThemeSnapshot {
@@ -52,19 +47,20 @@ extension DTB {
                 styles: styles.mapper
             )
         }
-
-        public func setup(bundles: [Bundle] = []) {
-            self.bundles = bundles.isEmpty ? [.main] : bundles
+        
+        /// Register all default providers; json resources follow back-covering.
+        ///
+        /// @note You must add the main bundle to the list for it to take effect.
+        public func setup(bundles: [Bundle] = [.main]) {
+            self.bundles = bundles
             
             DTB.Providers.register(color, key: DTB.Providers.colorKey)
             DTB.Providers.register(i18n, key: DTB.Providers.stringKey)
             DTB.Providers.register(font, key: DTB.Providers.fontKey)
             DTB.Providers.register(styles, key: DTB.Providers.stylesKey)
             
-            if DTB.Providers.get(DTB.Providers.localImageKey) == nil {
-                DTB.Providers.register(DTB.DefaultLocalImageProvider(), key: DTB.Providers.localImageKey)
-            }
-            
+            DTB.Providers.register(DTB.DefaultLocalImageProvider(), key: DTB.Providers.localImageKey)
+
             font.reload()
             
             reloadData()
