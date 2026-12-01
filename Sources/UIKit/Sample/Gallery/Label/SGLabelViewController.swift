@@ -151,7 +151,7 @@ extension DTB {
         }
 
         private func reload() {
-            styles = (DTB.ThemeManager.shared.styleMapper["label_style"] as? [String: DTB.LabelStyle]) ?? [:]
+            styles = (DTB.ThemeManager.shared.debugSnapshot.styles["label_style"] as? [String: DTB.LabelStyle]) ?? [:]
             keys = styles.keys.sorted()
             tableView.reloadData()
         }

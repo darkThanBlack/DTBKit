@@ -47,7 +47,7 @@ extension DTB {
         }
 
         private func reload() {
-            keys = DTB.ThemeManager.shared.stringMapper.keys.sorted()
+            keys = DTB.ThemeManager.shared.debugSnapshot.strings.keys.sorted()
             refreshHeader()
             tableView.reloadData()
         }
@@ -91,7 +91,7 @@ extension DTB.SGI18NViewController: UITableViewDataSource, UITableViewDelegate {
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell: DTB.SGI18NCell = tableView.dtb.dequeueReusableCellEnsured(indexPath)
         let key = keys[indexPath.row]
-        cell.config(key: key, values: DTB.ThemeManager.shared.stringMapper[key] ?? [:])
+        cell.config(key: key, values: DTB.ThemeManager.shared.debugSnapshot.strings[key] ?? [:])
         return cell
     }
 }

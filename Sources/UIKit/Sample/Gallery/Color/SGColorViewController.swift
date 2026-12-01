@@ -50,7 +50,7 @@ extension DTB {
         // MARK: - Data
 
         private func reload() {
-            keys = DTB.ThemeManager.shared.colorMapper.keys.sorted()
+            keys = DTB.ThemeManager.shared.debugSnapshot.colors.keys.sorted()
             tableView.reloadData()
             refreshHeader()
         }
@@ -96,7 +96,7 @@ extension DTB.SGColorViewController: UITableViewDataSource, UITableViewDelegate 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell: DTB.SGColorCell = tableView.dtb.dequeueReusableCellEnsured(indexPath)
         let key = keys[indexPath.row]
-        let dict = DTB.ThemeManager.shared.colorMapper[key] ?? [:]
+        let dict = DTB.ThemeManager.shared.debugSnapshot.colors[key] ?? [:]
         let light = dict["light"] ?? .clear
         let dark = dict["dark"]
         let autoDark = light.dtb.luminanceInvertedColor()

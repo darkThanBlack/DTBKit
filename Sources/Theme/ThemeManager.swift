@@ -44,20 +44,13 @@ extension DTB {
         /// - 字体 / 图片：正序遍历（先来先赢 = 头优先）
         public private(set) var bundles: [Bundle] = [.main]
         
-        public var colorMapper: [String: [String: UIColor]] {
-            return color.mapper
-        }
-        
-        public var stringMapper: [String: [String: String]] {
-            return i18n.mapper
-        }
-        
-        public var customFontNames: Set<String> {
-            return font.customFontNames
-        }
-        
-        public var styleMapper: [String: [String: Any]] {
-            return styles.mapper
+        var debugSnapshot: DTB.ThemeSnapshot {
+            return DTB.ThemeSnapshot(
+                colors: color.mapper,
+                strings: i18n.mapper,
+                fonts: font.customFontNames,
+                styles: styles.mapper
+            )
         }
 
         public func setup(bundles: [Bundle] = []) {
