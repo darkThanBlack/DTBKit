@@ -30,10 +30,6 @@ targets:
     platformSuffix: ""
     deploymentTarget:
       iOS: 12.0
-    scheme:
-      testTargets:
-        - DTBKit_Basic_Tests
-      gatherCoverageData: true
     sources:
       - path: "../Sources/Basic"
     dependencies:
@@ -81,3 +77,17 @@ targets:
       - target: DTBKit_Core
       - target: DTBKit_Basic
       - target: DTBKit_Theme
+
+schemes:
+  DTBKit_Basic:
+    build:
+      targets:
+        DTBKit_Basic: all
+    test:
+      config: Debug
+      gatherCoverageData: true
+      targets:
+        - DTBKit_Basic_Tests
+      postActions:
+        - name: Coverage Report
+          script: "COVERAGE_PREFIXES='Sources/Core:Sources/Basic:Sources/Theme' \"$SRCROOT/../Scripts/coverage_report.sh\""

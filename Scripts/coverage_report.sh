@@ -4,7 +4,13 @@
 #  DTBKit
 #
 #  Reads the newest .xcresult, writes an LLM-friendly Markdown coverage report.
-#  Optional: COVERAGE_PREFIXES="Sources/Basic:Sources/Core" to limit scope.
+#
+#  Usage:
+#    ./Scripts/coverage_report.sh                    # newest .xcresult
+#    ./Scripts/coverage_report.sh path/to.xcresult
+#    ./Scripts/coverage_report.sh --run              # run tests, then report
+#
+#  Optional: COVERAGE_PREFIXES / COVERAGE_DESTINATION / COVERAGE_XCRESULT.
 #
 
 set -euo pipefail
@@ -12,6 +18,12 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="${COVERAGE_REPORT_OUT:-$REPO_ROOT/coverage-report.md}"
 PREFIXES="${COVERAGE_PREFIXES:-}"
+
+RUN=0
+if [ "${1:-}" = "--run" ] || [ "${COVERAGE_RUN:-0}" = "1" ]; then
+  RUN=1
+  [ "${1:-}" = "--run" ] && shift
+fi
 
 find_latest_xcresult() {
   local dirs=("$HOME/Library/Developer/Xcode/DerivedData" "$REPO_ROOT/Example/build")
@@ -34,7 +46,22 @@ find_latest_xcresult() {
 }
 
 RESULT="${1:-${COVERAGE_XCRESULT:-}}"
-if [ -z "$RESULT" ]; then
+
+if [ "$RUN" = "1" ]; then
+  DESTINATION="${COVERAGE_DESTINATION:-platform=iOS Simulator,name=iPhone 16}"
+  RESULT="$REPO_ROOT/Example/build/coverage.xcresult"
+  PREFIXES="${PREFIXES:-Sources/Core:Sources/Basic:Sources/Theme}"
+  cd "$REPO_ROOT/Example"
+  xcodegen generate --spec project_cc.yml >/dev/null
+  rm -rf "$RESULT"
+  xcodebuild test \
+    -project CodeCoverage.xcodeproj \
+    -scheme DTBKit_Basic \
+    -destination "$DESTINATION" \
+    -enableCodeCoverage YES \
+    -resultBundlePath "$RESULT"
+  cd "$REPO_ROOT"
+elif [ -z "$RESULT" ]; then
   RESULT="$(find_latest_xcresult || true)"
 fi
 

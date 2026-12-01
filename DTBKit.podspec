@@ -84,6 +84,11 @@ Pod::Spec.new do |s|
     ss.dependency 'Toast-Swift', '~> 5.0.0'
     ss.dependency 'MJRefresh'
     # :source => 'https://github.com/darkThanBlack/Specs.git'
+  end
+
+  s.subspec 'Web' do |ss|
+    ss.source_files = 'Sources/Web/**/*'
+    ss.dependency 'DTBKit/UIKit'
     ss.dependency 'WKWebViewJavascriptBridge', '~> 1.2.4'
   end
   

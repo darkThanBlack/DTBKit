@@ -29,6 +29,7 @@ target 'DTBKit_Example' do
   pod 'DTBKit/Map', :path => '../'
   pod 'DTBKit/Basic', :path => '../', :testspecs => ['Tests']
   pod 'DTBKit/UIKit', :path => '../'
+  pod 'DTBKit/Web', :path => '../'
   
   # RPC
   #

@@ -33,7 +33,7 @@ extension DTB {
             }
             
             guard let url = anyUrl() else {
-                completedHandler?(.failure(NSError.dtb.create("empty url")))
+                completedHandler?(.failure(NSError(domain: "dtb.error", code: -1, userInfo: [NSLocalizedDescriptionKey: "empty url"])))
                 return
             }
             

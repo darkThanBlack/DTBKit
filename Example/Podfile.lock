@@ -27,6 +27,8 @@ PODS:
     - MJRefresh
     - SnapKit (~> 4.0.0)
     - Toast-Swift (~> 5.0.0)
+  - DTBKit/Web (0.0.1):
+    - DTBKit/UIKit
     - WKWebViewJavascriptBridge (~> 1.2.4)
   - Kingfisher (7.12.0)
   - MBProgressHUD (1.2.0)
@@ -70,6 +72,7 @@ DEPENDENCIES:
   - DTBKit/SDWebImage (from `../`)
   - DTBKit/Theme (from `../`)
   - DTBKit/UIKit (from `../`)
+  - DTBKit/Web (from `../`)
   - Kingfisher (= 7.12.0)
   - MBProgressHUD (= 1.2.0)
   - MJRefresh (= 3.7.9)
@@ -120,7 +123,7 @@ CHECKOUT OPTIONS:
 SPEC CHECKSUMS:
   Alamofire: 7193b3b92c74a07f85569e1a6c4f4237291e7496
   DoKit: be7712b87f2562de9893ae9ca6ba5f6d7455723d
-  DTBKit: 1603c93232c635d57220cc745eeeae32dc11cfd0
+  DTBKit: 8c20096d1e488ce117e2b7f7ce6d9bf2a94263e5
   Kingfisher: 53a10ea35051a436b5fb626ca2dd8f3144d755e9
   MBProgressHUD: 3ee5efcc380f6a79a7cc9b363dd669c5e1ae7406
   MJRefresh: ff9e531227924c84ce459338414550a05d2aea78
@@ -135,6 +138,6 @@ SPEC CHECKSUMS:
   Toast-Swift: 9b6a70f28b3bf0b96c40d46c0c4b9d6639846711
   WKWebViewJavascriptBridge: ce3e9e3723da3ea628635de4db7f583369a87e79
 
-PODFILE CHECKSUM: eb152d6fa9f39356aabb2b81c27742b6b91a6c3b
+PODFILE CHECKSUM: 88d71124bbecf2e704f711f40e1b734019bdb4a1
 
 COCOAPODS: 1.16.2
