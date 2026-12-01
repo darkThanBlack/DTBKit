@@ -40,7 +40,7 @@ extension DTB {
         init() {}
         
         func reload() {
-            // 头→尾遍历：业务 bundle 先注册，同名字体先注册者保留（业务覆盖默认）
+            // 头→尾遍历：先扫到的字体先注册，同名只注册一次
             for bundle in DTB.ThemeManager.shared.bundles {
                 searchCustomFonts(in: bundle)
             }

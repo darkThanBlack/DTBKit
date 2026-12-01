@@ -26,7 +26,7 @@
 DTB.Providers.register(KFRemoteImageProvider(), key: ...)
 
 // 之后通过 Theme 模块的图片接口即可使用 Kingfisher 加载
-imageView.dtb.setImage(key: "https://...")
+imageView.dtb.setImage(with: "https://...")
 ```
 
 ## SDWebImage
@@ -50,7 +50,7 @@ imageView.dtb.setImage(key: "https://...")
 
 ```swift
 DTB.Providers.register(SDRemoteImageProvider(), key: ...)
-imageView.dtb.setImage(key: "https://...")
+imageView.dtb.setImage(with: "https://...")
 ```
 
 ## ObjectMapper

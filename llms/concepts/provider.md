@@ -52,9 +52,7 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions ...
     DTB.Providers.register(DTB.DefaultHUDProvider(), key: DTB.Providers.hudKey)
     DTB.Providers.register(DTB.DefaultToastProvider(), key: DTB.Providers.toastKey)
     DTB.Providers.register(DTB.DefaultAlertProvider(), key: DTB.Providers.alertKey)
-    DTB.Providers.register(DTB.ColorManager.shared, key: DTB.Providers.colorKey)
-    DTB.Providers.register(DTB.I18NManager.shared, key: DTB.Providers.stringKey)
-    DTB.Providers.register(DTB.FontManager.shared, key: DTB.Providers.fontKey)
+    DTB.ThemeManager.shared.setup(bundles: [Bundle.main])
     
     // Window/Scene 相关
     DTB.Providers.register(DTB.DefaultWindowProvider(window), key: DTB.Providers.windowKey)

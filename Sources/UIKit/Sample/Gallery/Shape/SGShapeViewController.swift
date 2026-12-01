@@ -14,7 +14,7 @@ import UIKit
 
 extension DTB {
 
-    /// 叶子 item VC：展示 `shape_style.json`（读 `DefaultStylesProvider.mapper`），每个 key 一个 `ShapeView` 预览。
+    /// 叶子 item VC：展示 `shape_style.json`（读 `ThemeManager.debugSnapshot.styles`），每个 key 一个 `ShapeView` 预览。
     final class SGShapeViewController: DTB.BaseViewController {
 
         private var keys: [String] = []

@@ -14,7 +14,7 @@ import UIKit
 
 extension DTB {
 
-    /// 叶子 item VC：展示 `container_style.json`（读 `DefaultStylesProvider.mapper`），每个 key 一个 `ContainerView` 预览。
+    /// 叶子 item VC：展示 `container_style.json`（读 `ThemeManager.debugSnapshot.styles`），每个 key 一个 `ContainerView` 预览。
     final class SGContainerViewController: DTB.BaseViewController {
 
         private var keys: [String] = []

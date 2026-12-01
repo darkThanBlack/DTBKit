@@ -85,9 +85,9 @@
 
 | 功能 | 路径 | 说明 |
 |------|------|------|
-| 颜色 | theme.md | ColorManager + ColorProvider |
-| 字体 | theme.md | FontManager + FontProvider |
-| 国际化 | theme.md | I18NManager + StringProvider |
+| 颜色 | theme.md | ThemeManager + DefaultColorProvider |
+| 字体 | theme.md | ThemeManager + DefaultFontProvider |
+| 国际化 | theme.md | ThemeManager + DefaultI18NProvider |
 | 图片 | theme.md | LocalImageProvider / RemoteImageProvider |
 | 按钮样式 | theme-styles.md | ButtonStyle |
 | 文本样式 | theme-styles.md | TextStyle |

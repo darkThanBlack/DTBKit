@@ -14,7 +14,7 @@ import UIKit
 
 extension DTB {
 
-    /// 叶子 item VC：展示已注册的自定义字体（读 `FontManager.customFontNames`）。
+    /// 叶子 item VC：展示已注册的自定义字体（读 `ThemeManager.debugSnapshot.fonts`）。
     final class SGFontViewController: DTB.BaseViewController {
 
         private var names: [String] = []

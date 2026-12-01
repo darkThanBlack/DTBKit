@@ -20,13 +20,14 @@
 - 所有主题 json（`colors` / `string_*` / `*_style`）的顶层 key 统一加 `dtb.` 前缀
 - 业务自己的 key 避开 `dtb.` 开头
 - 主题 key 一律写完整字面量（含 `dtb.` 前缀），禁止 `"dtb." + 变量` 拼接——拼接让 `theme_audit.sh` 无法静态识别
-- 图片名（xcassets）与字体名（ttf/otf）天然有「同名后覆盖」效果，不加前缀
+- 图片名（xcassets）按来源优先级取首个命中；字体名（ttf/otf）同名只注册一次，均不加前缀
 - `hud01/hud02.json` 是 Lottie 动画、`Assets.xcassets/**/Contents.json` 是 Xcode 资源目录，均不加前缀
 
 ### bundle 链
-- `ThemeManager.bundles` 有序链，头=高优先级，业务显式传入（框架不自动发现默认主题包）
-- 颜色 / 字符串 / 样式：`reversed()` 遍历逐 key 覆盖（尾先填、头后填）
-- 字体 / 图片：正序遍历，先来先赢（业务 bundle 在头）
+- `ThemeManager.bundles` 为应用顺序：列表越靠后优先级越高（后覆盖）
+- 必须显式包含 `Bundle.main`，否则主工程资源不参与
+- 颜色 / 字符串 / 样式：正序遍历，后写入覆盖先写入
+- 字体只注册一次，同名忽略；图片按来源优先级，主题链仅兜底
 - `reloadData()` 顺序不变：颜色 → 字符串 → 字体 → 样式（样式解析时立即查颜色）
 
 ### 审计
@@ -85,10 +86,10 @@
 - **颜色收束**：Sample 内部颜色一律经 `DTB.SampleDepends` 写死 HEX（`UIColor.dtb.hex("…")`），不走 `.dtb.create`——画廊自身 UI 不随当前 mode 变化；值对应 `SportTheme/colors.json` 的 light 值。
 - **目录**：`Sources/UIKit/Sample/Gallery/` 下按 json/资源拆子文件夹，每个 SG VC 展示一类资源：`Button` / `Label` / `Color` / `I18N` / `Font` / `Shape` / `Gradient` / `Container` / `Text`。
 - **组件 demo 页**：`SGGridViewController`（Grid）/ `SGFlowViewController`（Flow）已从 Labs 迁入画廊，命名对齐画廊 `SG<Name>ViewController` 规范；demo item 视图 `GridDemoItem` / `FlowDemoItem` 亦随页迁入 `Sample/Gallery/{Grid,Flow}/`（离开 `Classes/View/Collection/`）；demo 页最外层统一「scrollview + stackview」包裹——内容超长可滚、未来头部加说明 label 无需动约束。
-- **已暴露的读入口**：`I18NManager.mapper`、`FontManager.customFontNames`、`DefaultStylesProvider.mapper` 已改 `private(set)`（对标 `ColorManager.mapper`），供 SG 页直接读解析结果。
+- **已暴露的读入口**：`ThemeManager.debugSnapshot`（internal）聚合 colors / strings / fonts / styles，供 SG 页直接读解析结果。
 - **数据源结论（重要）**：画廊**只读内存值**（manager 暴露的解析结果），不直接读原始 json——渲染只能来自解析结果，且 Sample 自己解析会绕过 `friendlyParser` / auto-dark 等继承兜底逻辑，造成「画廊显示与真实渲染分叉」。凡内存里缺、但要展示的（如 i18n 多语言），应下沉到对应 manager 补全，而非在 Sample 读 json；原始 json 的「源视图」作为独立 tab 按需再做。
-- **i18n 表头**：内存里只有单语言（`I18NManager.mapper` 只保留当前语言），故 `SGI18N` 表头只展示当前语言 key 一列（`currentKey ?? systemLanguageCode()`），不搞多列；多语言预览需先扩展 `I18NManager` 保留全语言 mapper + 补 `string_en.json`。
-- **style 展示**：`Shape` / `Gradient` / `Container` / `Label` 已实现——从 `DefaultStylesProvider.mapper` 取 `shape_style` / `gradient_style` / `container_style` / `label_style`，各自用 `ShapeView` / `GradientView` / `ContainerView` / `Label` 垂直遍历展示（一对一的专用控件）；shape 无 fill/stroke 时预览补一个 theme 填充以便观察圆角。
+- **i18n 表头**：`mapper` 为 key → language → string 的多语言结构，`SGI18N` 按 `LanguageMode.supported` 展示多列并高亮当前语言；`string_en.json` 缺失时该列为空。
+- **style 展示**：`Shape` / `Gradient` / `Container` / `Label` 已实现——从 `ThemeManager.debugSnapshot.styles` 取 `shape_style` / `gradient_style` / `container_style` / `label_style`，各自用 `ShapeView` / `GradientView` / `ContainerView` / `Label` 垂直遍历展示（一对一的专用控件）；shape 无 fill/stroke 时预览补一个 theme 填充以便观察圆角。
 - **待实现（空壳）**：`Text`（`text_style.json`）仍是占位 VC——`TextStyle` 没有一对一专用控件（只是 font+color，落到系统 UILabel），是否单独做展示页待定。
 - **组件 demo 页（Label / Button）**：已从空壳补全——上半「布局展示」（参数一致、约束不同：只约束位置 / 内容撑开 / 压缩折行 / 拉长，4 种各一），下半 `Label` 读 `label_style.json` 解析、`Button` 展示业务能力（纯文本 / 纯图片 / 自定义间距 / image 4 方向 / 主轴高度大于小于文字）。`button_style.json`（15 key）的解析展示仍待定（`ButtonStyle` 含 state/title/image 等 data 属性，见课题 3）；`label_style.json` 尚未创建，故 Label 解析部分仍空。
 

@@ -1,6 +1,6 @@
 # Theme — 样式系统
 
-> subspec: `DTBKit/Theme` | 源码: `Sources/Theme/Styles/`
+> subspec: `DTBKit/Theme` | 源码: `Sources/Theme/`
 
 ## 概述
 
@@ -12,14 +12,16 @@
 
 ```swift
 public protocol StylesProvider {
-    // 获取指定类型的默认样式
+    func createShapeStyle(_ param: Any?) -> DTB.ShapeStyle?
+    func createGradientStyle(_ param: Any?) -> DTB.GradientStyle?
+    func createTextStyle(_ param: Any?) -> DTB.TextStyle?
+    func createContainerStyle(_ param: Any?) -> DTB.ContainerStyle?
+    func createButtonStyle(_ param: Any?) -> DTB.ButtonStyle?
+    func createLabelStyle(_ param: Any?) -> DTB.LabelStyle?
 }
 ```
 
-注册方式：
-```swift
-DTB.Providers.register(DTB.DefaultStylesProvider(), key: DTB.Providers.stylesKey)
-```
+`DefaultStylesProvider` 由 `ThemeManager` 持有，`setup` 时自动注册；业务替换时直接注册自定义实现。
 
 ## 样式类型
 
@@ -38,12 +40,9 @@ DTB.Providers.register(DTB.DefaultStylesProvider(), key: DTB.Providers.stylesKey
 **创建方式**：
 
 ```swift
-// 从 Provider 或字典解析（推荐）
-let style = DTB.ContainerStyle.style(someParam)
-// 优先走 StylesProvider.createContainerStyle(_:)，fallback 到 [String: Any] 字典解析
-
-// 从字典解析
-let style = DTB.ContainerStyle(dict: ["margin": ..., "padding": ...])
+// 实例 / key / 内联字典均可
+let fromKey = DTB.ContainerStyle.style("dtb.card")
+let fromDict = DTB.ContainerStyle.style(["margin": ..., "padding": ...])
 
 // 直接构造
 let style = DTB.ContainerStyle(

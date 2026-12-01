@@ -14,7 +14,7 @@ import UIKit
 
 extension DTB {
 
-    /// 叶子 item VC：展示 `gradient_style.json`（读 `DefaultStylesProvider.mapper`），每个 key 一个 `GradientView` 预览。
+    /// 叶子 item VC：展示 `gradient_style.json`（读 `ThemeManager.debugSnapshot.styles`），每个 key 一个 `GradientView` 预览。
     final class SGGradientViewController: DTB.BaseViewController {
 
         private var keys: [String] = []

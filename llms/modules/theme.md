@@ -4,7 +4,7 @@
 
 ## 概述
 
-Theme 模块通过 Provider 模式提供可定制的主题系统。调用方注册自定义实现，框架通过统一的接口获取主题资源。
+Theme 模块通过 Provider 模式提供可定制的主题系统。内置实现由 `ThemeManager` 统一持有和注册，业务可替换单个 Provider。
 
 ## 子模块
 
@@ -20,27 +20,20 @@ Theme 模块通过 Provider 模式提供可定制的主题系统。调用方注�
 ### ColorProvider 协议
 
 ```swift
-// 核心协议，定义颜色获取接口
 public protocol ColorProvider {
-    func color(for key: String) -> UIColor?
+    func create(_ param: Any?) -> UIColor?
 }
 ```
 
-### ColorManager（默认实现）
+### DefaultColorProvider（默认实现）
+
+由 `ThemeManager` 持有，`setup` 时自动注册，业务无需手动注册。读取 bundle 链中的 `colors.json`，按 `ColorMode` 选择 light / dark。
+
+### UIColor 扩展
 
 ```swift
-DTB.ColorManager.shared   // 默认的颜色管理器
-```
-
-注册方式：
-```swift
-DTB.Providers.register(DTB.ColorManager.shared, key: DTB.Providers.colorKey)
-```
-
-### UIColor 实例扩展
-
-```swift
-color.dtb.xxx()  // UIColor 的 Theme 相关扩展
+UIColor.dtb.create("dtb.bg")            // 颜色，失败回落 .red
+UIColor.dtb.create(nullable: "dtb.bg")  // 颜色，失败返回 nil
 ```
 
 ## Font — 字体系统
@@ -49,8 +42,7 @@ color.dtb.xxx()  // UIColor 的 Theme 相关扩展
 
 ```swift
 public protocol FontProvider {
-    // 获取指定样式的字体
-    func font(for style: FontStyle) -> UIFont
+    func create(_ param: Any?) -> UIFont?
 }
 ```
 
@@ -62,22 +54,15 @@ public struct FontStyle {
 }
 ```
 
-### FontManager（默认实现）
+### DefaultFontProvider（默认实现）
 
-```swift
-DTB.FontManager.shared
-```
-
-注册方式：
-```swift
-DTB.Providers.register(DTB.FontManager.shared, key: DTB.Providers.fontKey)
-```
+由 `ThemeManager` 持有，`setup` 时自动注册。负责扫描 bundle 链中的 `.ttf` / `.otf` 并完成注册。
 
 ### UIFont 扩展
 
 ```swift
-UIFont.dtb.create(10, name: "Lora")          // 创建自定义字体
-UIFont.dtb.create("Gloock", size: 13.0, weight: .regular)
+UIFont.dtb.create(size: 13.0, weight: .regular, name: "Lora")
+UIFont.dtb.create(["size": 13.0, "weight": "medium"])
 ```
 
 ## I18N — 国际化
@@ -86,25 +71,20 @@ UIFont.dtb.create("Gloock", size: 13.0, weight: .regular)
 
 ```swift
 public protocol StringProvider {
-    func string(for key: String) -> String
+    func create(_ param: Any?) -> String
+    func create(format key: String, _ args: [String]) -> String
 }
 ```
 
-### I18NManager（默认实现）
+### DefaultI18NProvider（默认实现）
 
-```swift
-DTB.I18NManager.shared
-```
-
-注册方式：
-```swift
-DTB.Providers.register(DTB.I18NManager.shared, key: DTB.Providers.stringKey)
-```
+由 `ThemeManager` 持有，`setup` 时自动注册。解析 `string_<language>.json`，按 `LanguageMode` 选择当前语言。
 
 ### String 扩展
 
 ```swift
-"some_key".dtb.localized()  // → String
+String.dtb.create("dtb.common.hint")              // → String
+String.dtb.create(format: "dtb.deep.disk.load.time", "12:00")
 ```
 
 ## Image — 图片管理
@@ -120,21 +100,40 @@ DTB.Providers.register(DTB.I18NManager.shared, key: DTB.Providers.stringKey)
 ### UIButton / UIImageView / UIImage 扩展
 
 ```swift
-// 设置图片
-button.dtb.setImage(key: "icon_name")
-imageView.dtb.setImage(key: "banner")
+button.dtb.setImage(with: "https://...")
+imageView.dtb.setImage(with: "https://...", placeholder: "placeholder")
 
-// UIImage 处理
-image.dtb.xxx()
+UIImage.dtb.local("dtb.circle")   // 本地图，bundle 可空
+UIImage.dtb.remote("https://...")
 ```
 
-## 注册示例
+## ThemeManager
+
+业务只需要接触 `ThemeManager`：
 
 ```swift
-// AppDelegate 中一次性注册
-DTB.Providers.register(DTB.ColorManager.shared, key: DTB.Providers.colorKey)
-DTB.Providers.register(DTB.I18NManager.shared, key: DTB.Providers.stringKey)
-DTB.Providers.register(DTB.FontManager.shared, key: DTB.Providers.fontKey)
+// bundle 链：按应用顺序排列，后面的覆盖前面的
+// 必须显式包含 Bundle.main，否则主工程资源不参与
+DTB.ThemeManager.shared.setup(bundles: [主题包, Bundle.main])
+
+// 色彩模式：followSystem / light / dark
+DTB.ThemeManager.shared.update(colorMode: .dark)
+
+// 语言：followSystem / zh / en
+DTB.ThemeManager.shared.update(language: .zh)
+
+// 全量刷新
+DTB.ThemeManager.shared.reloadData()
+```
+
+`setup` 会自动注册内置的 Color / Font / I18N / Style / LocalImage Provider。
+
+### 替换单个 Provider
+
+内置实现只负责默认值；业务可在 `setup` 之后注册自定义 Provider 覆盖对应 key：
+
+```swift
+DTB.Providers.register(MyColorProvider(), key: DTB.Providers.colorKey)
 ```
 
 ## 关联

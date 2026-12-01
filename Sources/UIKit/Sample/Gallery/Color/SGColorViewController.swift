@@ -14,7 +14,7 @@ import UIKit
 
 extension DTB {
 
-    /// 叶子 item VC：渲染主题色板（直接读 `ThemeManager.colorMapper` 的解析结果）。
+    /// 叶子 item VC：渲染主题色板（直接读 `ThemeManager.debugSnapshot.colors` 的解析结果）。
     final class SGColorViewController: DTB.BaseViewController {
 
         private var keys: [String] = []

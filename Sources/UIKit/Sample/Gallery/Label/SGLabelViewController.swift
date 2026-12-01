@@ -18,7 +18,7 @@ extension DTB {
     ///
     /// 分上下两部分：
     /// - 布局展示：参数完全一致、约束不同下 label 的视觉表现；
-    /// - `label_style.json` 解析结果（读 `DefaultStylesProvider.mapper`，每个 key 一个 `Label` 预览）。
+    /// - `label_style.json` 解析结果（读 `ThemeManager.debugSnapshot.styles`，每个 key 一个 `Label` 预览）。
     final class SGLabelViewController: DTB.BaseViewController {
 
         /// 示例文字：所有 label 一致、长短适中，便于演示折行与压缩省略。
