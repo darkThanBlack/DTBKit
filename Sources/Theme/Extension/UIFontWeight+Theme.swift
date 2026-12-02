@@ -30,8 +30,8 @@ extension DTB.StaticWrapper where T == UIFont.Weight {
                 break
             }
         }
-        if let raw = param as? CGFloat {
-            return UIFont.Weight(raw)
+        if let raw = DTB.any.double(param) {
+            return UIFont.Weight(CGFloat(raw))
         }
         return nil
     }

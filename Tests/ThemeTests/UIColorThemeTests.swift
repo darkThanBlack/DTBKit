@@ -34,10 +34,14 @@ final class UIColorThemeTests: XCTestCase {
         XCTAssertEqual(UIColor.dtb.anyHex("FF0000"), UIColor.red)
         XCTAssertEqual(UIColor.dtb.anyHex("#FF0000"), UIColor.red)
         XCTAssertEqual(UIColor.dtb.anyHex("0xFF0000"), UIColor.red)
-        XCTAssertNotNil(UIColor.dtb.anyHex("FF0000.50"))
+        XCTAssertEqual(UIColor.dtb.anyHex(123), UIColor.dtb.hex(123))
+        XCTAssertEqual(UIColor.dtb.anyHex("FF0000.50")?.cgColor.alpha ?? -1, 0.5, accuracy: 0.001)
+        XCTAssertEqual(UIColor.dtb.anyHex("FF0000.100")?.cgColor.alpha ?? -1, 1.0, accuracy: 0.001)
         XCTAssertNil(UIColor.dtb.anyHex("zzz"))
         XCTAssertNil(UIColor.dtb.anyHex(nil))
-        XCTAssertNil(UIColor.dtb.anyHex(123))
+        XCTAssertNil(UIColor.dtb.anyHex("ZZZZZZ.50"))
+        XCTAssertNil(UIColor.dtb.anyHex("FF0000.50.50"))
+        XCTAssertNil(UIColor.dtb.anyHex("FF0000.101"))
     }
 
     func testLuminance() {

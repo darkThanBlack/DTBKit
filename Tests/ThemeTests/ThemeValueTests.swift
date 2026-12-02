@@ -40,6 +40,9 @@ final class ThemeValueTests: XCTestCase {
         XCTAssertEqual(UIFont.Weight.dtb("heavy"), .heavy)
         XCTAssertEqual(UIFont.Weight.dtb("black"), .black)
         XCTAssertEqual(UIFont.Weight.dtb(CGFloat(0.5)), UIFont.Weight(rawValue: 0.5))
+        XCTAssertEqual(UIFont.Weight.dtb(Double(0.5)), UIFont.Weight(rawValue: 0.5))
+        XCTAssertEqual(UIFont.Weight.dtb(Int(3)), UIFont.Weight(rawValue: 3))
+        XCTAssertEqual(UIFont.Weight.dtb(NSNumber(value: 0.5)), UIFont.Weight(rawValue: 0.5))
         XCTAssertNil(UIFont.Weight.dtb("bogus"))
         XCTAssertNil(UIFont.Weight.dtb(nil))
     }

@@ -41,16 +41,14 @@ extension DTB.StaticWrapper where T: UIColor {
     
     /// 兼容模式
     ///
-    /// - 允许 Int64 / String
+    /// - 允许 Int / Int64 / String
     /// - 允许 "#" "0x" 前缀
     /// - 允许 rgb, rgba, rgb.a
     public func anyHex(_ value: Any?) -> UIColor? {
-        if let i = value as? Int64 {
-            return hex(i)
-        }
+        if let i = value as? Int64 { return hex(i) }
+        if let i = value as? Int { return hex(Int64(i)) }
         guard let value = value as? String else { return nil }
         let s = upper(value)
-        
         if s.count == 6, let i = Int64(s, radix: 16) {
             return hex(i)
         }
@@ -59,16 +57,16 @@ extension DTB.StaticWrapper where T: UIColor {
             return hex(rgba: i)
         }
         
-        // 兼容 rgb.a 形式, a 是一个十进制的两位数(0, 100)，代表透明度的百分比
+        // 兼容 rgb.a 形式, a 是一个十进制的两位数(0, 100)，代表透明度的百分比，常见于某些设计工具的自定义规范
         //
-        // 常见于某些设计工具的自定义规范
-        if s.contains("."),
-           let rgb = s.components(separatedBy: ".").first,
-           let a = s.components(separatedBy: ".").last,
-           rgb.count == 6,
-           let ap = Int(a),
-           ap >= 0 {
-            return hex(rgb, alpha: CGFloat(ap / 100))
+        // e.g. FF2534.44 含义为 hex FF2534, 44% 透明度
+        let parts = s.components(separatedBy: ".")
+        if parts.count == 2,
+           parts[0].count == 6,
+           let rgb = Int64(parts[0], radix: 16),
+           let ap = DTB.any.cgFloat(parts[1]),
+           ap >= 0, ap <= 100 {
+            return hex(rgb, alpha: ap / 100.0)
         }
         DTB.console.error(s)
         return nil
