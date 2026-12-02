@@ -1,29 +1,47 @@
 # https://github.com/yonaskolb/XcodeGen/blob/master/Docs/ProjectSpec.md
 # https://help.apple.com/xcode/mac/9.0/index.html?localePath=en.lproj#/dev7fe737ce0
 
-# 专门用于代码覆盖率统计, 避免影响主工程文件引用
 name: CodeCoverage
 attributes:
   ORGANIZATIONNAME: darkThanBlack
+
+packages:
+  SnapKit:
+    url: https://github.com/SnapKit/SnapKit
+    from: 5.0.0
+  Toast:
+    url: https://github.com/scalessec/Toast-Swift
+    from: 5.0.0
+  ObjectMapper:
+    url: https://github.com/tristanhimmelman/ObjectMapper
+    exactVersion: 4.2.0
+  Kingfisher:
+    url: https://github.com/onevcat/Kingfisher
+    from: 7.12.0
+  SDWebImage:
+    url: https://github.com/SDWebImage/SDWebImage
+    from: 5.21.3
+  MJRefresh:
+    url: https://github.com/CoderMJLee/MJRefresh
+    from: 3.7.9
+
+settings:
+  base:
+    GENERATE_INFOPLIST_FILE: true
+    ENABLE_TESTABILITY: YES
+    SWIFT_VERSION: 5.0
+
 targets:
-  # 单独编译每个子模块, 并以 target 的形式依赖
+
   DTBKit_Core:
     type: framework
     platform: [iOS]
     platformSuffix: ""
     deploymentTarget:
       iOS: 12.0
-    # scheme:
-    #   testTargets:
-    #     - DTBKit_Basic_Tests
-    #   gatherCoverageData: true
     sources:
       - path: "../Sources/Core"
-    settings:
-      base:
-        GENERATE_INFOPLIST_FILE: true
-        ENABLE_TESTABILITY: YES
-        
+
   DTBKit_Basic:
     type: framework
     platform: [iOS]
@@ -34,10 +52,6 @@ targets:
       - path: "../Sources/Basic"
     dependencies:
       - target: DTBKit_Core
-    settings:
-      base:
-        GENERATE_INFOPLIST_FILE: true
-        ENABLE_TESTABILITY: YES
 
   DTBKit_Theme:
     type: framework
@@ -49,40 +63,149 @@ targets:
       - path: "../Sources/Theme"
     dependencies:
       - target: DTBKit_Core
+
+  DTBKit_ObjectMapper:
+    type: framework
+    platform: [iOS]
+    platformSuffix: ""
+    deploymentTarget:
+      iOS: 12.0
+    sources:
+      - path: "../Sources/ObjectMapper"
+    dependencies:
+      - target: DTBKit_Core
+      - package: ObjectMapper
+
+  DTBKit_Kingfisher:
+    type: framework
+    platform: [iOS]
+    platformSuffix: ""
+    deploymentTarget:
+      iOS: 12.0
+    sources:
+      - path: "../Sources/Kingfisher"
+    dependencies:
+      - target: DTBKit_Basic
+      - package: Kingfisher
+
+  DTBKit_SDWebImage:
+    type: framework
+    platform: [iOS]
+    platformSuffix: ""
+    deploymentTarget:
+      iOS: 12.0
+    sources:
+      - path: "../Sources/SDWebImage"
+    dependencies:
+      - target: DTBKit_Basic
+      - package: SDWebImage
+
+  DTBKit_Map:
+    type: framework
+    platform: [iOS]
+    platformSuffix: ""
+    deploymentTarget:
+      iOS: 12.0
+    sources:
+      - path: "../Sources/Map"
+    dependencies:
+      - target: DTBKit_Basic
+
+  DTBKit_Stream:
+    type: framework
+    platform: [iOS]
+    platformSuffix: ""
+    deploymentTarget:
+      iOS: 12.0
+    sources:
+      - path: "../Sources/Stream"
+    dependencies:
+      - target: DTBKit_Basic
+
+  DTBKit_SportTheme:
+    type: bundle
+    platform: [iOS]
+    platformSuffix: ""
+    deploymentTarget:
+      iOS: 12.0
+    sources:
+      - path: "../Sources/Resources/SportTheme"
+        excludes:
+          - "**/.DS_Store"
     settings:
       base:
-        GENERATE_INFOPLIST_FILE: true
-        ENABLE_TESTABILITY: YES
+        PRODUCT_NAME: DTBKitSportTheme
+        PRODUCT_BUNDLE_IDENTIFIER: org.darkThanBlack.dtbkit.sporttheme
+        SKIP_INSTALL: YES
 
-  # 用于单独统计子模块的代码覆盖率, 普通测试走 cocoapods 的生成即可
+  WKWebViewJavascriptBridge:
+    type: framework
+    platform: [iOS]
+    platformSuffix: ""
+    deploymentTarget:
+      iOS: 12.0
+    sources:
+      - path: "../Example/Pods/WKWebViewJavascriptBridge/WKWebViewJavascriptBridge"
+        excludes:
+          - "*.h"
+
+  DTBKit_UIKit:
+    type: framework
+    platform: [iOS]
+    platformSuffix: ""
+    deploymentTarget:
+      iOS: 12.0
+    sources:
+      - path: "../Sources/UIKit"
+    dependencies:
+      - target: DTBKit_Basic
+      - target: DTBKit_Theme
+      - target: DTBKit_SportTheme
+        link: false
+      - package: SnapKit
+      - package: Toast
+
+  DTBKit_Web:
+    type: framework
+    platform: [iOS]
+    platformSuffix: ""
+    deploymentTarget:
+      iOS: 12.0
+    sources:
+      - path: "../Sources/Web"
+    dependencies:
+      - target: DTBKit_Basic
+      - target: DTBKit_Theme
+      - target: DTBKit_UIKit
+      - target: WKWebViewJavascriptBridge
+      - package: MJRefresh
+
   DTBKit_Basic_Tests:
     type: bundle.unit-test
     platform: [iOS]
     platformSuffix: ""
+    deploymentTarget:
+      iOS: 12.0
     sources:
       - path: "../Tests"
         group: "Unit Tests"
     settings:
-      # 以前没有 ``BUNDLE_EXECUTABLE_FOLDER_PATH`` 定义, 参见 https://developer.apple.com/forums/thread/723699
-      # TEST_HOST: $(BUILT_PRODUCTS_DIR)/DTBKit_Example.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/DTBKit_Example
-      PRODUCT_BUNDLE_IDENTIFIER: org.darkThanBlack.demo.DTBKit
-      BUNDLE_LOADER: $(TEST_HOST)
-      GENERATE_INFOPLIST_FILE: true
-      IPHONEOS_DEPLOYMENT_TARGET: 12.0
-      SWIFT_VERSION: 5.0
-      # 注释以便 Xcode 15.3 Uni-Test 成功运行
-      # EXCLUDED_ARCHS[sdk=iphonesimulator*]: arm64
-      CLANG_CXX_LANGUAGE_STANDARD: "gnu++20"
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: org.darkThanBlack.demo.DTBKit
+        BUNDLE_LOADER: $(TEST_HOST)
+        CLANG_CXX_LANGUAGE_STANDARD: "gnu++20"
     dependencies:
       - target: DTBKit_Core
       - target: DTBKit_Basic
       - target: DTBKit_Theme
 
 schemes:
+  DTBKit_Core:
+    build:
+      targets: { DTBKit_Core: all }
   DTBKit_Basic:
     build:
-      targets:
-        DTBKit_Basic: all
+      targets: { DTBKit_Basic: all }
     test:
       config: Debug
       gatherCoverageData: true
@@ -91,3 +214,33 @@ schemes:
       postActions:
         - name: Coverage Report
           script: "COVERAGE_PREFIXES='Sources/Core:Sources/Basic:Sources/Theme' \"$SRCROOT/../Scripts/coverage_report.sh\""
+  DTBKit_Theme:
+    build:
+      targets: { DTBKit_Theme: all }
+  DTBKit_ObjectMapper:
+    build:
+      targets: { DTBKit_ObjectMapper: all }
+  DTBKit_Kingfisher:
+    build:
+      targets: { DTBKit_Kingfisher: all }
+  DTBKit_SDWebImage:
+    build:
+      targets: { DTBKit_SDWebImage: all }
+  DTBKit_Map:
+    build:
+      targets: { DTBKit_Map: all }
+  DTBKit_Stream:
+    build:
+      targets: { DTBKit_Stream: all }
+  DTBKit_SportTheme:
+    build:
+      targets: { DTBKit_SportTheme: all }
+  WKWebViewJavascriptBridge:
+    build:
+      targets: { WKWebViewJavascriptBridge: all }
+  DTBKit_UIKit:
+    build:
+      targets: { DTBKit_UIKit: all }
+  DTBKit_Web:
+    build:
+      targets: { DTBKit_Web: all }
