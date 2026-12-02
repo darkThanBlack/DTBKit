@@ -1,5 +1,5 @@
 //
-//  UIImage+UI.swift
+//  UIImage+Theme.swift
 //  Pods
 //
 //  Created by moonShadow on 2026/5/26
@@ -23,19 +23,4 @@ extension DTB.StaticWrapper where T: UIImage {
         }
         return nil
     }
-    
-    /// 加载网络图片
-    ///
-    ///
-    public func remote(_ value: Any?, completedHandler: ((Swift.Result<UIImage, Error>) -> ())? = nil) {
-        if let p = DTB.Providers.get(DTB.Providers.remoteImageKey) {
-            p.remote(value, completedHandler: completedHandler)
-        }
-    }
-    
-    /// TODO: adapter design
-    public func callAsFunction(_ param: Any?) -> UIImage? {
-        return local(param)
-    }
-    
 }

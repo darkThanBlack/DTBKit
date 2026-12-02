@@ -212,7 +212,7 @@ extension DTB.ButtonStyle {
             textColor: dict["textColor"] == nil ? nil : UIColor.dtb(dict["textColor"]),
             font: dict["font"] == nil ? nil : UIFont.dtb(dict["font"]),
             attributedText: nil,
-            image: UIImage.dtb(dict["image"]),
+            image: UIImage.dtb.local(dict["image"]),
             tintColor: UIColor.dtb(nullable: dict["tintColor"]),
             imageSize: DTB.any.cgSize(dict["imageSize"]),
             imageDirection: DTB.FourDirection(rawValue: (dict["imageDirection"] as? String) ?? ""),

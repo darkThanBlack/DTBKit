@@ -52,13 +52,13 @@ Pod::Spec.new do |s|
   
   s.subspec 'Kingfisher' do |ss|
     ss.source_files = 'Sources/Kingfisher/**/*'
-    ss.dependency 'DTBKit/Theme'
+    ss.dependency 'DTBKit/Basic'
     ss.dependency 'Kingfisher'
   end
   
   s.subspec 'SDWebImage' do |ss|
     ss.source_files = 'Sources/SDWebImage/**/*'
-    ss.dependency 'DTBKit/Theme'
+    ss.dependency 'DTBKit/Basic'
     ss.dependency 'SDWebImage'
   end
   

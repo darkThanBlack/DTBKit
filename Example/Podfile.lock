@@ -7,7 +7,7 @@ PODS:
     - DTBKit/Core
   - DTBKit/Core (0.0.1)
   - DTBKit/Kingfisher (0.0.1):
-    - DTBKit/Theme
+    - DTBKit/Basic
     - Kingfisher
   - DTBKit/Map (0.0.1):
     - DTBKit/Basic
@@ -15,7 +15,7 @@ PODS:
     - DTBKit/Core
     - ObjectMapper
   - DTBKit/SDWebImage (0.0.1):
-    - DTBKit/Theme
+    - DTBKit/Basic
     - SDWebImage
   - DTBKit/SportTheme (0.0.1)
   - DTBKit/Theme (0.0.1):
@@ -123,7 +123,7 @@ CHECKOUT OPTIONS:
 SPEC CHECKSUMS:
   Alamofire: 7193b3b92c74a07f85569e1a6c4f4237291e7496
   DoKit: be7712b87f2562de9893ae9ca6ba5f6d7455723d
-  DTBKit: 8c20096d1e488ce117e2b7f7ce6d9bf2a94263e5
+  DTBKit: 52ecc3f9099fd4bca5e35848cb0c4bb255d7b73e
   Kingfisher: 53a10ea35051a436b5fb626ca2dd8f3144d755e9
   MBProgressHUD: 3ee5efcc380f6a79a7cc9b363dd669c5e1ae7406
   MJRefresh: ff9e531227924c84ce459338414550a05d2aea78
