@@ -40,7 +40,7 @@ extension DTB {
             return nil
         }
 
-        var key: String {
+        public var key: String {
             switch self {
             case .followSystem:  return systemColorStyle() ?? "light"
             case .light:         return "light"

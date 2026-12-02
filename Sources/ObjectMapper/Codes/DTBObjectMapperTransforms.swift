@@ -9,7 +9,7 @@
 //  Contact me: [GitHub](https://github.com/darkThanBlack)
 //
 
-import ObjectMapper
+import Foundation
 
 extension DTB {
     

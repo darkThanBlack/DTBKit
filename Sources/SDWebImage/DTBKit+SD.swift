@@ -10,3 +10,12 @@
 //
 
 import UIKit
+
+#if canImport(DTBKit_Basic)
+@_exported import DTBKit_Basic
+#endif
+
+#if canImport(SDWebImage)
+@_exported import SDWebImage
+#endif
+

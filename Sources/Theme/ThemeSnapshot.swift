@@ -14,14 +14,14 @@ import UIKit
 extension DTB {
 
     /// 
-    struct ThemeSnapshot {
+    public struct ThemeSnapshot {
 
-        let colors: [String: [String: UIColor]]
+        public let colors: [String: [String: UIColor]]
 
-        let strings: [String: [String: String]]
+        public let strings: [String: [String: String]]
 
-        let fonts: Set<String>
+        public let fonts: Set<String>
 
-        let styles: [String: [String: Any]]
+        public let styles: [String: [String: Any]]
     }
 }

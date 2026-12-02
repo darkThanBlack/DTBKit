@@ -10,3 +10,12 @@
 //
 
 import UIKit
+
+#if canImport(DTBKit_Basic)
+@_exported import DTBKit_Basic
+#endif
+
+#if canImport(Kingfisher)
+@_exported import Kingfisher
+#endif
+

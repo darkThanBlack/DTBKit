@@ -9,6 +9,8 @@
 //  Contact me: [GitHub](https://github.com/darkThanBlack)
 //
 
+import UIKit
+
 extension DTB {
     
     public class DefaultHUDProvider: DTB.Providers.HUDProvider {

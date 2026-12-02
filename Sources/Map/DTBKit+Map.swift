@@ -14,4 +14,9 @@ import UIKit
 import MapKit
 import CoreLocation
 
+#if canImport(DTBKit_Basic)
+@_exported import DTBKit_Basic
+#endif
+
+
 extension CLLocationCoordinate2D: DTB.Structable {}

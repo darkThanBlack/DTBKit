@@ -10,7 +10,6 @@
 //
 
 import UIKit
-import SDWebImage
 
 extension DTB {
     

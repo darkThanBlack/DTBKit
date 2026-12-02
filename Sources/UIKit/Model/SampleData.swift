@@ -9,6 +9,8 @@
 //  Contact me: [GitHub](https://github.com/darkThanBlack)
 //
 
+import UIKit
+
 extension DTB {
     
     /// For simple business data | 提供了一些常见字段用于简单业务处理

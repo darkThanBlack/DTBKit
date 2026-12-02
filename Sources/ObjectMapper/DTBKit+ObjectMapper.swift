@@ -10,3 +10,12 @@
 //
 
 import UIKit
+
+#if canImport(DTBKit_Core)
+@_exported import DTBKit_Core
+#endif
+
+#if canImport(ObjectMapper)
+@_exported import ObjectMapper
+#endif
+

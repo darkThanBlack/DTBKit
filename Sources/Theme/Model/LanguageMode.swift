@@ -43,7 +43,7 @@ extension DTB {
             return nil
         }
 
-        var key: String {
+        public var key: String {
             switch self {
             case .followSystem:
                 return systemLanguageKey() ?? "zh"

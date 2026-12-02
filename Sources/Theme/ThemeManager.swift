@@ -39,7 +39,7 @@ extension DTB {
         
         public private(set) var bundles: [Bundle] = [.main]
         
-        var debugSnapshot: DTB.ThemeSnapshot {
+        public var debugSnapshot: DTB.ThemeSnapshot {
             return DTB.ThemeSnapshot(
                 colors: color.mapper,
                 strings: i18n.mapper,

@@ -9,7 +9,24 @@
 //  Contact me: [GitHub](https://github.com/darkThanBlack)
 //
 
+import UIKit
+
 @_exported import SnapKit
+
+#if canImport(Toast)
+@_exported import Toast
+#elseif canImport(Toast_Swift)
+@_exported import Toast_Swift
+#endif
+
+#if canImport(DTBKit_Basic)
+@_exported import DTBKit_Basic
+#endif
+
+#if canImport(DTBKit_Theme)
+@_exported import DTBKit_Theme
+#endif
+
 
 extension DTB.Notifications {
     
