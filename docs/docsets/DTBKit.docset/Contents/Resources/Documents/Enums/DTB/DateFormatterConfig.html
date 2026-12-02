@@ -1,0 +1,1996 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>DateFormatterConfig Structure Reference</title>
+    <link rel="stylesheet" type="text/css" href="../../css/jazzy.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/highlight.css" />
+    <meta charset='utf-8'>
+    <script src="../../js/jquery.min.js" defer></script>
+    <script src="../../js/jazzy.js" defer></script>
+    
+    <script src="../../js/lunr.min.js" defer></script>
+    <script src="../../js/typeahead.jquery.js" defer></script>
+    <script src="../../js/jazzy.search.js" defer></script>
+  </head>
+  <body>
+    <a name="//apple_ref/swift/Struct/DateFormatterConfig" class="dashAnchor"></a>
+    <a title="DateFormatterConfig Structure Reference"></a>
+    <header>
+      <div class="content-wrapper">
+        <p><a href="../../index.html">DTBKit 0.0.1 Docs</a> (54% documented)</p>
+        <p class="header-right"><a href="https://github.com/darkThanBlack/DTBKit"><img src="../../img/gh.png" alt="GitHub"/>View on GitHub</a></p>
+        <div class="header-right">
+          <form role="search" action="../../search.json">
+            <input type="text" placeholder="Search documentation" data-typeahead>
+          </form>
+        </div>
+      </div>
+    </header>
+    <div class="content-wrapper">
+      <p id="breadcrumbs">
+        <a href="../../index.html">DTBKit</a>
+        <img id="carat" src="../../img/carat.png" alt=""/>
+        <a href="../../Enums.html">Enumerations</a>
+        <img id="carat" src="../../img/carat.png" alt=""/>
+        <a href="../../Enums/DTB.html">DTB</a>
+        <img id="carat" src="../../img/carat.png" alt=""/>
+        DateFormatterConfig Structure Reference
+      </p>
+    </div>
+    <div class="content-wrapper">
+      <nav class="sidebar">
+        <ul class="nav-groups">
+          <li class="nav-group-name">
+            <a href="../../Classes.html">Classes</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Classes/LayoutManager.html">LayoutManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Classes/ReflectManager.html">ReflectManager</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../../Enums.html">Enumerations</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB.html">DTB</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Wrapper.html">– Wrapper</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Alignment.html">– Alignment</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Axis.html">– Axis</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Regulars.html">– Regulars</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Providers.html">– Providers</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DiskCacheManager.html">– DiskCacheManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileCacheProvider.html">– FileCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/URLCacheProvider.html">– URLCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/WebViewCacheProvider.html">– WebViewCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/StaticWrapper.html">– StaticWrapper</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DateFormatterConfig.html">– DateFormatterConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/NumberFormatterConfig.html">– NumberFormatterConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AttributedStyle.html">– AttributedStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/HFBehaviors.html">– HFBehaviors</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AppManager.html">– AppManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ConfigManager.html">– ConfigManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/WeekdayTypes.html">– WeekdayTypes</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DateDurationFormatTypes.html">– DateDurationFormatTypes</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DateRelativeRule.html">– DateRelativeRule</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultSceneProvider.html">– DefaultSceneProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultWindowProvider.html">– DefaultWindowProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ConstKey.html">– ConstKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Weaker.html">– Weaker</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ConsoleManager.html">– ConsoleManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AnyConvert.html">– AnyConvert</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Kitable.html">– Kitable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Structable.html">– Structable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Notifications.html">– Notifications</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/NumberCheckable.html">– NumberCheckable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/OptionalCheckable.html">– OptionalCheckable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/KFButtonSetImageProvider.html">– KFButtonSetImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/KFCacheProvider.html">– KFCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/KFImageViewSetImageProvider.html">– KFImageViewSetImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/KFRemoteImageProvider.html">– KFRemoteImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LongTransform.html">– LongTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LongListTransform.html">– LongListTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DoubleTransform.html">– DoubleTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/GenericTransform.html">– GenericTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DictTransform.html">– DictTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SDButtonSetImageProvider.html">– SDButtonSetImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SDCacheProvider.html">– SDCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SDImageViewSetImageProvider.html">– SDImageViewSetImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SDRemoteImageProvider.html">– SDRemoteImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultLocalImageProvider.html">– DefaultLocalImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ShapeStyle.html">– ShapeStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/GradientStyle.html">– GradientStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TextStyle.html">– TextStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ContainerStyle.html">– ContainerStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ButtonStyle.html">– ButtonStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LabelStyle.html">– LabelStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ColorMode.html">– ColorMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CornerRadiusStyle.html">– CornerRadiusStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/EightDirection.html">– EightDirection</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FontStyle.html">– FontStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FourDirection.html">– FourDirection</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LanguageMode.html">– LanguageMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ThemeContext.html">– ThemeContext</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ThemeManager.html">– ThemeManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ThemeSnapshot.html">– ThemeSnapshot</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AlertAction.html">– AlertAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Alert.html">– Alert</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AttributeAlertAction.html">– AttributeAlertAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AttributeAlert.html">– AttributeAlert</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultAlertProvider.html">– DefaultAlertProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultAlertViewController.html">– DefaultAlertViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ControlStateConfigable.html">– ControlStateConfigable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseControl.html">– BaseControl</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseView.html">– BaseView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseViewController.html">– BaseViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LayoutEventLazyFireTiming.html">– LayoutEventLazyFireTiming</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LayoutEventLazyFireable.html">– LayoutEventLazyFireable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseSelfSizingView.html">– BaseSelfSizingView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Button.html">– Button</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingFlowConfig.html">– SelfSizingFlowConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingFlowViewDataSource.html">– SelfSizingFlowViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingFlowView.html">– SelfSizingFlowView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingGridConfig.html">– SelfSizingGridConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingGridDataSource.html">– SelfSizingGridDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingGridView.html">– SelfSizingGridView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Container.html">– Container</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ContainerView.html">– ContainerView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/EdgeLabel.html">– EdgeLabel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserNodeCell.html">– FileBrowserNodeCell</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserPathDataSource.html">– FileBrowserPathDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserNodeDataSource.html">– FileBrowserNodeDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserDelegate.html">– FileBrowserDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserView.html">– FileBrowserView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileListViewDelegate.html">– FileListViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileListView.html">– FileListView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PathNode.html">– PathNode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileNodeKind.html">– FileNodeKind</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileNode.html">– FileNode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FilePathStack.html">– FilePathStack</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileRowView.html">– FileRowView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PathBarViewDataSource.html">– PathBarViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PathBarViewDelegate.html">– PathBarViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PathBarView.html">– PathBarView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/GradientView.html">– GradientView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Label.html">– Label</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LinkTextViewDelegate.html">– LinkTextViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LinkTextView.html">– LinkTextView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ReusableCell.html">– ReusableCell</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ReusableScrollViewDataSource.html">– ReusableScrollViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ReusableScrollView.html">– ReusableScrollView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomAnchorCompensation.html">– ZoomAnchorCompensation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomMechanism.html">– ZoomMechanism</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomConfig.html">– ZoomConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomScrollViewDelegate.html">– ZoomScrollViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomScrollView.html">– ZoomScrollView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ShapeView.html">– ShapeView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseTableViewCell.html">– BaseTableViewCell</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ContainerTableViewCell.html">– ContainerTableViewCell</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/VoidLayer.html">– VoidLayer</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/VoidView.html">– VoidView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultHUDProvider.html">– DefaultHUDProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ColorViewController.html">– ColorViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DiskUsageViewController.html">– DiskUsageViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/I18NViewController.html">– I18NViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LabsViewController.html">– LabsViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CellModel.html">– CellModel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ImageData.html">– ImageData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SampleData.html">– SampleData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SectionModel.html">– SectionModel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TabBarItemModel.html">– TabBarItemModel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TabBarModel.html">– TabBarModel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomNavigationController.html">– CustomNavigationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TabBarData.html">– TabBarData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TabBarItemData.html">– TabBarItemData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomTabBarProvider.html">– CustomTabBarProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomTabBarController.html">– CustomTabBarController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB.html#/s:6DTBKit3DTBO16SimpleTabBarItemC">– SimpleTabBarItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SimpleTabBar.html">– SimpleTabBar</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomNavigationBar.html">– CustomNavigationBar</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomNavigationBarHandler.html">– CustomNavigationBarHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SimpleNavigationBarHandler.html">– SimpleNavigationBarHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SimpleNavigationBar.html">– SimpleNavigationBar</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SystemNavigationController.html">– SystemNavigationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SystemTabBarController.html">– SystemTabBarController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FlowDemoConstraintItem.html">– FlowDemoConstraintItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FlowDemoItem.html">– FlowDemoItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/GridDemoItem.html">– GridDemoItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultSegmentHeader.html">– DefaultSegmentHeader</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultSegmentItem.html">– DefaultSegmentItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentHeaderViewDelegate.html">– SegmentHeaderViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentHeaderViewDataSource.html">– SegmentHeaderViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentHeaderView.html">– SegmentHeaderView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentItem.html">– SegmentItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentViewDelegate.html">– SegmentViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentViewDataSource.html">– SegmentViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentView.html">– SegmentView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultToastProvider.html">– DefaultToastProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AlertTransitioningHandler.html">– AlertTransitioningHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AlertPresentationController.html">– AlertPresentationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AlertAnimation.html">– AlertAnimation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseAlertViewController.html">– BaseAlertViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BasePresentFitViewController.html">– BasePresentFitViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseSideBarViewController.html">– BaseSideBarViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PresentTransitioningHandler.html">– PresentTransitioningHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PresentPresentationController.html">– PresentPresentationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PresentAnimation.html">– PresentAnimation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SideBarTransitioningHandler.html">– SideBarTransitioningHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SideBarPresentationController.html">– SideBarPresentationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SideBarAnimation.html">– SideBarAnimation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/JSBridgePlugin.html">– JSBridgePlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/JSBridgeHandler.html">– JSBridgeHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/EmptyPageWebPlugin.html">– EmptyPageWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/MJRefreshWebPlugin.html">– MJRefreshWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ProgressWebPlugin.html">– ProgressWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SystemAlertWebPlugin.html">– SystemAlertWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SystemHUDWebPlugin.html">– SystemHUDWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TerminateWebPlugin.html">– TerminateWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TitleWebPlugin.html">– TitleWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/UserAgentWebPlugin.html">– UserAgentWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/WebViewPlugin.html">– WebViewPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/WebView.html">– WebView</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../../Extensions.html">Extensions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Extensions/Array.html">Array</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/s:14CoreFoundation7CGFloatV">CGFloat</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/CGRect.html">CGRect</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/CGSize.html">CGSize</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/c:@S@CLLocationCoordinate2D">CLLocationCoordinate2D</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/s:10Foundation4DataV">Data</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/s:10Foundation4DateV">Date</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/c:@SA@NSDecimal">Decimal</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Dictionary.html">Dictionary</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Double.html">Double</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Float.html">Float</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int.html">Int</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int16.html">Int16</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int32.html">Int32</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int64.html">Int64</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int8.html">Int8</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/c:objc(cs)NSObject">NSObject</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/NSRange.html">NSRange</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Optional.html">Optional</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Set.html">Set</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/String.html">String</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/c:@S@UIEdgeInsets">UIEdgeInsets</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/UIFont.html">UIFont</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/UIFont.html#/c:@T@UIFontWeight">– Weight</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../../Protocols.html">Protocols</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Protocols/SegmentCandy.html">SegmentCandy</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../../Structs.html">Structures</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Structs/DTBKitCoordinate2DTransfer.html">DTBKitCoordinate2DTransfer</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Structs/DTBKitCoordinate2DTransfer/Types.html">– Types</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Structs/JSBridgeVO.html">JSBridgeVO</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <article class="main-content">
+        <section>
+          <section class="section">
+            <h1>DateFormatterConfig</h1>
+              <div class="declaration">
+                <div class="language">
+                  
+                  <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">struct</span> <span class="kt">DateFormatterConfig</span> <span class="p">:</span> <span class="kt">Hashable</span></code></pre>
+
+                </div>
+              </div>
+            <p>对应 <code>DateFormatter</code>，通过 self.hash 自动缓存，避免业务重复创建相同的 DateFormatter</p>
+
+<p>所有字段均为 Optional：</p>
+
+<ul>
+<li><code>nil</code> → 不设置，formatter 使用系统默认值</li>
+<li>非 nil → 构建 formatter 时显式写入</li>
+</ul>
+
+<p>与 <code><a href="../../Enums/DTB/NumberFormatterConfig.html">NumberFormatterConfig</a></code> 不同，DateFormatter 无 <code>[String: Any]?</code> / <code>NSNumber?</code>
+类型的属性，所有字段均可直接 Hashable，无需桥接或排除。</p>
+
+          </section>
+          <section class="section task-group-section">
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Style%20%26%20Format"></a>
+                <a name="//apple_ref/swift/Section/Style &amp; Format" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Style%20%26%20Format"></a>
+                  <h3 class="section-name"><span>Style &amp; Format</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV10dateFormatSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/dateFormat" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV10dateFormatSSSgvp">dateFormat</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">dateFormat</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV9dateStyleSo06NSDatedG0VSgvp"></a>
+                    <a name="//apple_ref/swift/Property/dateStyle" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV9dateStyleSo06NSDatedG0VSgvp">dateStyle</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">dateStyle</span><span class="p">:</span> <span class="kt">DateFormatter</span><span class="o">.</span><span class="kt">Style</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV9timeStyleSo06NSDatedG0VSgvp"></a>
+                    <a name="//apple_ref/swift/Property/timeStyle" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV9timeStyleSo06NSDatedG0VSgvp">timeStyle</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">timeStyle</span><span class="p">:</span> <span class="kt">DateFormatter</span><span class="o">.</span><span class="kt">Style</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Locale%20%26%20Calendar"></a>
+                <a name="//apple_ref/swift/Section/Locale &amp; Calendar" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Locale%20%26%20Calendar"></a>
+                  <h3 class="section-name"><span>Locale &amp; Calendar</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV6locale10Foundation6LocaleVSgvp"></a>
+                    <a name="//apple_ref/swift/Property/locale" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV6locale10Foundation6LocaleVSgvp">locale</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">locale</span><span class="p">:</span> <span class="kt">Locale</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV8timeZone10Foundation04TimeG0VSgvp"></a>
+                    <a name="//apple_ref/swift/Property/timeZone" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV8timeZone10Foundation04TimeG0VSgvp">timeZone</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">timeZone</span><span class="p">:</span> <span class="kt">TimeZone</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV8calendar10Foundation8CalendarVSgvp"></a>
+                    <a name="//apple_ref/swift/Property/calendar" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV8calendar10Foundation8CalendarVSgvp">calendar</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">calendar</span><span class="p">:</span> <span class="kt">Calendar</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV17formattingContextSo012NSFormattingG0VSgvp"></a>
+                    <a name="//apple_ref/swift/Property/formattingContext" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV17formattingContextSo012NSFormattingG0VSgvp">formattingContext</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">formattingContext</span><span class="p">:</span> <span class="kt">Formatter</span><span class="o">.</span><span class="kt">Context</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Behavior"></a>
+                <a name="//apple_ref/swift/Section/Behavior" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Behavior"></a>
+                  <h3 class="section-name"><span>Behavior</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV22generatesCalendarDatesSbSgvp"></a>
+                    <a name="//apple_ref/swift/Property/generatesCalendarDates" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV22generatesCalendarDatesSbSgvp">generatesCalendarDates</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">generatesCalendarDates</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV17formatterBehaviorSo06NSDatedG0VSgvp"></a>
+                    <a name="//apple_ref/swift/Property/formatterBehavior" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV17formatterBehaviorSo06NSDatedG0VSgvp">formatterBehavior</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">formatterBehavior</span><span class="p">:</span> <span class="kt">DateFormatter</span><span class="o">.</span><span class="kt">Behavior</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV9isLenientSbSgvp"></a>
+                    <a name="//apple_ref/swift/Property/isLenient" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV9isLenientSbSgvp">isLenient</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">isLenient</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV012doesRelativeC10FormattingSbSgvp"></a>
+                    <a name="//apple_ref/swift/Property/doesRelativeDateFormatting" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV012doesRelativeC10FormattingSbSgvp">doesRelativeDateFormatting</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">doesRelativeDateFormatting</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Date"></a>
+                <a name="//apple_ref/swift/Section/Date" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Date"></a>
+                  <h3 class="section-name"><span>Date</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV013twoDigitStartC010Foundation0C0VSgvp"></a>
+                    <a name="//apple_ref/swift/Property/twoDigitStartDate" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV013twoDigitStartC010Foundation0C0VSgvp">twoDigitStartDate</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">twoDigitStartDate</span><span class="p">:</span> <span class="kt">Date</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV07defaultC010Foundation0C0VSgvp"></a>
+                    <a name="//apple_ref/swift/Property/defaultDate" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV07defaultC010Foundation0C0VSgvp">defaultDate</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">defaultDate</span><span class="p">:</span> <span class="kt">Date</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV014gregorianStartC010Foundation0C0VSgvp"></a>
+                    <a name="//apple_ref/swift/Property/gregorianStartDate" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV014gregorianStartC010Foundation0C0VSgvp">gregorianStartDate</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">gregorianStartDate</span><span class="p">:</span> <span class="kt">Date</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Symbols%20%28AM%2FPM%29"></a>
+                <a name="//apple_ref/swift/Section/Symbols (AM/PM)" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Symbols%20%28AM%2FPM%29"></a>
+                  <h3 class="section-name"><span>Symbols (AM/PM)</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV8amSymbolSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/amSymbol" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV8amSymbolSSSgvp">amSymbol</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">amSymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV8pmSymbolSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/pmSymbol" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV8pmSymbolSSSgvp">pmSymbol</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">pmSymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Symbols%20%28%E6%95%B0%E7%BB%84%29"></a>
+                <a name="//apple_ref/swift/Section/Symbols (数组)" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Symbols%20%28%E6%95%B0%E7%BB%84%29"></a>
+                  <h3 class="section-name"><span>Symbols (数组)</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV10eraSymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/eraSymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV10eraSymbolsSaySSGSgvp">eraSymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">eraSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV12monthSymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/monthSymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV12monthSymbolsSaySSGSgvp">monthSymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">monthSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV17shortMonthSymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/shortMonthSymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV17shortMonthSymbolsSaySSGSgvp">shortMonthSymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">shortMonthSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV14weekdaySymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/weekdaySymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV14weekdaySymbolsSaySSGSgvp">weekdaySymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">weekdaySymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV19shortWeekdaySymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/shortWeekdaySymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV19shortWeekdaySymbolsSaySSGSgvp">shortWeekdaySymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">shortWeekdaySymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV14longEraSymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/longEraSymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV14longEraSymbolsSaySSGSgvp">longEraSymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">longEraSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV21veryShortMonthSymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/veryShortMonthSymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV21veryShortMonthSymbolsSaySSGSgvp">veryShortMonthSymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">veryShortMonthSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV22standaloneMonthSymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/standaloneMonthSymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV22standaloneMonthSymbolsSaySSGSgvp">standaloneMonthSymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">standaloneMonthSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV27shortStandaloneMonthSymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/shortStandaloneMonthSymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV27shortStandaloneMonthSymbolsSaySSGSgvp">shortStandaloneMonthSymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">shortStandaloneMonthSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV31veryShortStandaloneMonthSymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/veryShortStandaloneMonthSymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV31veryShortStandaloneMonthSymbolsSaySSGSgvp">veryShortStandaloneMonthSymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">veryShortStandaloneMonthSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV23veryShortWeekdaySymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/veryShortWeekdaySymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV23veryShortWeekdaySymbolsSaySSGSgvp">veryShortWeekdaySymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">veryShortWeekdaySymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV24standaloneWeekdaySymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/standaloneWeekdaySymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV24standaloneWeekdaySymbolsSaySSGSgvp">standaloneWeekdaySymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">standaloneWeekdaySymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV29shortStandaloneWeekdaySymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/shortStandaloneWeekdaySymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV29shortStandaloneWeekdaySymbolsSaySSGSgvp">shortStandaloneWeekdaySymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">shortStandaloneWeekdaySymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV33veryShortStandaloneWeekdaySymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/veryShortStandaloneWeekdaySymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV33veryShortStandaloneWeekdaySymbolsSaySSGSgvp">veryShortStandaloneWeekdaySymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">veryShortStandaloneWeekdaySymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV14quarterSymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/quarterSymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV14quarterSymbolsSaySSGSgvp">quarterSymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">quarterSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV19shortQuarterSymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/shortQuarterSymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV19shortQuarterSymbolsSaySSGSgvp">shortQuarterSymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">shortQuarterSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV24standaloneQuarterSymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/standaloneQuarterSymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV24standaloneQuarterSymbolsSaySSGSgvp">standaloneQuarterSymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">standaloneQuarterSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV29shortStandaloneQuarterSymbolsSaySSGSgvp"></a>
+                    <a name="//apple_ref/swift/Property/shortStandaloneQuarterSymbols" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV29shortStandaloneQuarterSymbolsSaySSGSgvp">shortStandaloneQuarterSymbols</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">shortStandaloneQuarterSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Init"></a>
+                <a name="//apple_ref/swift/Section/Init" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Init"></a>
+                  <h3 class="section-name"><span>Init</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV10dateFormat0F5Style04timeH06locale0I4Zone8calendar17formattingContext22generatesCalendarDates17formatterBehavior9isLenient012doesRelativeC10Formatting013twoDigitStartC007defaultC0014gregorianStartC08amSymbol8pmSymbol10eraSymbols12monthSymbols17shortMonthSymbols14weekdaySymbols19shortWeekdaySymbols14longEraSymbols21veryShortMonthSymbols22standaloneMonthSymbols27shortStandaloneMonthSymbols31veryShortStandaloneMonthSymbols23veryShortWeekdaySymbols24standaloneWeekdaySymbols29shortStandaloneWeekdaySymbols33veryShortStandaloneWeekdaySymbols14quarterSymbols19shortQuarterSymbols24standaloneQuarterSymbols29shortStandaloneQuarterSymbolsAESSSg_So06NSDatedH0VSgA15_10Foundation6LocaleVSgA16_04TimeK0VSgA16_0P0VSgSo012NSFormattingN0VSgSbSgSo06NSDatedS0VSgA29_A29_A16_0C0VSgA35_A35_A12_A12_SaySSGSgA37_A37_A37_A37_A37_A37_A37_A37_A37_A37_A37_A37_A37_A37_A37_A37_A37_tcfc"></a>
+                    <a name="//apple_ref/swift/Method/init(dateFormat:dateStyle:timeStyle:locale:timeZone:calendar:formattingContext:generatesCalendarDates:formatterBehavior:isLenient:doesRelativeDateFormatting:twoDigitStartDate:defaultDate:gregorianStartDate:amSymbol:pmSymbol:eraSymbols:monthSymbols:shortMonthSymbols:weekdaySymbols:shortWeekdaySymbols:longEraSymbols:veryShortMonthSymbols:standaloneMonthSymbols:shortStandaloneMonthSymbols:veryShortStandaloneMonthSymbols:veryShortWeekdaySymbols:standaloneWeekdaySymbols:shortStandaloneWeekdaySymbols:veryShortStandaloneWeekdaySymbols:quarterSymbols:shortQuarterSymbols:standaloneQuarterSymbols:shortStandaloneQuarterSymbols:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV10dateFormat0F5Style04timeH06locale0I4Zone8calendar17formattingContext22generatesCalendarDates17formatterBehavior9isLenient012doesRelativeC10Formatting013twoDigitStartC007defaultC0014gregorianStartC08amSymbol8pmSymbol10eraSymbols12monthSymbols17shortMonthSymbols14weekdaySymbols19shortWeekdaySymbols14longEraSymbols21veryShortMonthSymbols22standaloneMonthSymbols27shortStandaloneMonthSymbols31veryShortStandaloneMonthSymbols23veryShortWeekdaySymbols24standaloneWeekdaySymbols29shortStandaloneWeekdaySymbols33veryShortStandaloneWeekdaySymbols14quarterSymbols19shortQuarterSymbols24standaloneQuarterSymbols29shortStandaloneQuarterSymbolsAESSSg_So06NSDatedH0VSgA15_10Foundation6LocaleVSgA16_04TimeK0VSgA16_0P0VSgSo012NSFormattingN0VSgSbSgSo06NSDatedS0VSgA29_A29_A16_0C0VSgA35_A35_A12_A12_SaySSGSgA37_A37_A37_A37_A37_A37_A37_A37_A37_A37_A37_A37_A37_A37_A37_A37_A37_tcfc">init(dateFormat:<wbr>dateStyle:<wbr>timeStyle:<wbr>locale:<wbr>timeZone:<wbr>calendar:<wbr>formattingContext:<wbr>generatesCalendarDates:<wbr>formatterBehavior:<wbr>isLenient:<wbr>doesRelativeDateFormatting:<wbr>twoDigitStartDate:<wbr>defaultDate:<wbr>gregorianStartDate:<wbr>amSymbol:<wbr>pmSymbol:<wbr>eraSymbols:<wbr>monthSymbols:<wbr>shortMonthSymbols:<wbr>weekdaySymbols:<wbr>shortWeekdaySymbols:<wbr>longEraSymbols:<wbr>veryShortMonthSymbols:<wbr>standaloneMonthSymbols:<wbr>shortStandaloneMonthSymbols:<wbr>veryShortStandaloneMonthSymbols:<wbr>veryShortWeekdaySymbols:<wbr>standaloneWeekdaySymbols:<wbr>shortStandaloneWeekdaySymbols:<wbr>veryShortStandaloneWeekdaySymbols:<wbr>quarterSymbols:<wbr>shortQuarterSymbols:<wbr>standaloneQuarterSymbols:<wbr>shortStandaloneQuarterSymbols:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="nf">init</span><span class="p">(</span>
+    <span class="nv">dateFormat</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">dateStyle</span><span class="p">:</span> <span class="kt">DateFormatter</span><span class="o">.</span><span class="kt">Style</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">timeStyle</span><span class="p">:</span> <span class="kt">DateFormatter</span><span class="o">.</span><span class="kt">Style</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">locale</span><span class="p">:</span> <span class="kt">Locale</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">timeZone</span><span class="p">:</span> <span class="kt">TimeZone</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">calendar</span><span class="p">:</span> <span class="kt">Calendar</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">formattingContext</span><span class="p">:</span> <span class="kt">Formatter</span><span class="o">.</span><span class="kt">Context</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">generatesCalendarDates</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">formatterBehavior</span><span class="p">:</span> <span class="kt">DateFormatter</span><span class="o">.</span><span class="kt">Behavior</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">isLenient</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">doesRelativeDateFormatting</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">twoDigitStartDate</span><span class="p">:</span> <span class="kt">Date</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="n"><a href="../../Enums/DTB/DateFormatterConfig.html#/s:6DTBKit3DTBO19DateFormatterConfigV07defaultC010Foundation0C0VSgvp">defaultDate</a></span><span class="p">:</span> <span class="kt">Date</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">gregorianStartDate</span><span class="p">:</span> <span class="kt">Date</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">amSymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">pmSymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">eraSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">monthSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">shortMonthSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">weekdaySymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">shortWeekdaySymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">longEraSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">veryShortMonthSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">standaloneMonthSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">shortStandaloneMonthSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">veryShortStandaloneMonthSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">veryShortWeekdaySymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">standaloneWeekdaySymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">shortStandaloneWeekdaySymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">veryShortStandaloneWeekdaySymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">quarterSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">shortQuarterSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">standaloneQuarterSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">shortStandaloneQuarterSymbols</span><span class="p">:</span> <span class="p">[</span><span class="kt">String</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span>
+<span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/%E6%9E%84%E5%BB%BA%20formatter"></a>
+                <a name="//apple_ref/swift/Section/构建 formatter" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/%E6%9E%84%E5%BB%BA%20formatter"></a>
+                  <h3 class="section-name"><span>构建 formatter</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV4makeSo06NSDateD0CyF"></a>
+                    <a name="//apple_ref/swift/Method/make()" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV4makeSo06NSDateD0CyF">make()</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>获取对应配置的 DateFormatter 实例（带缓存）。</p>
+
+<p>以 <code>self</code> 为 key 查 <code><a href="../../Enums/DTB.html#/s:6DTBKit3DTBO3appAC10AppManagerCvpZ">DTB.app</a></code> 中的缓存字典；
+命中则直接返回，未命中则创建并缓存。</p>
+
+<p>线程安全：<code><a href="../../Enums/DTB.html#/s:6DTBKit3DTBO3appAC10AppManagerCvpZ">DTB.app</a></code> 有锁</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">make</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kt">DateFormatter</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV5apply2toySo06NSDateD0C_tF"></a>
+                    <a name="//apple_ref/swift/Method/apply(to:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV5apply2toySo06NSDateD0C_tF">apply(to:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>将当前配置写入目标 formatter。</p>
+
+<ul>
+<li>原生 Optional 的属性：直接透传，<code>nil</code> 也会写入（即清空目标值）。</li>
+<li>原生非 Optional 的属性：仅非 nil 时写入。</li>
+</ul>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">apply</span><span class="p">(</span><span class="n">to</span> <span class="nv">f</span><span class="p">:</span> <span class="kt">DateFormatter</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Static%20%E9%A2%84%E7%BD%AE"></a>
+                <a name="//apple_ref/swift/Section/Static 预置" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Static%20%E9%A2%84%E7%BD%AE"></a>
+                  <h3 class="section-name"><span>Static 预置</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV4dateyAESSFZ"></a>
+                    <a name="//apple_ref/swift/Method/date(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV4dateyAESSFZ">date(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>指定 dateFormat 的配置。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">static</span> <span class="kd">func</span> <span class="nf">date</span><span class="p">(</span><span class="n">_</span> <span class="nv">format</span><span class="p">:</span> <span class="kt">String</span> <span class="o">=</span> <span class="s">"yyyy-MM-dd HH:mm"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt"><a href="../../Enums/DTB.html">DTB</a></span><span class="o">.</span><span class="kt">DateFormatterConfig</span></code></pre>
+
+                        </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>format</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>日期格式字符串，默认 &ldquo;yyyy-MM-dd HH:mm&quot;；空字符串回退到默认值</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/%E5%AE%9E%E4%BE%8B%E8%BD%AC%E6%8D%A2"></a>
+                <a name="//apple_ref/swift/Section/实例转换" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/%E5%AE%9E%E4%BE%8B%E8%BD%AC%E6%8D%A2"></a>
+                  <h3 class="section-name"><span>实例转换</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV6string4fromSSSg10Foundation0C0VSg_tF"></a>
+                    <a name="//apple_ref/swift/Method/string(from:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV6string4fromSSSg10Foundation0C0VSg_tF">string(from:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Date → 字符串（null-safe，内部走缓存 formatter）。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">string</span><span class="p">(</span><span class="n">from</span> <span class="nv">date</span><span class="p">:</span> <span class="kt">Date</span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO19DateFormatterConfigV4date4from10Foundation0C0VSgSSSg_tF"></a>
+                    <a name="//apple_ref/swift/Method/date(from:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO19DateFormatterConfigV4date4from10Foundation0C0VSgSSSg_tF">date(from:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>字符串 → Date（null-safe，内部走缓存 formatter）。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">date</span><span class="p">(</span><span class="n">from</span> <span class="nv">string</span><span class="p">:</span> <span class="kt">String</span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">Date</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </section>
+        <section id="footer">
+          <p>&copy; 2026 <a class="link" href="https://darkthanblack.github.io" target="_blank" rel="external noopener">darkThanBlack</a>. All rights reserved. (Last updated: 2026-12-02)</p>
+          <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.5</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
+        </section>
+      </article>
+    </div>
+  </body>
+</html>

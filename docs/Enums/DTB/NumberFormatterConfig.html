@@ -1,0 +1,2991 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>NumberFormatterConfig Structure Reference</title>
+    <link rel="stylesheet" type="text/css" href="../../css/jazzy.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/highlight.css" />
+    <meta charset='utf-8'>
+    <script src="../../js/jquery.min.js" defer></script>
+    <script src="../../js/jazzy.js" defer></script>
+    
+    <script src="../../js/lunr.min.js" defer></script>
+    <script src="../../js/typeahead.jquery.js" defer></script>
+    <script src="../../js/jazzy.search.js" defer></script>
+  </head>
+  <body>
+    <a name="//apple_ref/swift/Struct/NumberFormatterConfig" class="dashAnchor"></a>
+    <a title="NumberFormatterConfig Structure Reference"></a>
+    <header>
+      <div class="content-wrapper">
+        <p><a href="../../index.html">DTBKit 0.0.1 Docs</a> (54% documented)</p>
+        <p class="header-right"><a href="https://github.com/darkThanBlack/DTBKit"><img src="../../img/gh.png" alt="GitHub"/>View on GitHub</a></p>
+        <div class="header-right">
+          <form role="search" action="../../search.json">
+            <input type="text" placeholder="Search documentation" data-typeahead>
+          </form>
+        </div>
+      </div>
+    </header>
+    <div class="content-wrapper">
+      <p id="breadcrumbs">
+        <a href="../../index.html">DTBKit</a>
+        <img id="carat" src="../../img/carat.png" alt=""/>
+        <a href="../../Enums.html">Enumerations</a>
+        <img id="carat" src="../../img/carat.png" alt=""/>
+        <a href="../../Enums/DTB.html">DTB</a>
+        <img id="carat" src="../../img/carat.png" alt=""/>
+        NumberFormatterConfig Structure Reference
+      </p>
+    </div>
+    <div class="content-wrapper">
+      <nav class="sidebar">
+        <ul class="nav-groups">
+          <li class="nav-group-name">
+            <a href="../../Classes.html">Classes</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Classes/LayoutManager.html">LayoutManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Classes/ReflectManager.html">ReflectManager</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../../Enums.html">Enumerations</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB.html">DTB</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Wrapper.html">– Wrapper</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Alignment.html">– Alignment</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Axis.html">– Axis</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Regulars.html">– Regulars</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Providers.html">– Providers</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DiskCacheManager.html">– DiskCacheManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileCacheProvider.html">– FileCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/URLCacheProvider.html">– URLCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/WebViewCacheProvider.html">– WebViewCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/StaticWrapper.html">– StaticWrapper</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DateFormatterConfig.html">– DateFormatterConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/NumberFormatterConfig.html">– NumberFormatterConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AttributedStyle.html">– AttributedStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/HFBehaviors.html">– HFBehaviors</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AppManager.html">– AppManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ConfigManager.html">– ConfigManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/WeekdayTypes.html">– WeekdayTypes</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DateDurationFormatTypes.html">– DateDurationFormatTypes</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DateRelativeRule.html">– DateRelativeRule</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultSceneProvider.html">– DefaultSceneProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultWindowProvider.html">– DefaultWindowProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ConstKey.html">– ConstKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Weaker.html">– Weaker</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ConsoleManager.html">– ConsoleManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AnyConvert.html">– AnyConvert</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Kitable.html">– Kitable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Structable.html">– Structable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Notifications.html">– Notifications</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/NumberCheckable.html">– NumberCheckable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/OptionalCheckable.html">– OptionalCheckable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/KFButtonSetImageProvider.html">– KFButtonSetImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/KFCacheProvider.html">– KFCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/KFImageViewSetImageProvider.html">– KFImageViewSetImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/KFRemoteImageProvider.html">– KFRemoteImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LongTransform.html">– LongTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LongListTransform.html">– LongListTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DoubleTransform.html">– DoubleTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/GenericTransform.html">– GenericTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DictTransform.html">– DictTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SDButtonSetImageProvider.html">– SDButtonSetImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SDCacheProvider.html">– SDCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SDImageViewSetImageProvider.html">– SDImageViewSetImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SDRemoteImageProvider.html">– SDRemoteImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultLocalImageProvider.html">– DefaultLocalImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ShapeStyle.html">– ShapeStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/GradientStyle.html">– GradientStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TextStyle.html">– TextStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ContainerStyle.html">– ContainerStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ButtonStyle.html">– ButtonStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LabelStyle.html">– LabelStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ColorMode.html">– ColorMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CornerRadiusStyle.html">– CornerRadiusStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/EightDirection.html">– EightDirection</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FontStyle.html">– FontStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FourDirection.html">– FourDirection</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LanguageMode.html">– LanguageMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ThemeContext.html">– ThemeContext</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ThemeManager.html">– ThemeManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ThemeSnapshot.html">– ThemeSnapshot</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AlertAction.html">– AlertAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Alert.html">– Alert</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AttributeAlertAction.html">– AttributeAlertAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AttributeAlert.html">– AttributeAlert</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultAlertProvider.html">– DefaultAlertProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultAlertViewController.html">– DefaultAlertViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ControlStateConfigable.html">– ControlStateConfigable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseControl.html">– BaseControl</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseView.html">– BaseView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseViewController.html">– BaseViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LayoutEventLazyFireTiming.html">– LayoutEventLazyFireTiming</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LayoutEventLazyFireable.html">– LayoutEventLazyFireable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseSelfSizingView.html">– BaseSelfSizingView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Button.html">– Button</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingFlowConfig.html">– SelfSizingFlowConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingFlowViewDataSource.html">– SelfSizingFlowViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingFlowView.html">– SelfSizingFlowView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingGridConfig.html">– SelfSizingGridConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingGridDataSource.html">– SelfSizingGridDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingGridView.html">– SelfSizingGridView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Container.html">– Container</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ContainerView.html">– ContainerView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/EdgeLabel.html">– EdgeLabel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserNodeCell.html">– FileBrowserNodeCell</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserPathDataSource.html">– FileBrowserPathDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserNodeDataSource.html">– FileBrowserNodeDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserDelegate.html">– FileBrowserDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserView.html">– FileBrowserView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileListViewDelegate.html">– FileListViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileListView.html">– FileListView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PathNode.html">– PathNode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileNodeKind.html">– FileNodeKind</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileNode.html">– FileNode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FilePathStack.html">– FilePathStack</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileRowView.html">– FileRowView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PathBarViewDataSource.html">– PathBarViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PathBarViewDelegate.html">– PathBarViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PathBarView.html">– PathBarView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/GradientView.html">– GradientView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Label.html">– Label</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LinkTextViewDelegate.html">– LinkTextViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LinkTextView.html">– LinkTextView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ReusableCell.html">– ReusableCell</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ReusableScrollViewDataSource.html">– ReusableScrollViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ReusableScrollView.html">– ReusableScrollView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomAnchorCompensation.html">– ZoomAnchorCompensation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomMechanism.html">– ZoomMechanism</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomConfig.html">– ZoomConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomScrollViewDelegate.html">– ZoomScrollViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomScrollView.html">– ZoomScrollView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ShapeView.html">– ShapeView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseTableViewCell.html">– BaseTableViewCell</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ContainerTableViewCell.html">– ContainerTableViewCell</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/VoidLayer.html">– VoidLayer</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/VoidView.html">– VoidView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultHUDProvider.html">– DefaultHUDProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ColorViewController.html">– ColorViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DiskUsageViewController.html">– DiskUsageViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/I18NViewController.html">– I18NViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LabsViewController.html">– LabsViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CellModel.html">– CellModel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ImageData.html">– ImageData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SampleData.html">– SampleData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SectionModel.html">– SectionModel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TabBarItemModel.html">– TabBarItemModel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TabBarModel.html">– TabBarModel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomNavigationController.html">– CustomNavigationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TabBarData.html">– TabBarData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TabBarItemData.html">– TabBarItemData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomTabBarProvider.html">– CustomTabBarProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomTabBarController.html">– CustomTabBarController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB.html#/s:6DTBKit3DTBO16SimpleTabBarItemC">– SimpleTabBarItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SimpleTabBar.html">– SimpleTabBar</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomNavigationBar.html">– CustomNavigationBar</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomNavigationBarHandler.html">– CustomNavigationBarHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SimpleNavigationBarHandler.html">– SimpleNavigationBarHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SimpleNavigationBar.html">– SimpleNavigationBar</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SystemNavigationController.html">– SystemNavigationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SystemTabBarController.html">– SystemTabBarController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FlowDemoConstraintItem.html">– FlowDemoConstraintItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FlowDemoItem.html">– FlowDemoItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/GridDemoItem.html">– GridDemoItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultSegmentHeader.html">– DefaultSegmentHeader</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultSegmentItem.html">– DefaultSegmentItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentHeaderViewDelegate.html">– SegmentHeaderViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentHeaderViewDataSource.html">– SegmentHeaderViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentHeaderView.html">– SegmentHeaderView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentItem.html">– SegmentItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentViewDelegate.html">– SegmentViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentViewDataSource.html">– SegmentViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentView.html">– SegmentView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultToastProvider.html">– DefaultToastProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AlertTransitioningHandler.html">– AlertTransitioningHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AlertPresentationController.html">– AlertPresentationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AlertAnimation.html">– AlertAnimation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseAlertViewController.html">– BaseAlertViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BasePresentFitViewController.html">– BasePresentFitViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseSideBarViewController.html">– BaseSideBarViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PresentTransitioningHandler.html">– PresentTransitioningHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PresentPresentationController.html">– PresentPresentationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PresentAnimation.html">– PresentAnimation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SideBarTransitioningHandler.html">– SideBarTransitioningHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SideBarPresentationController.html">– SideBarPresentationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SideBarAnimation.html">– SideBarAnimation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/JSBridgePlugin.html">– JSBridgePlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/JSBridgeHandler.html">– JSBridgeHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/EmptyPageWebPlugin.html">– EmptyPageWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/MJRefreshWebPlugin.html">– MJRefreshWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ProgressWebPlugin.html">– ProgressWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SystemAlertWebPlugin.html">– SystemAlertWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SystemHUDWebPlugin.html">– SystemHUDWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TerminateWebPlugin.html">– TerminateWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TitleWebPlugin.html">– TitleWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/UserAgentWebPlugin.html">– UserAgentWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/WebViewPlugin.html">– WebViewPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/WebView.html">– WebView</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../../Extensions.html">Extensions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Extensions/Array.html">Array</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/s:14CoreFoundation7CGFloatV">CGFloat</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/CGRect.html">CGRect</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/CGSize.html">CGSize</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/c:@S@CLLocationCoordinate2D">CLLocationCoordinate2D</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/s:10Foundation4DataV">Data</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/s:10Foundation4DateV">Date</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/c:@SA@NSDecimal">Decimal</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Dictionary.html">Dictionary</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Double.html">Double</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Float.html">Float</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int.html">Int</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int16.html">Int16</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int32.html">Int32</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int64.html">Int64</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int8.html">Int8</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/c:objc(cs)NSObject">NSObject</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/NSRange.html">NSRange</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Optional.html">Optional</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Set.html">Set</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/String.html">String</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/c:@S@UIEdgeInsets">UIEdgeInsets</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/UIFont.html">UIFont</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/UIFont.html#/c:@T@UIFontWeight">– Weight</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../../Protocols.html">Protocols</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Protocols/SegmentCandy.html">SegmentCandy</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../../Structs.html">Structures</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Structs/DTBKitCoordinate2DTransfer.html">DTBKitCoordinate2DTransfer</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Structs/DTBKitCoordinate2DTransfer/Types.html">– Types</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Structs/JSBridgeVO.html">JSBridgeVO</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <article class="main-content">
+        <section>
+          <section class="section">
+            <h1>NumberFormatterConfig</h1>
+              <div class="declaration">
+                <div class="language">
+                  
+                  <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">struct</span> <span class="kt">NumberFormatterConfig</span> <span class="p">:</span> <span class="kt">Hashable</span></code></pre>
+
+                </div>
+              </div>
+            <p>对应 <code>NumberFormatter</code>，通过 self.hash 自动缓存，避免业务重复创建相同的 NumberFormatter</p>
+
+<p>所有字段均为 Optional：</p>
+
+<ul>
+<li><code>nil</code> → 不设置，formatter 使用系统默认值</li>
+<li><p>非 nil → 构建 formatter 时显式写入</p></li>
+</ul><div class="aside aside-important">
+    <p class="aside-title">Important</p>
+    <p>以下 NumberFormatter 属性因类型为 <code>[String: Any]?</code>（不可 Hash），
+暂不纳入本配置。如需使用请自行创建原生 NumberFormatter：</p>
+
+<ul>
+<li>textAttributesForNegativeValues</li>
+<li>textAttributesForPositiveValues</li>
+<li>textAttributesForZero</li>
+<li>textAttributesForNil</li>
+<li>textAttributesForNotANumber</li>
+<li>textAttributesForPositiveInfinity</li>
+<li>textAttributesForNegativeInfinity</li>
+</ul>
+
+</div>
+
+<p>以下属性的原生类型为 NSNumber?（不可 Hash），此处以 Double? 存储：</p>
+
+<ul>
+<li>multiplier</li>
+<li>roundingIncrement</li>
+<li>minimum</li>
+<li>maximum</li>
+</ul>
+
+          </section>
+          <section class="section task-group-section">
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Style%20%26%20Locale"></a>
+                <a name="//apple_ref/swift/Section/Style &amp; Locale" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Style%20%26%20Locale"></a>
+                  <h3 class="section-name"><span>Style &amp; Locale</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV11numberStyleSo08NSNumberdG0VSgvp"></a>
+                    <a name="//apple_ref/swift/Property/numberStyle" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV11numberStyleSo08NSNumberdG0VSgvp">numberStyle</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">numberStyle</span><span class="p">:</span> <span class="kt">NumberFormatter</span><span class="o">.</span><span class="kt">Style</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV6locale10Foundation6LocaleVSgvp"></a>
+                    <a name="//apple_ref/swift/Property/locale" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV6locale10Foundation6LocaleVSgvp">locale</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">locale</span><span class="p">:</span> <span class="kt">Locale</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV17formattingContextSo012NSFormattingG0VSgvp"></a>
+                    <a name="//apple_ref/swift/Property/formattingContext" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV17formattingContextSo012NSFormattingG0VSgvp">formattingContext</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">formattingContext</span><span class="p">:</span> <span class="kt">Formatter</span><span class="o">.</span><span class="kt">Context</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Behavior"></a>
+                <a name="//apple_ref/swift/Section/Behavior" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Behavior"></a>
+                  <h3 class="section-name"><span>Behavior</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV23generatesDecimalNumbersSbSgvp"></a>
+                    <a name="//apple_ref/swift/Property/generatesDecimalNumbers" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV23generatesDecimalNumbersSbSgvp">generatesDecimalNumbers</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">generatesDecimalNumbers</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV17formatterBehaviorSo08NSNumberdG0VSgvp"></a>
+                    <a name="//apple_ref/swift/Property/formatterBehavior" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV17formatterBehaviorSo08NSNumberdG0VSgvp">formatterBehavior</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">formatterBehavior</span><span class="p">:</span> <span class="kt">NumberFormatter</span><span class="o">.</span><span class="kt">Behavior</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Format%20%28deprecated%20in%20NumberFormatter%2C%20included%20for%20completeness%29"></a>
+                <a name="//apple_ref/swift/Section/Format (deprecated in NumberFormatter, included for completeness)" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Format%20%28deprecated%20in%20NumberFormatter%2C%20included%20for%20completeness%29"></a>
+                  <h3 class="section-name"><span>Format (deprecated in NumberFormatter, included for completeness)</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV14negativeFormatSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/negativeFormat" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV14negativeFormatSSSgvp">negativeFormat</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">negativeFormat</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV14positiveFormatSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/positiveFormat" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV14positiveFormatSSSgvp">positiveFormat</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">positiveFormat</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Parsing"></a>
+                <a name="//apple_ref/swift/Section/Parsing" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Parsing"></a>
+                  <h3 class="section-name"><span>Parsing</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV12allowsFloatsSbSgvp"></a>
+                    <a name="//apple_ref/swift/Property/allowsFloats" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV12allowsFloatsSbSgvp">allowsFloats</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">allowsFloats</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Decimal%20Separator"></a>
+                <a name="//apple_ref/swift/Section/Decimal Separator" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Decimal%20Separator"></a>
+                  <h3 class="section-name"><span>Decimal Separator</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV16decimalSeparatorSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/decimalSeparator" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV16decimalSeparatorSSSgvp">decimalSeparator</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">decimalSeparator</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV27alwaysShowsDecimalSeparatorSbSgvp"></a>
+                    <a name="//apple_ref/swift/Property/alwaysShowsDecimalSeparator" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV27alwaysShowsDecimalSeparatorSbSgvp">alwaysShowsDecimalSeparator</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">alwaysShowsDecimalSeparator</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV24currencyDecimalSeparatorSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/currencyDecimalSeparator" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV24currencyDecimalSeparatorSSSgvp">currencyDecimalSeparator</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">currencyDecimalSeparator</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Grouping"></a>
+                <a name="//apple_ref/swift/Section/Grouping" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Grouping"></a>
+                  <h3 class="section-name"><span>Grouping</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV21usesGroupingSeparatorSbSgvp"></a>
+                    <a name="//apple_ref/swift/Property/usesGroupingSeparator" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV21usesGroupingSeparatorSbSgvp">usesGroupingSeparator</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">usesGroupingSeparator</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV17groupingSeparatorSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/groupingSeparator" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV17groupingSeparatorSSSgvp">groupingSeparator</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">groupingSeparator</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV12groupingSizeSiSgvp"></a>
+                    <a name="//apple_ref/swift/Property/groupingSize" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV12groupingSizeSiSgvp">groupingSize</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">groupingSize</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV21secondaryGroupingSizeSiSgvp"></a>
+                    <a name="//apple_ref/swift/Property/secondaryGroupingSize" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV21secondaryGroupingSizeSiSgvp">secondaryGroupingSize</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">secondaryGroupingSize</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV25currencyGroupingSeparatorSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/currencyGroupingSeparator" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV25currencyGroupingSeparatorSSSgvp">currencyGroupingSeparator</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">currencyGroupingSeparator</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Symbols"></a>
+                <a name="//apple_ref/swift/Section/Symbols" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Symbols"></a>
+                  <h3 class="section-name"><span>Symbols</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV10zeroSymbolSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/zeroSymbol" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV10zeroSymbolSSSgvp">zeroSymbol</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">zeroSymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV9nilSymbolSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/nilSymbol" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV9nilSymbolSSSgvp">nilSymbol</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">nilSymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV16notANumberSymbolSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/notANumberSymbol" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV16notANumberSymbolSSSgvp">notANumberSymbol</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">notANumberSymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV22positiveInfinitySymbolSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/positiveInfinitySymbol" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV22positiveInfinitySymbolSSSgvp">positiveInfinitySymbol</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">positiveInfinitySymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV22negativeInfinitySymbolSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/negativeInfinitySymbol" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV22negativeInfinitySymbolSSSgvp">negativeInfinitySymbol</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">negativeInfinitySymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV13percentSymbolSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/percentSymbol" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV13percentSymbolSSSgvp">percentSymbol</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">percentSymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV13perMillSymbolSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/perMillSymbol" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV13perMillSymbolSSSgvp">perMillSymbol</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">perMillSymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV9minusSignSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/minusSign" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV9minusSignSSSgvp">minusSign</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">minusSign</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV8plusSignSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/plusSign" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV8plusSignSSSgvp">plusSign</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">plusSign</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV14exponentSymbolSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/exponentSymbol" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV14exponentSymbolSSSgvp">exponentSymbol</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">exponentSymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Prefix%20%2F%20Suffix"></a>
+                <a name="//apple_ref/swift/Section/Prefix / Suffix" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Prefix%20%2F%20Suffix"></a>
+                  <h3 class="section-name"><span>Prefix / Suffix</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV14positivePrefixSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/positivePrefix" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV14positivePrefixSSSgvp">positivePrefix</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">positivePrefix</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV14positiveSuffixSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/positiveSuffix" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV14positiveSuffixSSSgvp">positiveSuffix</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">positiveSuffix</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV14negativePrefixSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/negativePrefix" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV14negativePrefixSSSgvp">negativePrefix</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">negativePrefix</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV14negativeSuffixSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/negativeSuffix" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV14negativeSuffixSSSgvp">negativeSuffix</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">negativeSuffix</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Currency"></a>
+                <a name="//apple_ref/swift/Section/Currency" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Currency"></a>
+                  <h3 class="section-name"><span>Currency</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV12currencyCodeSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/currencyCode" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV12currencyCodeSSSgvp">currencyCode</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">currencyCode</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV14currencySymbolSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/currencySymbol" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV14currencySymbolSSSgvp">currencySymbol</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">currencySymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV27internationalCurrencySymbolSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/internationalCurrencySymbol" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV27internationalCurrencySymbolSSSgvp">internationalCurrencySymbol</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">internationalCurrencySymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Rounding"></a>
+                <a name="//apple_ref/swift/Section/Rounding" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Rounding"></a>
+                  <h3 class="section-name"><span>Rounding</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV12roundingModeSo08NSNumberd8RoundingG0VSgvp"></a>
+                    <a name="//apple_ref/swift/Property/roundingMode" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV12roundingModeSo08NSNumberd8RoundingG0VSgvp">roundingMode</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">roundingMode</span><span class="p">:</span> <span class="kt">NumberFormatter</span><span class="o">.</span><span class="kt">RoundingMode</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV17roundingIncrementSdSgvp"></a>
+                    <a name="//apple_ref/swift/Property/roundingIncrement" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV17roundingIncrementSdSgvp">roundingIncrement</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>原生类型 <code>NSNumber?</code>，此处以 Double 存储；构建 formatter 时转为 NSNumber。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">roundingIncrement</span><span class="p">:</span> <span class="kt">Double</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Integer%20%2F%20Fraction%20Digits"></a>
+                <a name="//apple_ref/swift/Section/Integer / Fraction Digits" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Integer%20%2F%20Fraction%20Digits"></a>
+                  <h3 class="section-name"><span>Integer / Fraction Digits</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV20minimumIntegerDigitsSiSgvp"></a>
+                    <a name="//apple_ref/swift/Property/minimumIntegerDigits" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV20minimumIntegerDigitsSiSgvp">minimumIntegerDigits</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">minimumIntegerDigits</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV20maximumIntegerDigitsSiSgvp"></a>
+                    <a name="//apple_ref/swift/Property/maximumIntegerDigits" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV20maximumIntegerDigitsSiSgvp">maximumIntegerDigits</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">maximumIntegerDigits</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV21minimumFractionDigitsSiSgvp"></a>
+                    <a name="//apple_ref/swift/Property/minimumFractionDigits" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV21minimumFractionDigitsSiSgvp">minimumFractionDigits</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">minimumFractionDigits</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV21maximumFractionDigitsSiSgvp"></a>
+                    <a name="//apple_ref/swift/Property/maximumFractionDigits" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV21maximumFractionDigitsSiSgvp">maximumFractionDigits</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">maximumFractionDigits</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Significant%20Digits"></a>
+                <a name="//apple_ref/swift/Section/Significant Digits" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Significant%20Digits"></a>
+                  <h3 class="section-name"><span>Significant Digits</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV21usesSignificantDigitsSbSgvp"></a>
+                    <a name="//apple_ref/swift/Property/usesSignificantDigits" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV21usesSignificantDigitsSbSgvp">usesSignificantDigits</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">usesSignificantDigits</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV24minimumSignificantDigitsSiSgvp"></a>
+                    <a name="//apple_ref/swift/Property/minimumSignificantDigits" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV24minimumSignificantDigitsSiSgvp">minimumSignificantDigits</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">minimumSignificantDigits</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV24maximumSignificantDigitsSiSgvp"></a>
+                    <a name="//apple_ref/swift/Property/maximumSignificantDigits" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV24maximumSignificantDigitsSiSgvp">maximumSignificantDigits</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">maximumSignificantDigits</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Padding"></a>
+                <a name="//apple_ref/swift/Section/Padding" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Padding"></a>
+                  <h3 class="section-name"><span>Padding</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV11formatWidthSiSgvp"></a>
+                    <a name="//apple_ref/swift/Property/formatWidth" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV11formatWidthSiSgvp">formatWidth</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">formatWidth</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV16paddingCharacterSSSgvp"></a>
+                    <a name="//apple_ref/swift/Property/paddingCharacter" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV16paddingCharacterSSSgvp">paddingCharacter</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">paddingCharacter</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV15paddingPositionSo08NSNumberd3PadG0VSgvp"></a>
+                    <a name="//apple_ref/swift/Property/paddingPosition" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV15paddingPositionSo08NSNumberd3PadG0VSgvp">paddingPosition</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">paddingPosition</span><span class="p">:</span> <span class="kt">NumberFormatter</span><span class="o">.</span><span class="kt">PadPosition</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Multiplier"></a>
+                <a name="//apple_ref/swift/Section/Multiplier" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Multiplier"></a>
+                  <h3 class="section-name"><span>Multiplier</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV10multiplierSdSgvp"></a>
+                    <a name="//apple_ref/swift/Property/multiplier" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV10multiplierSdSgvp">multiplier</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>原生类型 <code>NSNumber?</code>，此处以 Double 存储；构建 formatter 时转为 NSNumber。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">multiplier</span><span class="p">:</span> <span class="kt">Double</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Range"></a>
+                <a name="//apple_ref/swift/Section/Range" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Range"></a>
+                  <h3 class="section-name"><span>Range</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV7minimumSdSgvp"></a>
+                    <a name="//apple_ref/swift/Property/minimum" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV7minimumSdSgvp">minimum</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>原生类型 <code>NSNumber?</code>，此处以 Double 存储；构建 formatter 时转为 NSNumber。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">minimum</span><span class="p">:</span> <span class="kt">Double</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV7maximumSdSgvp"></a>
+                    <a name="//apple_ref/swift/Property/maximum" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV7maximumSdSgvp">maximum</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>原生类型 <code>NSNumber?</code>，此处以 Double 存储；构建 formatter 时转为 NSNumber。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">maximum</span><span class="p">:</span> <span class="kt">Double</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Misc"></a>
+                <a name="//apple_ref/swift/Section/Misc" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Misc"></a>
+                  <h3 class="section-name"><span>Misc</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV9isLenientSbSgvp"></a>
+                    <a name="//apple_ref/swift/Property/isLenient" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV9isLenientSbSgvp">isLenient</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">isLenient</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV32isPartialStringValidationEnabledSbSgvp"></a>
+                    <a name="//apple_ref/swift/Property/isPartialStringValidationEnabled" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV32isPartialStringValidationEnabledSbSgvp">isPartialStringValidationEnabled</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">var</span> <span class="nv">isPartialStringValidationEnabled</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Init"></a>
+                <a name="//apple_ref/swift/Section/Init" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Init"></a>
+                  <h3 class="section-name"><span>Init</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV11numberStyle6locale17formattingContext23generatesDecimalNumbers17formatterBehavior14negativeFormat08positiveQ012allowsFloats16decimalSeparator011alwaysShowslV008currencylV0012usesGroupingV008groupingV012groupingSize21secondaryGroupingSize0y8GroupingV010zeroSymbol9nilSymbol16notANumberSymbol0R14InfinitySymbol0P14InfinitySymbol13percentSymbol13perMillSymbol9minusSign8plusSign14exponentSymbol0R6Prefix0R6Suffix0P6Prefix0P6Suffix0Y4Code0Y6Symbol27internationalCurrencySymbol12roundingMode17roundingIncrement20minimumIntegerDigits20maximumIntegerDigits21minimumFractionDigits21maximumFractionDigits0Z17SignificantDigits24minimumSignificantDigits24maximumSignificantDigits11formatWidth16paddingCharacter15paddingPosition10multiplier7minimum7maximum9isLenient32isPartialStringValidationEnabledAESo08NSNumberdG0VSg_10Foundation6LocaleVSgSo012NSFormattingJ0VSgSbSgSo08NSNumberdO0VSgSSSgA42_A38_A42_A38_A42_A38_A42_SiSgA43_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_So08NSNumberD12RoundingModeVSgSdSgA43_A43_A43_A43_A38_A43_A43_A43_A42_So08NSNumberD11PadPositionVSgA47_A47_A47_A38_A38_tcfc"></a>
+                    <a name="//apple_ref/swift/Method/init(numberStyle:locale:formattingContext:generatesDecimalNumbers:formatterBehavior:negativeFormat:positiveFormat:allowsFloats:decimalSeparator:alwaysShowsDecimalSeparator:currencyDecimalSeparator:usesGroupingSeparator:groupingSeparator:groupingSize:secondaryGroupingSize:currencyGroupingSeparator:zeroSymbol:nilSymbol:notANumberSymbol:positiveInfinitySymbol:negativeInfinitySymbol:percentSymbol:perMillSymbol:minusSign:plusSign:exponentSymbol:positivePrefix:positiveSuffix:negativePrefix:negativeSuffix:currencyCode:currencySymbol:internationalCurrencySymbol:roundingMode:roundingIncrement:minimumIntegerDigits:maximumIntegerDigits:minimumFractionDigits:maximumFractionDigits:usesSignificantDigits:minimumSignificantDigits:maximumSignificantDigits:formatWidth:paddingCharacter:paddingPosition:multiplier:minimum:maximum:isLenient:isPartialStringValidationEnabled:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV11numberStyle6locale17formattingContext23generatesDecimalNumbers17formatterBehavior14negativeFormat08positiveQ012allowsFloats16decimalSeparator011alwaysShowslV008currencylV0012usesGroupingV008groupingV012groupingSize21secondaryGroupingSize0y8GroupingV010zeroSymbol9nilSymbol16notANumberSymbol0R14InfinitySymbol0P14InfinitySymbol13percentSymbol13perMillSymbol9minusSign8plusSign14exponentSymbol0R6Prefix0R6Suffix0P6Prefix0P6Suffix0Y4Code0Y6Symbol27internationalCurrencySymbol12roundingMode17roundingIncrement20minimumIntegerDigits20maximumIntegerDigits21minimumFractionDigits21maximumFractionDigits0Z17SignificantDigits24minimumSignificantDigits24maximumSignificantDigits11formatWidth16paddingCharacter15paddingPosition10multiplier7minimum7maximum9isLenient32isPartialStringValidationEnabledAESo08NSNumberdG0VSg_10Foundation6LocaleVSgSo012NSFormattingJ0VSgSbSgSo08NSNumberdO0VSgSSSgA42_A38_A42_A38_A42_A38_A42_SiSgA43_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_A42_So08NSNumberD12RoundingModeVSgSdSgA43_A43_A43_A43_A38_A43_A43_A43_A42_So08NSNumberD11PadPositionVSgA47_A47_A47_A38_A38_tcfc">init(numberStyle:<wbr>locale:<wbr>formattingContext:<wbr>generatesDecimalNumbers:<wbr>formatterBehavior:<wbr>negativeFormat:<wbr>positiveFormat:<wbr>allowsFloats:<wbr>decimalSeparator:<wbr>alwaysShowsDecimalSeparator:<wbr>currencyDecimalSeparator:<wbr>usesGroupingSeparator:<wbr>groupingSeparator:<wbr>groupingSize:<wbr>secondaryGroupingSize:<wbr>currencyGroupingSeparator:<wbr>zeroSymbol:<wbr>nilSymbol:<wbr>notANumberSymbol:<wbr>positiveInfinitySymbol:<wbr>negativeInfinitySymbol:<wbr>percentSymbol:<wbr>perMillSymbol:<wbr>minusSign:<wbr>plusSign:<wbr>exponentSymbol:<wbr>positivePrefix:<wbr>positiveSuffix:<wbr>negativePrefix:<wbr>negativeSuffix:<wbr>currencyCode:<wbr>currencySymbol:<wbr>internationalCurrencySymbol:<wbr>roundingMode:<wbr>roundingIncrement:<wbr>minimumIntegerDigits:<wbr>maximumIntegerDigits:<wbr>minimumFractionDigits:<wbr>maximumFractionDigits:<wbr>usesSignificantDigits:<wbr>minimumSignificantDigits:<wbr>maximumSignificantDigits:<wbr>formatWidth:<wbr>paddingCharacter:<wbr>paddingPosition:<wbr>multiplier:<wbr>minimum:<wbr>maximum:<wbr>isLenient:<wbr>isPartialStringValidationEnabled:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="nf">init</span><span class="p">(</span>
+    <span class="nv">numberStyle</span><span class="p">:</span> <span class="kt">NumberFormatter</span><span class="o">.</span><span class="kt">Style</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">locale</span><span class="p">:</span> <span class="kt">Locale</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">formattingContext</span><span class="p">:</span> <span class="kt">Formatter</span><span class="o">.</span><span class="kt">Context</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">generatesDecimalNumbers</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">formatterBehavior</span><span class="p">:</span> <span class="kt">NumberFormatter</span><span class="o">.</span><span class="kt">Behavior</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">negativeFormat</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">positiveFormat</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">allowsFloats</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">decimalSeparator</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">alwaysShowsDecimalSeparator</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">currencyDecimalSeparator</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">usesGroupingSeparator</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">groupingSeparator</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">groupingSize</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">secondaryGroupingSize</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">currencyGroupingSeparator</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">zeroSymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">nilSymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">notANumberSymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">positiveInfinitySymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">negativeInfinitySymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">percentSymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">perMillSymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">minusSign</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">plusSign</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">exponentSymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">positivePrefix</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">positiveSuffix</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">negativePrefix</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">negativeSuffix</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">currencyCode</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">currencySymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">internationalCurrencySymbol</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">roundingMode</span><span class="p">:</span> <span class="kt">NumberFormatter</span><span class="o">.</span><span class="kt">RoundingMode</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">roundingIncrement</span><span class="p">:</span> <span class="kt">Double</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">minimumIntegerDigits</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">maximumIntegerDigits</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">minimumFractionDigits</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">maximumFractionDigits</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">usesSignificantDigits</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">minimumSignificantDigits</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">maximumSignificantDigits</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">formatWidth</span><span class="p">:</span> <span class="kt">Int</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">paddingCharacter</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">paddingPosition</span><span class="p">:</span> <span class="kt">NumberFormatter</span><span class="o">.</span><span class="kt">PadPosition</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">multiplier</span><span class="p">:</span> <span class="kt">Double</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">minimum</span><span class="p">:</span> <span class="kt">Double</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">maximum</span><span class="p">:</span> <span class="kt">Double</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">isLenient</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">isPartialStringValidationEnabled</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span>
+<span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/%E6%9E%84%E5%BB%BA%20formatter"></a>
+                <a name="//apple_ref/swift/Section/构建 formatter" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/%E6%9E%84%E5%BB%BA%20formatter"></a>
+                  <h3 class="section-name"><span>构建 formatter</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV4makeSo08NSNumberD0CyF"></a>
+                    <a name="//apple_ref/swift/Method/make()" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV4makeSo08NSNumberD0CyF">make()</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>获取对应配置的 NumberFormatter 实例（带缓存）。</p>
+
+<p>以 <code>self</code> 为 key 查 <code><a href="../../Enums/DTB.html#/s:6DTBKit3DTBO3appAC10AppManagerCvpZ">DTB.app</a></code> 中的缓存字典；
+命中则直接返回，未命中则创建并缓存。</p>
+
+<p>线程安全：<code><a href="../../Enums/DTB.html#/s:6DTBKit3DTBO3appAC10AppManagerCvpZ">DTB.app</a></code> 有锁</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">make</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kt">NumberFormatter</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV5apply2toySo08NSNumberD0C_tF"></a>
+                    <a name="//apple_ref/swift/Method/apply(to:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV5apply2toySo08NSNumberD0C_tF">apply(to:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>将当前配置写入目标 formatter。</p>
+
+<ul>
+<li>原生 Optional 的属性：直接透传，<code>nil</code> 也会写入（即清空目标值）。</li>
+<li>原生非 Optional 的属性：仅非 nil 时写入。</li>
+</ul>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">apply</span><span class="p">(</span><span class="n">to</span> <span class="nv">f</span><span class="p">:</span> <span class="kt">NumberFormatter</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Static%20%E9%A2%84%E7%BD%AE%EF%BC%88%E5%AF%B9%E5%BA%94%20DTB.StaticWrapper%EF%BC%8C%E5%BF%AB%E9%80%9F%E5%88%9B%E5%BB%BA%E5%AF%B9%E8%B1%A1%EF%BC%89"></a>
+                <a name="//apple_ref/swift/Section/Static 预置（对应 DTB.StaticWrapper，快速创建对象）" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Static%20%E9%A2%84%E7%BD%AE%EF%BC%88%E5%AF%B9%E5%BA%94%20DTB.StaticWrapper%EF%BC%8C%E5%BF%AB%E9%80%9F%E5%88%9B%E5%BB%BA%E5%AF%B9%E8%B1%A1%EF%BC%89"></a>
+                  <h3 class="section-name"><span>Static 预置（对应 DTB.StaticWrapper，快速创建对象）</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV7decimal_10splitGroup0G4Size7rounded6prefix6suffixAESi_SSSgSiSo08NSNumberD12RoundingModeVA2LtFZ"></a>
+                    <a name="//apple_ref/swift/Method/decimal(_:splitGroup:splitSize:rounded:prefix:suffix:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV7decimal_10splitGroup0G4Size7rounded6prefix6suffixAESi_SSSgSiSo08NSNumberD12RoundingModeVA2LtFZ">decimal(_:<wbr>splitGroup:<wbr>splitSize:<wbr>rounded:<wbr>prefix:<wbr>suffix:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>等长小数格式。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">static</span> <span class="kd">func</span> <span class="nf">decimal</span><span class="p">(</span>
+    <span class="n">_</span> <span class="nv">value</span><span class="p">:</span> <span class="kt">Int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="nv">splitGroup</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">splitSize</span><span class="p">:</span> <span class="kt">Int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="nv">rounded</span><span class="p">:</span> <span class="kt">NumberFormatter</span><span class="o">.</span><span class="kt">RoundingMode</span> <span class="o">=</span> <span class="o">.</span><span class="n">halfUp</span><span class="p">,</span>
+    <span class="nv">prefix</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">suffix</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="k">Self</span></code></pre>
+
+                        </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>value</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>小数位数，默认 2</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>splitGroup</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>分组分隔符，nil 或空则不分组</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>splitSize</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>分组位数，默认 3</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>rounded</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>进位模式，默认 halfUp</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>prefix</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>前缀（不分正负）</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>suffix</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>后缀（不分正负）</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV10maxDecimal_10splitGroup0H4Size7rounded6prefix6suffixAESi_SSSgSiSo08NSNumberD12RoundingModeVA2LtFZ"></a>
+                    <a name="//apple_ref/swift/Method/maxDecimal(_:splitGroup:splitSize:rounded:prefix:suffix:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV10maxDecimal_10splitGroup0H4Size7rounded6prefix6suffixAESi_SSSgSiSo08NSNumberD12RoundingModeVA2LtFZ">maxDecimal(_:<wbr>splitGroup:<wbr>splitSize:<wbr>rounded:<wbr>prefix:<wbr>suffix:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>去零小数格式（末尾零省略）。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">static</span> <span class="kd">func</span> <span class="nf">maxDecimal</span><span class="p">(</span>
+    <span class="n">_</span> <span class="nv">value</span><span class="p">:</span> <span class="kt">Int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">,</span>
+    <span class="nv">splitGroup</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">splitSize</span><span class="p">:</span> <span class="kt">Int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">,</span>
+    <span class="nv">rounded</span><span class="p">:</span> <span class="kt">NumberFormatter</span><span class="o">.</span><span class="kt">RoundingMode</span> <span class="o">=</span> <span class="o">.</span><span class="n">halfUp</span><span class="p">,</span>
+    <span class="nv">prefix</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">suffix</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="k">Self</span></code></pre>
+
+                        </div>
+                      </div>
+                      <div>
+                        <h4>Parameters</h4>
+                        <table class="graybox">
+                          <tbody>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>value</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>最大小数位数，默认 2</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>splitGroup</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>分组分隔符，nil 或空则不分组</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>splitSize</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>分组位数，默认 3</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>rounded</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>进位模式，默认 halfUp</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>prefix</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>前缀（不分正负）</p>
+                                </div>
+                              </td>
+                            </tr>
+                            <tr>
+                              <td>
+                                <code>
+                                <em>suffix</em>
+                                </code>
+                              </td>
+                              <td>
+                                <div>
+                                  <p>后缀（不分正负）</p>
+                                </div>
+                              </td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV3CNYAEyFZ"></a>
+                    <a name="//apple_ref/swift/Method/CNY()" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV3CNYAEyFZ">CNY()</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>人民币 ¥ 格式 — &ldquo;¥1,234.56&rdquo;</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">static</span> <span class="kd">func</span> <span class="kt">CNY</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kt"><a href="../../Enums/DTB.html">DTB</a></span><span class="o">.</span><span class="kt">NumberFormatterConfig</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV3RMBAEyFZ"></a>
+                    <a name="//apple_ref/swift/Method/RMB()" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV3RMBAEyFZ">RMB()</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>人民币「元」格式 — &ldquo;1,234.56元&rdquo;</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">static</span> <span class="kd">func</span> <span class="kt">RMB</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kt"><a href="../../Enums/DTB.html">DTB</a></span><span class="o">.</span><span class="kt">NumberFormatterConfig</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/%E5%AE%9E%E4%BE%8B%E4%BE%BF%E6%8D%B7%EF%BC%88%E5%AF%B9%E5%BA%94%20DTB.Wrapper%EF%BC%8C%E5%BF%AB%E9%80%9F%E8%B5%8B%E5%80%BC%20%2F%20%E8%BD%AC%E6%8D%A2%EF%BC%89"></a>
+                <a name="//apple_ref/swift/Section/实例便捷（对应 DTB.Wrapper，快速赋值 / 转换）" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/%E5%AE%9E%E4%BE%8B%E4%BE%BF%E6%8D%B7%EF%BC%88%E5%AF%B9%E5%BA%94%20DTB.Wrapper%EF%BC%8C%E5%BF%AB%E9%80%9F%E8%B5%8B%E5%80%BC%20%2F%20%E8%BD%AC%E6%8D%A2%EF%BC%89"></a>
+                  <h3 class="section-name"><span>实例便捷（对应 DTB.Wrapper，快速赋值 / 转换）</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV6string4fromSSSgSo8NSNumberCSg_tF"></a>
+                    <a name="//apple_ref/swift/Method/string(from:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV6string4fromSSSgSo8NSNumberCSg_tF">string(from:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>数字 → 字符串（null-safe，内部走缓存 formatter）。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">string</span><span class="p">(</span><span class="n">from</span> <span class="nv">number</span><span class="p">:</span> <span class="kt">NSNumber</span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">String</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV6number4fromSo8NSNumberCSgSSSg_tF"></a>
+                    <a name="//apple_ref/swift/Method/number(from:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV6number4fromSo8NSNumberCSgSSSg_tF">number(from:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>字符串 → 数字（null-safe，内部走缓存 formatter）。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">number</span><span class="p">(</span><span class="n">from</span> <span class="nv">string</span><span class="p">:</span> <span class="kt">String</span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">NSNumber</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV7decimalyySiF"></a>
+                    <a name="//apple_ref/swift/Method/decimal(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV7decimalyySiF">decimal(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>等长小数：小数位数固定为 value。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">mutating</span> <span class="kd">func</span> <span class="nf">decimal</span><span class="p">(</span><span class="n">_</span> <span class="nv">value</span><span class="p">:</span> <span class="kt">Int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV10maxDecimalyySiF"></a>
+                    <a name="//apple_ref/swift/Method/maxDecimal(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV10maxDecimalyySiF">maxDecimal(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>去零小数：最多 value 位，末尾零省略。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">mutating</span> <span class="kd">func</span> <span class="nf">maxDecimal</span><span class="p">(</span><span class="n">_</span> <span class="nv">value</span><span class="p">:</span> <span class="kt">Int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV5split2by4sizeySS_SitF"></a>
+                    <a name="//apple_ref/swift/Method/split(by:size:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV5split2by4sizeySS_SitF">split(by:<wbr>size:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>分组分隔。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">mutating</span> <span class="kd">func</span> <span class="nf">split</span><span class="p">(</span><span class="n">by</span> <span class="nv">group</span><span class="p">:</span> <span class="kt">String</span> <span class="o">=</span> <span class="s">","</span><span class="p">,</span> <span class="nv">size</span><span class="p">:</span> <span class="kt">Int</span> <span class="o">=</span> <span class="mi">3</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV7roundedyySo08NSNumberD12RoundingModeVF"></a>
+                    <a name="//apple_ref/swift/Method/rounded(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV7roundedyySo08NSNumberD12RoundingModeVF">rounded(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>进位模式。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">mutating</span> <span class="kd">func</span> <span class="nf">rounded</span><span class="p">(</span><span class="n">_</span> <span class="nv">mode</span><span class="p">:</span> <span class="kt">NumberFormatter</span><span class="o">.</span><span class="kt">RoundingMode</span> <span class="o">=</span> <span class="o">.</span><span class="n">halfUp</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV6prefix_8negativeySS_SSSgtF"></a>
+                    <a name="//apple_ref/swift/Method/prefix(_:negative:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV6prefix_8negativeySS_SSSgtF">prefix(_:<wbr>negative:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>正/负前缀。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">mutating</span> <span class="kd">func</span> <span class="nf">prefix</span><span class="p">(</span><span class="n">_</span> <span class="nv">positive</span><span class="p">:</span> <span class="kt">String</span><span class="p">,</span> <span class="nv">negative</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO21NumberFormatterConfigV6suffixyySS_SSSgtF"></a>
+                    <a name="//apple_ref/swift/Method/suffix(_:_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO21NumberFormatterConfigV6suffixyySS_SSSgtF">suffix(_:<wbr>_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>正/负后缀。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="k">mutating</span> <span class="kd">func</span> <span class="nf">suffix</span><span class="p">(</span><span class="n">_</span> <span class="nv">positive</span><span class="p">:</span> <span class="kt">String</span><span class="p">,</span> <span class="n">_</span> <span class="nv">negative</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </section>
+        <section id="footer">
+          <p>&copy; 2026 <a class="link" href="https://darkthanblack.github.io" target="_blank" rel="external noopener">darkThanBlack</a>. All rights reserved. (Last updated: 2026-12-02)</p>
+          <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.5</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
+        </section>
+      </article>
+    </div>
+  </body>
+</html>

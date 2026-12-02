@@ -1,0 +1,2756 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>StaticWrapper Structure Reference</title>
+    <link rel="stylesheet" type="text/css" href="../../css/jazzy.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/highlight.css" />
+    <meta charset='utf-8'>
+    <script src="../../js/jquery.min.js" defer></script>
+    <script src="../../js/jazzy.js" defer></script>
+    
+    <script src="../../js/lunr.min.js" defer></script>
+    <script src="../../js/typeahead.jquery.js" defer></script>
+    <script src="../../js/jazzy.search.js" defer></script>
+  </head>
+  <body>
+    <a name="//apple_ref/swift/Struct/StaticWrapper" class="dashAnchor"></a>
+    <a title="StaticWrapper Structure Reference"></a>
+    <header>
+      <div class="content-wrapper">
+        <p><a href="../../index.html">DTBKit 0.0.1 Docs</a> (54% documented)</p>
+        <p class="header-right"><a href="https://github.com/darkThanBlack/DTBKit"><img src="../../img/gh.png" alt="GitHub"/>View on GitHub</a></p>
+        <div class="header-right">
+          <form role="search" action="../../search.json">
+            <input type="text" placeholder="Search documentation" data-typeahead>
+          </form>
+        </div>
+      </div>
+    </header>
+    <div class="content-wrapper">
+      <p id="breadcrumbs">
+        <a href="../../index.html">DTBKit</a>
+        <img id="carat" src="../../img/carat.png" alt=""/>
+        <a href="../../Enums.html">Enumerations</a>
+        <img id="carat" src="../../img/carat.png" alt=""/>
+        <a href="../../Enums/DTB.html">DTB</a>
+        <img id="carat" src="../../img/carat.png" alt=""/>
+        StaticWrapper Structure Reference
+      </p>
+    </div>
+    <div class="content-wrapper">
+      <nav class="sidebar">
+        <ul class="nav-groups">
+          <li class="nav-group-name">
+            <a href="../../Classes.html">Classes</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Classes/LayoutManager.html">LayoutManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Classes/ReflectManager.html">ReflectManager</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../../Enums.html">Enumerations</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB.html">DTB</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Wrapper.html">– Wrapper</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Alignment.html">– Alignment</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Axis.html">– Axis</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Regulars.html">– Regulars</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Providers.html">– Providers</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DiskCacheManager.html">– DiskCacheManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileCacheProvider.html">– FileCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/URLCacheProvider.html">– URLCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/WebViewCacheProvider.html">– WebViewCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/StaticWrapper.html">– StaticWrapper</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DateFormatterConfig.html">– DateFormatterConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/NumberFormatterConfig.html">– NumberFormatterConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AttributedStyle.html">– AttributedStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/HFBehaviors.html">– HFBehaviors</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AppManager.html">– AppManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ConfigManager.html">– ConfigManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/WeekdayTypes.html">– WeekdayTypes</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DateDurationFormatTypes.html">– DateDurationFormatTypes</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DateRelativeRule.html">– DateRelativeRule</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultSceneProvider.html">– DefaultSceneProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultWindowProvider.html">– DefaultWindowProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ConstKey.html">– ConstKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Weaker.html">– Weaker</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ConsoleManager.html">– ConsoleManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AnyConvert.html">– AnyConvert</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Kitable.html">– Kitable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Structable.html">– Structable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Notifications.html">– Notifications</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/NumberCheckable.html">– NumberCheckable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/OptionalCheckable.html">– OptionalCheckable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/KFButtonSetImageProvider.html">– KFButtonSetImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/KFCacheProvider.html">– KFCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/KFImageViewSetImageProvider.html">– KFImageViewSetImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/KFRemoteImageProvider.html">– KFRemoteImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LongTransform.html">– LongTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LongListTransform.html">– LongListTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DoubleTransform.html">– DoubleTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/GenericTransform.html">– GenericTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DictTransform.html">– DictTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SDButtonSetImageProvider.html">– SDButtonSetImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SDCacheProvider.html">– SDCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SDImageViewSetImageProvider.html">– SDImageViewSetImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SDRemoteImageProvider.html">– SDRemoteImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultLocalImageProvider.html">– DefaultLocalImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ShapeStyle.html">– ShapeStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/GradientStyle.html">– GradientStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TextStyle.html">– TextStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ContainerStyle.html">– ContainerStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ButtonStyle.html">– ButtonStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LabelStyle.html">– LabelStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ColorMode.html">– ColorMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CornerRadiusStyle.html">– CornerRadiusStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/EightDirection.html">– EightDirection</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FontStyle.html">– FontStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FourDirection.html">– FourDirection</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LanguageMode.html">– LanguageMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ThemeContext.html">– ThemeContext</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ThemeManager.html">– ThemeManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ThemeSnapshot.html">– ThemeSnapshot</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AlertAction.html">– AlertAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Alert.html">– Alert</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AttributeAlertAction.html">– AttributeAlertAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AttributeAlert.html">– AttributeAlert</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultAlertProvider.html">– DefaultAlertProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultAlertViewController.html">– DefaultAlertViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ControlStateConfigable.html">– ControlStateConfigable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseControl.html">– BaseControl</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseView.html">– BaseView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseViewController.html">– BaseViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LayoutEventLazyFireTiming.html">– LayoutEventLazyFireTiming</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LayoutEventLazyFireable.html">– LayoutEventLazyFireable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseSelfSizingView.html">– BaseSelfSizingView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Button.html">– Button</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingFlowConfig.html">– SelfSizingFlowConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingFlowViewDataSource.html">– SelfSizingFlowViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingFlowView.html">– SelfSizingFlowView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingGridConfig.html">– SelfSizingGridConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingGridDataSource.html">– SelfSizingGridDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingGridView.html">– SelfSizingGridView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Container.html">– Container</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ContainerView.html">– ContainerView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/EdgeLabel.html">– EdgeLabel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserNodeCell.html">– FileBrowserNodeCell</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserPathDataSource.html">– FileBrowserPathDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserNodeDataSource.html">– FileBrowserNodeDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserDelegate.html">– FileBrowserDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserView.html">– FileBrowserView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileListViewDelegate.html">– FileListViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileListView.html">– FileListView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PathNode.html">– PathNode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileNodeKind.html">– FileNodeKind</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileNode.html">– FileNode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FilePathStack.html">– FilePathStack</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileRowView.html">– FileRowView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PathBarViewDataSource.html">– PathBarViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PathBarViewDelegate.html">– PathBarViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PathBarView.html">– PathBarView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/GradientView.html">– GradientView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Label.html">– Label</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LinkTextViewDelegate.html">– LinkTextViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LinkTextView.html">– LinkTextView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ReusableCell.html">– ReusableCell</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ReusableScrollViewDataSource.html">– ReusableScrollViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ReusableScrollView.html">– ReusableScrollView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomAnchorCompensation.html">– ZoomAnchorCompensation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomMechanism.html">– ZoomMechanism</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomConfig.html">– ZoomConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomScrollViewDelegate.html">– ZoomScrollViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomScrollView.html">– ZoomScrollView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ShapeView.html">– ShapeView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseTableViewCell.html">– BaseTableViewCell</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ContainerTableViewCell.html">– ContainerTableViewCell</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/VoidLayer.html">– VoidLayer</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/VoidView.html">– VoidView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultHUDProvider.html">– DefaultHUDProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ColorViewController.html">– ColorViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DiskUsageViewController.html">– DiskUsageViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/I18NViewController.html">– I18NViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LabsViewController.html">– LabsViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CellModel.html">– CellModel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ImageData.html">– ImageData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SampleData.html">– SampleData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SectionModel.html">– SectionModel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TabBarItemModel.html">– TabBarItemModel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TabBarModel.html">– TabBarModel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomNavigationController.html">– CustomNavigationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TabBarData.html">– TabBarData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TabBarItemData.html">– TabBarItemData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomTabBarProvider.html">– CustomTabBarProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomTabBarController.html">– CustomTabBarController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB.html#/s:6DTBKit3DTBO16SimpleTabBarItemC">– SimpleTabBarItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SimpleTabBar.html">– SimpleTabBar</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomNavigationBar.html">– CustomNavigationBar</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomNavigationBarHandler.html">– CustomNavigationBarHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SimpleNavigationBarHandler.html">– SimpleNavigationBarHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SimpleNavigationBar.html">– SimpleNavigationBar</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SystemNavigationController.html">– SystemNavigationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SystemTabBarController.html">– SystemTabBarController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FlowDemoConstraintItem.html">– FlowDemoConstraintItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FlowDemoItem.html">– FlowDemoItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/GridDemoItem.html">– GridDemoItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultSegmentHeader.html">– DefaultSegmentHeader</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultSegmentItem.html">– DefaultSegmentItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentHeaderViewDelegate.html">– SegmentHeaderViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentHeaderViewDataSource.html">– SegmentHeaderViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentHeaderView.html">– SegmentHeaderView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentItem.html">– SegmentItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentViewDelegate.html">– SegmentViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentViewDataSource.html">– SegmentViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentView.html">– SegmentView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultToastProvider.html">– DefaultToastProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AlertTransitioningHandler.html">– AlertTransitioningHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AlertPresentationController.html">– AlertPresentationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AlertAnimation.html">– AlertAnimation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseAlertViewController.html">– BaseAlertViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BasePresentFitViewController.html">– BasePresentFitViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseSideBarViewController.html">– BaseSideBarViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PresentTransitioningHandler.html">– PresentTransitioningHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PresentPresentationController.html">– PresentPresentationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PresentAnimation.html">– PresentAnimation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SideBarTransitioningHandler.html">– SideBarTransitioningHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SideBarPresentationController.html">– SideBarPresentationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SideBarAnimation.html">– SideBarAnimation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/JSBridgePlugin.html">– JSBridgePlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/JSBridgeHandler.html">– JSBridgeHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/EmptyPageWebPlugin.html">– EmptyPageWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/MJRefreshWebPlugin.html">– MJRefreshWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ProgressWebPlugin.html">– ProgressWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SystemAlertWebPlugin.html">– SystemAlertWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SystemHUDWebPlugin.html">– SystemHUDWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TerminateWebPlugin.html">– TerminateWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TitleWebPlugin.html">– TitleWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/UserAgentWebPlugin.html">– UserAgentWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/WebViewPlugin.html">– WebViewPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/WebView.html">– WebView</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../../Extensions.html">Extensions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Extensions/Array.html">Array</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/s:14CoreFoundation7CGFloatV">CGFloat</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/CGRect.html">CGRect</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/CGSize.html">CGSize</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/c:@S@CLLocationCoordinate2D">CLLocationCoordinate2D</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/s:10Foundation4DataV">Data</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/s:10Foundation4DateV">Date</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/c:@SA@NSDecimal">Decimal</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Dictionary.html">Dictionary</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Double.html">Double</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Float.html">Float</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int.html">Int</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int16.html">Int16</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int32.html">Int32</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int64.html">Int64</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int8.html">Int8</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/c:objc(cs)NSObject">NSObject</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/NSRange.html">NSRange</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Optional.html">Optional</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Set.html">Set</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/String.html">String</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/c:@S@UIEdgeInsets">UIEdgeInsets</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/UIFont.html">UIFont</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/UIFont.html#/c:@T@UIFontWeight">– Weight</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../../Protocols.html">Protocols</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Protocols/SegmentCandy.html">SegmentCandy</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../../Structs.html">Structures</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Structs/DTBKitCoordinate2DTransfer.html">DTBKitCoordinate2DTransfer</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Structs/DTBKitCoordinate2DTransfer/Types.html">– Types</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Structs/JSBridgeVO.html">JSBridgeVO</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <article class="main-content">
+        <section>
+          <section class="section">
+            <h1>StaticWrapper</h1>
+              <div class="declaration">
+                <div class="language">
+                  
+                  <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">struct</span> <span class="kt">StaticWrapper</span><span class="o">&lt;</span><span class="kt">T</span><span class="o">&gt;</span></code></pre>
+
+                </div>
+              </div>
+            <p>Mainly static &ldquo;wrapper&rdquo;.</p>
+
+          </section>
+          <section class="section task-group-section">
+            <div class="task-group">
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAEy_xGycfc"></a>
+                    <a name="//apple_ref/swift/Method/init()" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAEy_xGycfc">init()</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="nf">init</span><span class="p">()</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%20%3D%3D%20%60CGRect%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T` == `CGRect`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%20%3D%3D%20%60CGRect%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code> == <code>CGRect</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo6CGRectVRszlE14callAsFunctionyAG14CoreFoundation7CGFloatV_A3KtF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(_:_:_:_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo6CGRectVRszlE14callAsFunctionyAG14CoreFoundation7CGFloatV_A3KtF">callAsFunction(_:<wbr>_:<wbr>_:<wbr>_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>x | y | width | height</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="n">_</span> <span class="nv">x</span><span class="p">:</span> <span class="kt">CGFloat</span><span class="p">,</span> <span class="n">_</span> <span class="nv">y</span><span class="p">:</span> <span class="kt">CGFloat</span><span class="p">,</span> <span class="n">_</span> <span class="nv">width</span><span class="p">:</span> <span class="kt">CGFloat</span><span class="p">,</span> <span class="n">_</span> <span class="nv">height</span><span class="p">:</span> <span class="kt">CGFloat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">T</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo6CGRectVRszlE14callAsFunction6origin4sizeAGSo7CGPointV_So6CGSizeVtF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(origin:size:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo6CGRectVRszlE14callAsFunction6origin4sizeAGSo7CGPointV_So6CGSizeVtF">callAsFunction(origin:<wbr>size:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="nv">origin</span><span class="p">:</span> <span class="kt">CGPoint</span> <span class="o">=</span> <span class="o">.</span><span class="n">zero</span><span class="p">,</span> <span class="nv">size</span><span class="p">:</span> <span class="kt">CGSize</span> <span class="o">=</span> <span class="o">.</span><span class="n">zero</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">T</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%20%3D%3D%20%60CGSize%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T` == `CGSize`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%20%3D%3D%20%60CGSize%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code> == <code>CGSize</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo6CGSizeVRszlE14callAsFunctionyAG14CoreFoundation7CGFloatV_AKtF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(_:_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo6CGSizeVRszlE14callAsFunctionyAG14CoreFoundation7CGFloatV_AKtF">callAsFunction(_:<wbr>_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>width | height</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="n">_</span> <span class="nv">width</span><span class="p">:</span> <span class="kt">CGFloat</span><span class="p">,</span> <span class="n">_</span> <span class="nv">height</span><span class="p">:</span> <span class="kt">CGFloat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">T</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo6CGSizeVRszlE14callAsFunction6squareAG14CoreFoundation7CGFloatV_tF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(square:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo6CGSizeVRszlE14callAsFunction6squareAG14CoreFoundation7CGFloatV_tF">callAsFunction(square:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="nv">square</span><span class="p">:</span> <span class="kt">CGFloat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">T</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%20%3D%3D%20%60Date%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T` == `Date`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%20%3D%3D%20%60Date%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code> == <code>Date</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAA10Foundation4DateVRszlE14callAsFunction1sAHs17FixedWidthInteger_p_tF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(s:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAA10Foundation4DateVRszlE14callAsFunction1sAHs17FixedWidthInteger_p_tF">callAsFunction(s:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>From &lsquo;s&rsquo; timeStamp | 从秒级时间戳生成</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="nv">s</span><span class="p">:</span> <span class="kd"><a href="../../Enums/DTB.html#/s:6DTBKit3DTBO3anyAC10AnyConvertVvpZ">any</a></span> <span class="kt">FixedWidthInteger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">T</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAA10Foundation4DateVRszlE14callAsFunction1sAHSB_p_tF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(s:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAA10Foundation4DateVRszlE14callAsFunction1sAHSB_p_tF">callAsFunction(s:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>From &lsquo;s&rsquo; timeStamp | 从秒级时间戳生成</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="nv">s</span><span class="p">:</span> <span class="kd"><a href="../../Enums/DTB.html#/s:6DTBKit3DTBO3anyAC10AnyConvertVvpZ">any</a></span> <span class="kt">BinaryFloatingPoint</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">T</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAA10Foundation4DateVRszlE14callAsFunction1sAHSgSSSg_tF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(s:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAA10Foundation4DateVRszlE14callAsFunction1sAHSgSSSg_tF">callAsFunction(s:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>From &lsquo;s&rsquo; timeStamp | 从秒级时间戳生成</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="nv">s</span><span class="p">:</span> <span class="kt">String</span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">T</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAA10Foundation4DateVRszlE14callAsFunction2msAHs17FixedWidthInteger_p_tF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(ms:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAA10Foundation4DateVRszlE14callAsFunction2msAHs17FixedWidthInteger_p_tF">callAsFunction(ms:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>From &lsquo;ms&rsquo; timeStamp | 从毫秒级时间戳生成 | (self / 1000)</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="nv">ms</span><span class="p">:</span> <span class="kd"><a href="../../Enums/DTB.html#/s:6DTBKit3DTBO3anyAC10AnyConvertVvpZ">any</a></span> <span class="kt">FixedWidthInteger</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">T</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAA10Foundation4DateVRszlE14callAsFunction2msAHSB_p_tF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(ms:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAA10Foundation4DateVRszlE14callAsFunction2msAHSB_p_tF">callAsFunction(ms:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>From &lsquo;ms&rsquo; timeStamp | 从毫秒级时间戳生成 | (self / 1000)</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="nv">ms</span><span class="p">:</span> <span class="kd"><a href="../../Enums/DTB.html#/s:6DTBKit3DTBO3anyAC10AnyConvertVvpZ">any</a></span> <span class="kt">BinaryFloatingPoint</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">T</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAA10Foundation4DateVRszlE14callAsFunction2msAHSgSSSg_tF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(ms:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAA10Foundation4DateVRszlE14callAsFunction2msAHSgSSSg_tF">callAsFunction(ms:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>From &lsquo;ms&rsquo; timeStamp | 从毫秒级时间戳生成 | (self / 1000)</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="nv">ms</span><span class="p">:</span> <span class="kt">String</span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">T</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%20%3D%3D%20%60NSError%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T` == `NSError`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%20%3D%3D%20%60NSError%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code> == <code>NSError</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo7NSErrorCRszlE14callAsFunctionyAGSSSgF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo7NSErrorCRszlE14callAsFunctionyAGSSSgF">callAsFunction(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="n">_</span> <span class="nv">message</span><span class="p">:</span> <span class="kt">String</span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">T</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo7NSErrorCRszlE14callAsFunction_4codeAGSSSg_SitF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(_:code:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo7NSErrorCRszlE14callAsFunction_4codeAGSSSg_SitF">callAsFunction(_:<wbr>code:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="n">_</span> <span class="nv">message</span><span class="p">:</span> <span class="kt">String</span><span class="p">?,</span> <span class="nv">code</span><span class="p">:</span> <span class="kt">Int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">T</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo7NSErrorCRszlE6ignoreAGyF"></a>
+                    <a name="//apple_ref/swift/Method/ignore()" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo7NSErrorCRszlE6ignoreAGyF">ignore()</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">ignore</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kt">T</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%20%3D%3D%20%60NSRange%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T` == `NSRange`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%20%3D%3D%20%60NSRange%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code> == <code>NSRange</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo8_NSRangeVRszlE14callAsFunctionyAGSi_SitF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(_:_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo8_NSRangeVRszlE14callAsFunctionyAGSi_SitF">callAsFunction(_:<wbr>_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>location | length</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="n">_</span> <span class="nv">location</span><span class="p">:</span> <span class="kt">Int</span><span class="p">,</span> <span class="n">_</span> <span class="nv">length</span><span class="p">:</span> <span class="kt">Int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">T</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%20%3D%3D%20%60UIEdgeInsets%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T` == `UIEdgeInsets`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%20%3D%3D%20%60UIEdgeInsets%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code> == <code>UIEdgeInsets</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo12UIEdgeInsetsVRszlE14callAsFunctionyAG14CoreFoundation7CGFloatV_A3KtF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(_:_:_:_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo12UIEdgeInsetsVRszlE14callAsFunctionyAG14CoreFoundation7CGFloatV_A3KtF">callAsFunction(_:<wbr>_:<wbr>_:<wbr>_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>top | left | bottom | right</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="n">_</span> <span class="nv">top</span><span class="p">:</span> <span class="kt">CGFloat</span><span class="p">,</span> <span class="n">_</span> <span class="nv">left</span><span class="p">:</span> <span class="kt">CGFloat</span><span class="p">,</span> <span class="n">_</span> <span class="nv">bottom</span><span class="p">:</span> <span class="kt">CGFloat</span><span class="p">,</span> <span class="n">_</span> <span class="nv">right</span><span class="p">:</span> <span class="kt">CGFloat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">T</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo12UIEdgeInsetsVRszlE14callAsFunction10horizontal8verticalAG14CoreFoundation7CGFloatV_AMtF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(horizontal:vertical:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo12UIEdgeInsetsVRszlE14callAsFunction10horizontal8verticalAG14CoreFoundation7CGFloatV_AMtF">callAsFunction(horizontal:<wbr>vertical:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="nv">horizontal</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="nv">vertical</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">T</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo12UIEdgeInsetsVRszlE14callAsFunction3allAG14CoreFoundation7CGFloatV_tF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(all:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo12UIEdgeInsetsVRszlE14callAsFunction3allAG14CoreFoundation7CGFloatV_tF">callAsFunction(all:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="n">all</span> <span class="nv">value</span><span class="p">:</span> <span class="kt">CGFloat</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">T</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%3A%20%60Bundle%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T`: `Bundle`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%3A%20%60Bundle%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code>: <code>Bundle</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo8NSBundleCRbzlE13allBundleUrlsSay10Foundation3URLVGyF"></a>
+                    <a name="//apple_ref/swift/Method/allBundleUrls()" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo8NSBundleCRbzlE13allBundleUrlsSay10Foundation3URLVGyF">allBundleUrls()</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>搜索 app 内所有的 Bundle</p>
+
+<ul>
+<li>.app/*.bundle</li>
+<li>.app/Frameworks/<em>.framework/</em>.bundle</li>
+</ul>
+
+<p>其他路径下的 bundle 视为非法</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">allBundleUrls</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="p">[</span><span class="kt">URL</span><span class="p">]</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo8NSBundleCRbzlE14callAsFunctionyAGSgypSgF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo8NSBundleCRbzlE14callAsFunctionyAGSgypSgF">callAsFunction(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Will enumerator .app path. | 在 .app 下预先全量搜索一次，不用再考虑代码/资源位置。</p>
+
+<ul>
+<li>如果传入 AnyClass, 直接通过 Bundle(for:) 创建</li>
+<li>如果传入 URL，认为是 *.bundle 的 path url</li>
+<li>如果传入 String, 认为是 *.bundle 的文件名</li>
+</ul>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="n">_</span> <span class="nv">param</span><span class="p">:</span> <span class="kt">Any</span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">Bundle</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%20%3D%3D%20%60NSDecimalNumber%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T` == `NSDecimalNumber`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%20%3D%3D%20%60NSDecimalNumber%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code> == <code>NSDecimalNumber</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo15NSDecimalNumberCRszlE14callAsFunctionyAGypF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo15NSDecimalNumberCRszlE14callAsFunctionyAGypF">callAsFunction(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Return NSDecimalNumber.notANumber when fail.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="n">_</span> <span class="nv">value</span><span class="p">:</span> <span class="kt">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">NSDecimalNumber</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%3A%20%60UITableView%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T`: `UITableView`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%3A%20%60UITableView%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code>: <code>UITableView</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo11UITableViewCRbzlE5plain_5cells13headerFootersAGqd__Sg_SayyXlXpGALSgtSo0eF10DataSourceRd__So0eF8DelegateRd__lF"></a>
+                    <a name="//apple_ref/swift/Method/plain(_:cells:headerFooters:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo11UITableViewCRbzlE5plain_5cells13headerFootersAGqd__Sg_SayyXlXpGALSgtSo0eF10DataSourceRd__So0eF8DelegateRd__lF">plain(_:<wbr>cells:<wbr>headerFooters:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="n">plain</span><span class="o">&lt;</span><span class="kt">C</span><span class="o">&gt;</span><span class="p">(</span>
+    <span class="n">_</span> <span class="nv">controllerOrAnother</span><span class="p">:</span> <span class="kt">C</span><span class="p">?,</span>
+    <span class="nv">cells</span><span class="p">:</span> <span class="p">[</span><span class="kt">AnyClass</span><span class="p">],</span>
+    <span class="nv">headerFooters</span><span class="p">:</span> <span class="p">[</span><span class="kt">AnyClass</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">UITableView</span> <span class="k">where</span> <span class="kt">C</span><span class="p">:</span> <span class="kt">UITableViewDelegate</span><span class="p">,</span> <span class="kt">C</span><span class="p">:</span> <span class="kt">UITableViewDataSource</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo11UITableViewCRbzlE7grouped_5cells13headerFootersAGqd__Sg_SayyXlXpGSgAMtSo0eF10DataSourceRd__So0eF8DelegateRd__lF"></a>
+                    <a name="//apple_ref/swift/Method/grouped(_:cells:headerFooters:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo11UITableViewCRbzlE7grouped_5cells13headerFootersAGqd__Sg_SayyXlXpGSgAMtSo0eF10DataSourceRd__So0eF8DelegateRd__lF">grouped(_:<wbr>cells:<wbr>headerFooters:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="n">grouped</span><span class="o">&lt;</span><span class="kt">C</span><span class="o">&gt;</span><span class="p">(</span>
+    <span class="n">_</span> <span class="nv">controllerOrAnother</span><span class="p">:</span> <span class="kt">C</span><span class="p">?,</span>
+    <span class="nv">cells</span><span class="p">:</span> <span class="p">[</span><span class="kt">AnyClass</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span>
+    <span class="nv">headerFooters</span><span class="p">:</span> <span class="p">[</span><span class="kt">AnyClass</span><span class="p">]?</span> <span class="o">=</span> <span class="kc">nil</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">UITableView</span> <span class="k">where</span> <span class="kt">C</span><span class="p">:</span> <span class="kt">UITableViewDelegate</span><span class="p">,</span> <span class="kt">C</span><span class="p">:</span> <span class="kt">UITableViewDataSource</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%3A%20%60UIViewController%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T`: `UIViewController`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%3A%20%60UIViewController%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code>: <code>UIViewController</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo16UIViewControllerCRbzlE7topMostAGSgyF"></a>
+                    <a name="//apple_ref/swift/Method/topMost()" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo16UIViewControllerCRbzlE7topMostAGSgyF">topMost()</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Recursion get the top most view controller.</p>
+
+<p>递归取栈顶。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">topMost</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kt">UIViewController</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo16UIViewControllerCRbzlE9popAnyway8animatedS2b_tF"></a>
+                    <a name="//apple_ref/swift/Method/popAnyway(animated:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo16UIViewControllerCRbzlE9popAnyway8animatedS2b_tF">popAnyway(animated:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Try pop / dismiss / remove top most view controller</p>
+
+<p>依次尝试各种方法去移除 <code>topMost</code></p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@discardableResult</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">popAnyway</span><span class="p">(</span><span class="nv">animated</span><span class="p">:</span> <span class="kt">Bool</span> <span class="o">=</span> <span class="kc">true</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Bool</span></code></pre>
+
+                        </div>
+                      </div>
+                      <div>
+                        <h4>Return Value</h4>
+                        <p>success == true</p>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%3A%20%60UserDefaults%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T`: `UserDefaults`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%3A%20%60UserDefaults%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code>: <code>UserDefaults</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo14NSUserDefaultsCRbzlE5clearyyAC8ConstKeyVy_qd__GlF"></a>
+                    <a name="//apple_ref/swift/Method/clear(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo14NSUserDefaultsCRbzlE5clearyyAC8ConstKeyVy_qd__GlF">clear(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="n">clear</span><span class="o">&lt;</span><span class="kt">Value</span><span class="o">&gt;</span><span class="p">(</span><span class="n">_</span> <span class="nv">key</span><span class="p">:</span> <span class="kt"><a href="../../Enums/DTB.html">DTB</a></span><span class="o">.</span><span class="kt"><a href="../../Enums/DTB/ConstKey.html">ConstKey</a></span><span class="o">&lt;</span><span class="kt">Value</span><span class="o">&gt;</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Original"></a>
+                <a name="//apple_ref/swift/Section/Original" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Original"></a>
+                  <h3 class="section-name"><span>Original</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo14NSUserDefaultsCRbzlE7isVaildySbAC8ConstKeyVy_qd__GlF"></a>
+                    <a name="//apple_ref/swift/Method/isVaild(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo14NSUserDefaultsCRbzlE7isVaildySbAC8ConstKeyVy_qd__GlF">isVaild(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Check is storable value</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="n">isVaild</span><span class="o">&lt;</span><span class="kt">Value</span><span class="o">&gt;</span><span class="p">(</span><span class="n">_</span> <span class="nv">key</span><span class="p">:</span> <span class="kt"><a href="../../Enums/DTB.html">DTB</a></span><span class="o">.</span><span class="kt"><a href="../../Enums/DTB/ConstKey.html">ConstKey</a></span><span class="o">&lt;</span><span class="kt">Value</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Bool</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo14NSUserDefaultsCRbzlE4readyqd__SgAC8ConstKeyVy_qd__GlF"></a>
+                    <a name="//apple_ref/swift/Method/read(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo14NSUserDefaultsCRbzlE4readyqd__SgAC8ConstKeyVy_qd__GlF">read(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="n">read</span><span class="o">&lt;</span><span class="kt">Value</span><span class="o">&gt;</span><span class="p">(</span><span class="n">_</span> <span class="nv">key</span><span class="p">:</span> <span class="kt"><a href="../../Enums/DTB.html">DTB</a></span><span class="o">.</span><span class="kt"><a href="../../Enums/DTB/ConstKey.html">ConstKey</a></span><span class="o">&lt;</span><span class="kt">Value</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Value</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo14NSUserDefaultsCRbzlE5write_3keyyqd__Sg_AC8ConstKeyVy_qd__GtlF"></a>
+                    <a name="//apple_ref/swift/Method/write(_:key:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo14NSUserDefaultsCRbzlE5write_3keyyqd__Sg_AC8ConstKeyVy_qd__GtlF">write(_:<wbr>key:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="n">write</span><span class="o">&lt;</span><span class="kt">Value</span><span class="o">&gt;</span><span class="p">(</span><span class="n">_</span> <span class="nv">value</span><span class="p">:</span> <span class="kt">Value</span><span class="p">?,</span> <span class="nv">key</span><span class="p">:</span> <span class="kt"><a href="../../Enums/DTB.html">DTB</a></span><span class="o">.</span><span class="kt"><a href="../../Enums/DTB/ConstKey.html">ConstKey</a></span><span class="o">&lt;</span><span class="kt">Value</span><span class="o">&gt;</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Codable"></a>
+                <a name="//apple_ref/swift/Section/Codable" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Codable"></a>
+                  <h3 class="section-name"><span>Codable</span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo14NSUserDefaultsCRbzlE4read7codableqd__SgAC8ConstKeyVy_qd__G_tSeRd__SERd__lF"></a>
+                    <a name="//apple_ref/swift/Method/read(codable:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo14NSUserDefaultsCRbzlE4read7codableqd__SgAC8ConstKeyVy_qd__G_tSeRd__SERd__lF">read(codable:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="n">read</span><span class="o">&lt;</span><span class="kt">Value</span><span class="o">&gt;</span><span class="p">(</span><span class="n">codable</span> <span class="nv">key</span><span class="p">:</span> <span class="kt"><a href="../../Enums/DTB.html">DTB</a></span><span class="o">.</span><span class="kt"><a href="../../Enums/DTB/ConstKey.html">ConstKey</a></span><span class="o">&lt;</span><span class="kt">Value</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Value</span><span class="p">?</span> <span class="k">where</span> <span class="kt">Value</span> <span class="p">:</span> <span class="kt">Decodable</span><span class="p">,</span> <span class="kt">Value</span> <span class="p">:</span> <span class="kt">Encodable</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo14NSUserDefaultsCRbzlE5write7codable3keyyqd___AC8ConstKeyVy_qd__GtSeRd__SERd__lF"></a>
+                    <a name="//apple_ref/swift/Method/write(codable:key:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo14NSUserDefaultsCRbzlE5write7codable3keyyqd___AC8ConstKeyVy_qd__GtSeRd__SERd__lF">write(codable:<wbr>key:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="n">write</span><span class="o">&lt;</span><span class="kt">Value</span><span class="o">&gt;</span><span class="p">(</span><span class="nv">codable</span><span class="p">:</span> <span class="kt">Value</span><span class="p">,</span> <span class="nv">key</span><span class="p">:</span> <span class="kt"><a href="../../Enums/DTB.html">DTB</a></span><span class="o">.</span><span class="kt"><a href="../../Enums/DTB/ConstKey.html">ConstKey</a></span><span class="o">&lt;</span><span class="kt">Value</span><span class="o">&gt;</span><span class="p">)</span> <span class="k">where</span> <span class="kt">Value</span> <span class="p">:</span> <span class="kt">Decodable</span><span class="p">,</span> <span class="kt">Value</span> <span class="p">:</span> <span class="kt">Encodable</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%3A%20%60UIImage%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T`: `UIImage`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%3A%20%60UIImage%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code>: <code>UIImage</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo7UIImageCRbzlE6remote_16completedHandleryypSg_ys6ResultOyAGs5Error_pGcSgtF"></a>
+                    <a name="//apple_ref/swift/Method/remote(_:completedHandler:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo7UIImageCRbzlE6remote_16completedHandleryypSg_ys6ResultOyAGs5Error_pGcSgtF">remote(_:<wbr>completedHandler:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">remote</span><span class="p">(</span><span class="n">_</span> <span class="nv">value</span><span class="p">:</span> <span class="kt">Any</span><span class="p">?,</span> <span class="nv">completedHandler</span><span class="p">:</span> <span class="p">((</span><span class="kt">Swift</span><span class="o">.</span><span class="kt">Result</span><span class="o">&lt;</span><span class="kt">UIImage</span><span class="p">,</span> <span class="kt">Error</span><span class="o">&gt;</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="p">())?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%3A%20%60UIWindowScene%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T`: `UIWindowScene`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%3A%20%60UIWindowScene%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code>: <code>UIWindowScene</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo13UIWindowSceneCRbzlE09keyWindowF0AGSgyF"></a>
+                    <a name="//apple_ref/swift/Method/keyWindowScene()" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo13UIWindowSceneCRbzlE09keyWindowF0AGSgyF">keyWindowScene()</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Current scene in general.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@available</span><span class="p">(</span><span class="n">iOS</span> <span class="mf">13.0</span><span class="p">,</span> <span class="o">*</span><span class="p">)</span>
+<span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">keyWindowScene</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kt">UIWindowScene</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%3A%20%60UIWindow%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T`: `UIWindow`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%3A%20%60UIWindow%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code>: <code>UIWindow</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo8UIWindowCRbzlE9keyWindowAGSgyF"></a>
+                    <a name="//apple_ref/swift/Method/keyWindow()" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo8UIWindowCRbzlE9keyWindowAGSgyF">keyWindow()</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Current window in general for nonscene-based app.</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">keyWindow</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kt">UIWindow</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%20%3D%3D%20%60CLLocationCoordinate2D%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T` == `CLLocationCoordinate2D`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%20%3D%3D%20%60CLLocationCoordinate2D%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code> == <code>CLLocationCoordinate2D</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo22CLLocationCoordinate2DVRszlE13getGCJFromWGSyA2GF"></a>
+                    <a name="//apple_ref/swift/Method/getGCJFromWGS(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo22CLLocationCoordinate2DVRszlE13getGCJFromWGSyA2GF">getGCJFromWGS(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>WGS-84 &ndash;&gt; GCJ-02</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getGCJFromWGS</span><span class="p">(</span><span class="n">_</span> <span class="nv">p</span><span class="p">:</span> <span class="kt">CLLocationCoordinate2D</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">CLLocationCoordinate2D</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo22CLLocationCoordinate2DVRszlE13getWGSFromGCJyA2GF"></a>
+                    <a name="//apple_ref/swift/Method/getWGSFromGCJ(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo22CLLocationCoordinate2DVRszlE13getWGSFromGCJyA2GF">getWGSFromGCJ(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>GCJ-02 &ndash;&gt; WGS-84</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getWGSFromGCJ</span><span class="p">(</span><span class="n">_</span> <span class="nv">p</span><span class="p">:</span> <span class="kt">CLLocationCoordinate2D</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">CLLocationCoordinate2D</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo22CLLocationCoordinate2DVRszlE12getBDFromGCJyA2GF"></a>
+                    <a name="//apple_ref/swift/Method/getBDFromGCJ(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo22CLLocationCoordinate2DVRszlE12getBDFromGCJyA2GF">getBDFromGCJ(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>GCJ &ndash;&gt; Baidu</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getBDFromGCJ</span><span class="p">(</span><span class="n">_</span> <span class="nv">p</span><span class="p">:</span> <span class="kt">CLLocationCoordinate2D</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">CLLocationCoordinate2D</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo22CLLocationCoordinate2DVRszlE12getGCJFromBDyA2GF"></a>
+                    <a name="//apple_ref/swift/Method/getGCJFromBD(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo22CLLocationCoordinate2DVRszlE12getGCJFromBDyA2GF">getGCJFromBD(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Baidu &ndash;&gt; GCJ</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getGCJFromBD</span><span class="p">(</span><span class="n">_</span> <span class="nv">p</span><span class="p">:</span> <span class="kt">CLLocationCoordinate2D</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">CLLocationCoordinate2D</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo22CLLocationCoordinate2DVRszlE12getBDFromWGSyA2GF"></a>
+                    <a name="//apple_ref/swift/Method/getBDFromWGS(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo22CLLocationCoordinate2DVRszlE12getBDFromWGSyA2GF">getBDFromWGS(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>WGS &ndash;&gt; Baidu</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getBDFromWGS</span><span class="p">(</span><span class="n">_</span> <span class="nv">p</span><span class="p">:</span> <span class="kt">CLLocationCoordinate2D</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">CLLocationCoordinate2D</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo22CLLocationCoordinate2DVRszlE12getWGSFromBDyA2GF"></a>
+                    <a name="//apple_ref/swift/Method/getWGSFromBD(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo22CLLocationCoordinate2DVRszlE12getWGSFromBDyA2GF">getWGSFromBD(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Baidu &ndash;&gt; WGS</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">getWGSFromBD</span><span class="p">(</span><span class="n">_</span> <span class="nv">p</span><span class="p">:</span> <span class="kt">CLLocationCoordinate2D</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">CLLocationCoordinate2D</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo22CLLocationCoordinate2DVRszlE10notInChinaySbAGF"></a>
+                    <a name="//apple_ref/swift/Method/notInChina(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo22CLLocationCoordinate2DVRszlE10notInChinaySbAGF">notInChina(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>不在中国区域内 (估算)</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">notInChina</span><span class="p">(</span><span class="n">_</span> <span class="nv">p</span><span class="p">:</span> <span class="kt">CLLocationCoordinate2D</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">Bool</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo22CLLocationCoordinate2DVRszlE15distanceBetween2p12p2SdAG_AGtF"></a>
+                    <a name="//apple_ref/swift/Method/distanceBetween(p1:p2:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo22CLLocationCoordinate2DVRszlE15distanceBetween2p12p2SdAG_AGtF">distanceBetween(p1:<wbr>p2:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>获取两点之间的距离 (米)</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">distanceBetween</span><span class="p">(</span><span class="nv">p1</span><span class="p">:</span> <span class="kt">CLLocationCoordinate2D</span><span class="p">,</span> <span class="nv">p2</span><span class="p">:</span> <span class="kt">CLLocationCoordinate2D</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">CLLocationDistance</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%20%3D%3D%20%60String%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T` == `String`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%20%3D%3D%20%60String%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code> == <code>String</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASSRszlE14callAsFunctionySSypSgF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASSRszlE14callAsFunctionySSypSgF">callAsFunction(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Create string by provider.</p>
+
+<p>字符串 调用收束</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="n">_</span> <span class="nv">param</span><span class="p">:</span> <span class="kt">Any</span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">String</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASSRszlE14callAsFunction6format_S2S_SSdtF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(format:_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASSRszlE14callAsFunction6format_S2S_SSdtF">callAsFunction(format:<wbr>_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Create string by provider.</p>
+
+<p>字符串 调用收束</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="n">format</span> <span class="nv">key</span><span class="p">:</span> <span class="kt">String</span><span class="p">,</span> <span class="n">_</span> <span class="nv">args</span><span class="p">:</span> <span class="kt">String</span><span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">String</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%3A%20%60UIColor%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T`: `UIColor`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%3A%20%60UIColor%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code>: <code>UIColor</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE14callAsFunctionyAGypSgF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE14callAsFunctionyAGypSgF">callAsFunction(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Create color with provider.</p>
+
+<p>颜色调用收束</p>
+
+<p>注意: 由于大部分 UIKit 的 color 属性是 nonNull, fail 时给一个 .red 作为强提示</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="n">_</span> <span class="nv">param</span><span class="p">:</span> <span class="kt">Any</span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">UIColor</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE14callAsFunction8nullableAGSgypSg_tF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(nullable:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE14callAsFunction8nullableAGSgypSg_tF">callAsFunction(nullable:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="n">nullable</span> <span class="nv">param</span><span class="p">:</span> <span class="kt">Any</span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">UIColor</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE6anyHexyAGSgypSgF"></a>
+                    <a name="//apple_ref/swift/Method/anyHex(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE6anyHexyAGSgypSgF">anyHex(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>兼容模式</p>
+
+<ul>
+<li>允许 Int / Int64 / String</li>
+<li>允许 &ldquo;#&rdquo; &ldquo;0x&rdquo; 前缀</li>
+<li>允许 rgb, rgba, rgb.a</li>
+</ul>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">anyHex</span><span class="p">(</span><span class="n">_</span> <span class="nv">value</span><span class="p">:</span> <span class="kt">Any</span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">UIColor</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE3hex_5alphaAGs5Int64V_14CoreFoundation7CGFloatVtF"></a>
+                    <a name="//apple_ref/swift/Method/hex(_:alpha:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE3hex_5alphaAGs5Int64V_14CoreFoundation7CGFloatVtF">hex(_:<wbr>alpha:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>0xRRGGBB</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">hex</span><span class="p">(</span><span class="n">_</span> <span class="nv">value</span><span class="p">:</span> <span class="kt">Int64</span><span class="p">,</span> <span class="nv">alpha</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">UIColor</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE3hex_5alphaAGSS_14CoreFoundation7CGFloatVtF"></a>
+                    <a name="//apple_ref/swift/Method/hex(_:alpha:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE3hex_5alphaAGSS_14CoreFoundation7CGFloatVtF">hex(_:<wbr>alpha:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>RRGGBB / &ldquo;#RRGGBB&rdquo; / &ldquo;0xRRGGBB&rdquo;</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">hex</span><span class="p">(</span><span class="n">_</span> <span class="nv">value</span><span class="p">:</span> <span class="kt">String</span><span class="p">,</span> <span class="nv">alpha</span><span class="p">:</span> <span class="kt">CGFloat</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">UIColor</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE3hex4argbAGs5Int64V_tF"></a>
+                    <a name="//apple_ref/swift/Method/hex(argb:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE3hex4argbAGs5Int64V_tF">hex(argb:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>0xAARRGGBB</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">hex</span><span class="p">(</span><span class="n">argb</span> <span class="nv">value</span><span class="p">:</span> <span class="kt">Int64</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">UIColor</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE3hex4argbAGSS_tF"></a>
+                    <a name="//apple_ref/swift/Method/hex(argb:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE3hex4argbAGSS_tF">hex(argb:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>AARRGGBB / &ldquo;#AARRGGBB&rdquo; / &ldquo;0xAARRGGBB&rdquo;</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">hex</span><span class="p">(</span><span class="n">argb</span> <span class="nv">value</span><span class="p">:</span> <span class="kt">String</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">UIColor</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE3hex4rgbaAGs5Int64V_tF"></a>
+                    <a name="//apple_ref/swift/Method/hex(rgba:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE3hex4rgbaAGs5Int64V_tF">hex(rgba:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>0xRRGGBBAA</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">hex</span><span class="p">(</span><span class="n">rgba</span> <span class="nv">value</span><span class="p">:</span> <span class="kt">Int64</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">UIColor</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE3hex4rgbaAGSS_tF"></a>
+                    <a name="//apple_ref/swift/Method/hex(rgba:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo7UIColorCRbzlE3hex4rgbaAGSS_tF">hex(rgba:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>RRGGBBAA / &ldquo;#RRGGBBAA&rdquo; / &ldquo;0xRRGGBBAA&rdquo;</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">hex</span><span class="p">(</span><span class="n">rgba</span> <span class="nv">value</span><span class="p">:</span> <span class="kt">String</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">UIColor</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%3A%20%60UIFont%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T`: `UIFont`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%3A%20%60UIFont%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code>: <code>UIFont</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo6UIFontCRbzlE14callAsFunctionyAGypSgF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo6UIFontCRbzlE14callAsFunctionyAGypSgF">callAsFunction(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Create font with provider.</p>
+
+<p>字体调用收束</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="n">_</span> <span class="nv">param</span><span class="p">:</span> <span class="kt">Any</span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">UIFont</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo6UIFontCRbzlE14callAsFunction4size6weight4nameAG14CoreFoundation7CGFloatV_So0E6WeightaSSSgtF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(size:weight:name:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo6UIFontCRbzlE14callAsFunction4size6weight4nameAG14CoreFoundation7CGFloatV_So0E6WeightaSSSgtF">callAsFunction(size:<wbr>weight:<wbr>name:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Create font with provider.</p>
+
+<p>字体调用收束</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@inline</span><span class="p">(</span><span class="n">__always</span><span class="p">)</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="nv">size</span><span class="p">:</span> <span class="kt">CGFloat</span><span class="p">,</span> <span class="nv">weight</span><span class="p">:</span> <span class="kt">UIFont</span><span class="o">.</span><span class="kt">Weight</span> <span class="o">=</span> <span class="o">.</span><span class="n">regular</span><span class="p">,</span> <span class="nv">name</span><span class="p">:</span> <span class="kt">String</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">UIFont</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%20%3D%3D%20%60UIFont.Weight%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T` == `UIFont.Weight`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%20%3D%3D%20%60UIFont.Weight%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code> == <code>UIFont.Weight</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo12UIFontWeightaRszlE14callAsFunctionyAGSgypSgF"></a>
+                    <a name="//apple_ref/swift/Method/callAsFunction(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo12UIFontWeightaRszlE14callAsFunctionyAGSgypSgF">callAsFunction(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">callAsFunction</span><span class="p">(</span><span class="n">_</span> <span class="nv">param</span><span class="p">:</span> <span class="kt">Any</span><span class="p">?)</span> <span class="o">-&gt;</span> <span class="kt">UIFont</span><span class="o">.</span><span class="kt">Weight</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%3A%20%60UIImage%602"></a>
+                <a name="//apple_ref/swift/Section/Available where `T`: `UIImage`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%3A%20%60UIImage%602"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code>: <code>UIImage</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo7UIImageCRbzlE5local_6bundleAGSgypSg_AKtF"></a>
+                    <a name="//apple_ref/swift/Method/local(_:bundle:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo7UIImageCRbzlE5local_6bundleAGSgypSg_AKtF">local(_:<wbr>bundle:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>加载本地图片</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">local</span><span class="p">(</span><span class="n">_</span> <span class="nv">param</span><span class="p">:</span> <span class="kt">Any</span><span class="p">?,</span> <span class="nv">bundle</span><span class="p">:</span> <span class="kt">Any</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kt">UIImage</span><span class="p">?</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%3A%20%60UIViewController%602"></a>
+                <a name="//apple_ref/swift/Section/Available where `T`: `UIViewController`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%3A%20%60UIViewController%602"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code>: <code>UIViewController</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo16UIViewControllerCRbzlE9showAlert2on5paramyAGSg_ypSgtF"></a>
+                    <a name="//apple_ref/swift/Method/showAlert(on:param:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo16UIViewControllerCRbzlE9showAlert2on5paramyAGSg_ypSgtF">showAlert(on:<wbr>param:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Show Alert with provider.</p>
+
+<p>Alert 调用收束</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">showAlert</span><span class="p">(</span><span class="n">on</span> <span class="nv">viewController</span><span class="p">:</span> <span class="kt">UIViewController</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">param</span><span class="p">:</span> <span class="kt">Any</span><span class="p">?)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <div class="task-group">
+              <div class="task-name-container">
+                <a name="/Available%20where%20%60T%60%3A%20%60UIView%60"></a>
+                <a name="//apple_ref/swift/Section/Available where `T`: `UIView`" class="dashAnchor"></a>
+                <div class="section-name-container">
+                  <a class="section-name-link" href="#/Available%20where%20%60T%60%3A%20%60UIView%60"></a>
+                  <h3 class="section-name"><span>Available where <code>T</code>: <code>UIView</code></span>
+</h3>
+                </div>
+              </div>
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo6UIViewCRbzlE7showHUD2on5paramyAGSg_ypSgtF"></a>
+                    <a name="//apple_ref/swift/Method/showHUD(on:param:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo6UIViewCRbzlE7showHUD2on5paramyAGSg_ypSgtF">showHUD(on:<wbr>param:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Show HUD with provider.</p>
+
+<p>HUD 调用收束</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">showHUD</span><span class="p">(</span><span class="n">on</span> <span class="nv">view</span><span class="p">:</span> <span class="kt">UIView</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">param</span><span class="p">:</span> <span class="kt">Any</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo6UIViewCRbzlE7hideHUD2on5paramyAGSg_ypSgtF"></a>
+                    <a name="//apple_ref/swift/Method/hideHUD(on:param:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo6UIViewCRbzlE7hideHUD2on5paramyAGSg_ypSgtF">hideHUD(on:<wbr>param:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Show HUD with provider.</p>
+
+<p>HUD 调用收束</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">hideHUD</span><span class="p">(</span><span class="n">on</span> <span class="nv">view</span><span class="p">:</span> <span class="kt">UIView</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">,</span> <span class="nv">param</span><span class="p">:</span> <span class="kt">Any</span><span class="p">?</span> <span class="o">=</span> <span class="kc">nil</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO13StaticWrapperVAASo6UIViewCRbzlE5toastyyypSgF"></a>
+                    <a name="//apple_ref/swift/Method/toast(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO13StaticWrapperVAASo6UIViewCRbzlE5toastyyypSgF">toast(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Show toast with provider.</p>
+
+<p>toast 调用收束</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">public</span> <span class="kd">func</span> <span class="nf">toast</span><span class="p">(</span><span class="n">_</span> <span class="nv">param</span><span class="p">:</span> <span class="kt">Any</span><span class="p">?)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </section>
+        <section id="footer">
+          <p>&copy; 2026 <a class="link" href="https://darkthanblack.github.io" target="_blank" rel="external noopener">darkThanBlack</a>. All rights reserved. (Last updated: 2026-12-02)</p>
+          <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.5</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
+        </section>
+      </article>
+    </div>
+  </body>
+</html>

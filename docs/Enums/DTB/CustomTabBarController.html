@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>CustomTabBarController Class Reference</title>
+    <link rel="stylesheet" type="text/css" href="../../css/jazzy.css" />
+    <link rel="stylesheet" type="text/css" href="../../css/highlight.css" />
+    <meta charset='utf-8'>
+    <script src="../../js/jquery.min.js" defer></script>
+    <script src="../../js/jazzy.js" defer></script>
+    
+    <script src="../../js/lunr.min.js" defer></script>
+    <script src="../../js/typeahead.jquery.js" defer></script>
+    <script src="../../js/jazzy.search.js" defer></script>
+  </head>
+  <body>
+    <a name="//apple_ref/swift/Class/CustomTabBarController" class="dashAnchor"></a>
+    <a title="CustomTabBarController Class Reference"></a>
+    <header>
+      <div class="content-wrapper">
+        <p><a href="../../index.html">DTBKit 0.0.1 Docs</a> (54% documented)</p>
+        <p class="header-right"><a href="https://github.com/darkThanBlack/DTBKit"><img src="../../img/gh.png" alt="GitHub"/>View on GitHub</a></p>
+        <div class="header-right">
+          <form role="search" action="../../search.json">
+            <input type="text" placeholder="Search documentation" data-typeahead>
+          </form>
+        </div>
+      </div>
+    </header>
+    <div class="content-wrapper">
+      <p id="breadcrumbs">
+        <a href="../../index.html">DTBKit</a>
+        <img id="carat" src="../../img/carat.png" alt=""/>
+        <a href="../../Enums.html">Enumerations</a>
+        <img id="carat" src="../../img/carat.png" alt=""/>
+        <a href="../../Enums/DTB.html">DTB</a>
+        <img id="carat" src="../../img/carat.png" alt=""/>
+        CustomTabBarController Class Reference
+      </p>
+    </div>
+    <div class="content-wrapper">
+      <nav class="sidebar">
+        <ul class="nav-groups">
+          <li class="nav-group-name">
+            <a href="../../Classes.html">Classes</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Classes/LayoutManager.html">LayoutManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Classes/ReflectManager.html">ReflectManager</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../../Enums.html">Enumerations</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB.html">DTB</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Wrapper.html">– Wrapper</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Alignment.html">– Alignment</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Axis.html">– Axis</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Regulars.html">– Regulars</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Providers.html">– Providers</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DiskCacheManager.html">– DiskCacheManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileCacheProvider.html">– FileCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/URLCacheProvider.html">– URLCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/WebViewCacheProvider.html">– WebViewCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/StaticWrapper.html">– StaticWrapper</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DateFormatterConfig.html">– DateFormatterConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/NumberFormatterConfig.html">– NumberFormatterConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AttributedStyle.html">– AttributedStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/HFBehaviors.html">– HFBehaviors</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AppManager.html">– AppManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ConfigManager.html">– ConfigManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/WeekdayTypes.html">– WeekdayTypes</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DateDurationFormatTypes.html">– DateDurationFormatTypes</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DateRelativeRule.html">– DateRelativeRule</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultSceneProvider.html">– DefaultSceneProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultWindowProvider.html">– DefaultWindowProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ConstKey.html">– ConstKey</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Weaker.html">– Weaker</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ConsoleManager.html">– ConsoleManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AnyConvert.html">– AnyConvert</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Kitable.html">– Kitable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Structable.html">– Structable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Notifications.html">– Notifications</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/NumberCheckable.html">– NumberCheckable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/OptionalCheckable.html">– OptionalCheckable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/KFButtonSetImageProvider.html">– KFButtonSetImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/KFCacheProvider.html">– KFCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/KFImageViewSetImageProvider.html">– KFImageViewSetImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/KFRemoteImageProvider.html">– KFRemoteImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LongTransform.html">– LongTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LongListTransform.html">– LongListTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DoubleTransform.html">– DoubleTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/GenericTransform.html">– GenericTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DictTransform.html">– DictTransform</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SDButtonSetImageProvider.html">– SDButtonSetImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SDCacheProvider.html">– SDCacheProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SDImageViewSetImageProvider.html">– SDImageViewSetImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SDRemoteImageProvider.html">– SDRemoteImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultLocalImageProvider.html">– DefaultLocalImageProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ShapeStyle.html">– ShapeStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/GradientStyle.html">– GradientStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TextStyle.html">– TextStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ContainerStyle.html">– ContainerStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ButtonStyle.html">– ButtonStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LabelStyle.html">– LabelStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ColorMode.html">– ColorMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CornerRadiusStyle.html">– CornerRadiusStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/EightDirection.html">– EightDirection</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FontStyle.html">– FontStyle</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FourDirection.html">– FourDirection</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LanguageMode.html">– LanguageMode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ThemeContext.html">– ThemeContext</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ThemeManager.html">– ThemeManager</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ThemeSnapshot.html">– ThemeSnapshot</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AlertAction.html">– AlertAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Alert.html">– Alert</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AttributeAlertAction.html">– AttributeAlertAction</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AttributeAlert.html">– AttributeAlert</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultAlertProvider.html">– DefaultAlertProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultAlertViewController.html">– DefaultAlertViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ControlStateConfigable.html">– ControlStateConfigable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseControl.html">– BaseControl</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseView.html">– BaseView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseViewController.html">– BaseViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LayoutEventLazyFireTiming.html">– LayoutEventLazyFireTiming</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LayoutEventLazyFireable.html">– LayoutEventLazyFireable</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseSelfSizingView.html">– BaseSelfSizingView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Button.html">– Button</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingFlowConfig.html">– SelfSizingFlowConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingFlowViewDataSource.html">– SelfSizingFlowViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingFlowView.html">– SelfSizingFlowView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingGridConfig.html">– SelfSizingGridConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingGridDataSource.html">– SelfSizingGridDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SelfSizingGridView.html">– SelfSizingGridView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Container.html">– Container</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ContainerView.html">– ContainerView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/EdgeLabel.html">– EdgeLabel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserNodeCell.html">– FileBrowserNodeCell</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserPathDataSource.html">– FileBrowserPathDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserNodeDataSource.html">– FileBrowserNodeDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserDelegate.html">– FileBrowserDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileBrowserView.html">– FileBrowserView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileListViewDelegate.html">– FileListViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileListView.html">– FileListView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PathNode.html">– PathNode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileNodeKind.html">– FileNodeKind</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileNode.html">– FileNode</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FilePathStack.html">– FilePathStack</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FileRowView.html">– FileRowView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PathBarViewDataSource.html">– PathBarViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PathBarViewDelegate.html">– PathBarViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PathBarView.html">– PathBarView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/GradientView.html">– GradientView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/Label.html">– Label</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LinkTextViewDelegate.html">– LinkTextViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LinkTextView.html">– LinkTextView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ReusableCell.html">– ReusableCell</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ReusableScrollViewDataSource.html">– ReusableScrollViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ReusableScrollView.html">– ReusableScrollView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomAnchorCompensation.html">– ZoomAnchorCompensation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomMechanism.html">– ZoomMechanism</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomConfig.html">– ZoomConfig</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomScrollViewDelegate.html">– ZoomScrollViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ZoomScrollView.html">– ZoomScrollView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ShapeView.html">– ShapeView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseTableViewCell.html">– BaseTableViewCell</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ContainerTableViewCell.html">– ContainerTableViewCell</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/VoidLayer.html">– VoidLayer</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/VoidView.html">– VoidView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultHUDProvider.html">– DefaultHUDProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ColorViewController.html">– ColorViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DiskUsageViewController.html">– DiskUsageViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/I18NViewController.html">– I18NViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/LabsViewController.html">– LabsViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CellModel.html">– CellModel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ImageData.html">– ImageData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SampleData.html">– SampleData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SectionModel.html">– SectionModel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TabBarItemModel.html">– TabBarItemModel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TabBarModel.html">– TabBarModel</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomNavigationController.html">– CustomNavigationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TabBarData.html">– TabBarData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TabBarItemData.html">– TabBarItemData</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomTabBarProvider.html">– CustomTabBarProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomTabBarController.html">– CustomTabBarController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB.html#/s:6DTBKit3DTBO16SimpleTabBarItemC">– SimpleTabBarItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SimpleTabBar.html">– SimpleTabBar</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomNavigationBar.html">– CustomNavigationBar</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/CustomNavigationBarHandler.html">– CustomNavigationBarHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SimpleNavigationBarHandler.html">– SimpleNavigationBarHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SimpleNavigationBar.html">– SimpleNavigationBar</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SystemNavigationController.html">– SystemNavigationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SystemTabBarController.html">– SystemTabBarController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FlowDemoConstraintItem.html">– FlowDemoConstraintItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/FlowDemoItem.html">– FlowDemoItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/GridDemoItem.html">– GridDemoItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultSegmentHeader.html">– DefaultSegmentHeader</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultSegmentItem.html">– DefaultSegmentItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentHeaderViewDelegate.html">– SegmentHeaderViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentHeaderViewDataSource.html">– SegmentHeaderViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentHeaderView.html">– SegmentHeaderView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentItem.html">– SegmentItem</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentViewDelegate.html">– SegmentViewDelegate</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentViewDataSource.html">– SegmentViewDataSource</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SegmentView.html">– SegmentView</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/DefaultToastProvider.html">– DefaultToastProvider</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AlertTransitioningHandler.html">– AlertTransitioningHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AlertPresentationController.html">– AlertPresentationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/AlertAnimation.html">– AlertAnimation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseAlertViewController.html">– BaseAlertViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BasePresentFitViewController.html">– BasePresentFitViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/BaseSideBarViewController.html">– BaseSideBarViewController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PresentTransitioningHandler.html">– PresentTransitioningHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PresentPresentationController.html">– PresentPresentationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/PresentAnimation.html">– PresentAnimation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SideBarTransitioningHandler.html">– SideBarTransitioningHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SideBarPresentationController.html">– SideBarPresentationController</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SideBarAnimation.html">– SideBarAnimation</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/JSBridgePlugin.html">– JSBridgePlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/JSBridgeHandler.html">– JSBridgeHandler</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/EmptyPageWebPlugin.html">– EmptyPageWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/MJRefreshWebPlugin.html">– MJRefreshWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/ProgressWebPlugin.html">– ProgressWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SystemAlertWebPlugin.html">– SystemAlertWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/SystemHUDWebPlugin.html">– SystemHUDWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TerminateWebPlugin.html">– TerminateWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/TitleWebPlugin.html">– TitleWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/UserAgentWebPlugin.html">– UserAgentWebPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/WebViewPlugin.html">– WebViewPlugin</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Enums/DTB/WebView.html">– WebView</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../../Extensions.html">Extensions</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Extensions/Array.html">Array</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/s:14CoreFoundation7CGFloatV">CGFloat</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/CGRect.html">CGRect</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/CGSize.html">CGSize</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/c:@S@CLLocationCoordinate2D">CLLocationCoordinate2D</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/s:10Foundation4DataV">Data</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/s:10Foundation4DateV">Date</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/c:@SA@NSDecimal">Decimal</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Dictionary.html">Dictionary</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Double.html">Double</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Float.html">Float</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int.html">Int</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int16.html">Int16</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int32.html">Int32</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int64.html">Int64</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Int8.html">Int8</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/c:objc(cs)NSObject">NSObject</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/NSRange.html">NSRange</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Optional.html">Optional</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/Set.html">Set</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/String.html">String</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions.html#/c:@S@UIEdgeInsets">UIEdgeInsets</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/UIFont.html">UIFont</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Extensions/UIFont.html#/c:@T@UIFontWeight">– Weight</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../../Protocols.html">Protocols</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Protocols/SegmentCandy.html">SegmentCandy</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-group-name">
+            <a href="../../Structs.html">Structures</a>
+            <ul class="nav-group-tasks">
+              <li class="nav-group-task">
+                <a href="../../Structs/DTBKitCoordinate2DTransfer.html">DTBKitCoordinate2DTransfer</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Structs/DTBKitCoordinate2DTransfer/Types.html">– Types</a>
+              </li>
+              <li class="nav-group-task">
+                <a href="../../Structs/JSBridgeVO.html">JSBridgeVO</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <article class="main-content">
+        <section>
+          <section class="section">
+            <h1>CustomTabBarController</h1>
+              <div class="declaration">
+                <div class="language">
+                  
+                  <pre class="highlight swift"><code><span class="kd">@objc</span><span class="p">(</span><span class="kt">DTBCustomTabBarController</span><span class="p">)</span>
+<span class="kd">@MainActor</span>
+<span class="kd">open</span> <span class="kd">class</span> <span class="kt">CustomTabBarController</span> <span class="p">:</span> <span class="kt">UITabBarController</span></code></pre>
+
+                </div>
+              </div>
+            <p>Use custom (TabBar + TabBarItem + navigation)</p>
+
+<ul>
+<li>This is an sample for how to:
+
+<ul>
+<li>setup custom view by yourself</li>
+<li>control hidden by yourself</li>
+</ul></li>
+</ul>
+
+          </section>
+          <section class="section task-group-section">
+            <div class="task-group">
+              <ul>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO22CustomTabBarControllerC06customdE0AC0cdE8Provider_pvp"></a>
+                    <a name="//apple_ref/swift/Property/customTabBar" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO22CustomTabBarControllerC06customdE0AC0cdE8Provider_pvp">customTabBar</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@MainActor</span>
+<span class="kd">public</span> <span class="k">let</span> <span class="nv">customTabBar</span><span class="p">:</span> <span class="kt"><a href="../../Enums/DTB/CustomTabBarProvider.html">CustomTabBarProvider</a></span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO22CustomTabBarControllerC06customdE0AeC0cdE8Provider_p_tcfc"></a>
+                    <a name="//apple_ref/swift/Method/init(customTabBar:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO22CustomTabBarControllerC06customdE0AeC0cdE8Provider_p_tcfc">init(customTabBar:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@MainActor</span>
+<span class="kd">public</span> <span class="nf">init</span><span class="p">(</span><span class="nv">customTabBar</span><span class="p">:</span> <span class="kt"><a href="../../Enums/DTB/CustomTabBarProvider.html">CustomTabBarProvider</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO22CustomTabBarControllerC5coderAESgSo7NSCoderC_tcfc"></a>
+                    <a name="//apple_ref/swift/Method/init(coder:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO22CustomTabBarControllerC5coderAESgSo7NSCoderC_tcfc">init(coder:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@MainActor</span>
+<span class="kd">public</span> <span class="kd">required</span> <span class="nf">init</span><span class="p">?(</span><span class="nv">coder</span><span class="p">:</span> <span class="kt">NSCoder</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO22CustomTabBarControllerC13selectedIndexSivp"></a>
+                    <a name="//apple_ref/swift/Property/selectedIndex" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO22CustomTabBarControllerC13selectedIndexSivp">selectedIndex</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@MainActor</span>
+<span class="kd">public</span> <span class="k">override</span> <span class="k">var</span> <span class="nv">selectedIndex</span><span class="p">:</span> <span class="kt">Int</span> <span class="p">{</span> <span class="k">get</span> <span class="k">set</span> <span class="p">}</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO22CustomTabBarControllerC014childForStatusE6HiddenSo06UIViewF0CSgvp"></a>
+                    <a name="//apple_ref/swift/Property/childForStatusBarHidden" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO22CustomTabBarControllerC014childForStatusE6HiddenSo06UIViewF0CSgvp">childForStatusBarHidden</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>StatusBar</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@MainActor</span>
+<span class="kd">public</span> <span class="k">override</span> <span class="k">var</span> <span class="nv">childForStatusBarHidden</span><span class="p">:</span> <span class="kt">UIViewController</span><span class="p">?</span> <span class="p">{</span> <span class="k">get</span> <span class="p">}</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO22CustomTabBarControllerC014childForStatusE5StyleSo06UIViewF0CSgvp"></a>
+                    <a name="//apple_ref/swift/Property/childForStatusBarStyle" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO22CustomTabBarControllerC014childForStatusE5StyleSo06UIViewF0CSgvp">childForStatusBarStyle</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>StatusBar</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@MainActor</span>
+<span class="kd">public</span> <span class="k">override</span> <span class="k">var</span> <span class="nv">childForStatusBarStyle</span><span class="p">:</span> <span class="kt">UIViewController</span><span class="p">?</span> <span class="p">{</span> <span class="k">get</span> <span class="p">}</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO22CustomTabBarControllerC11viewDidLoadyyF"></a>
+                    <a name="//apple_ref/swift/Method/viewDidLoad()" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO22CustomTabBarControllerC11viewDidLoadyyF">viewDidLoad()</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Undocumented</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@MainActor</span>
+<span class="kd">public</span> <span class="k">override</span> <span class="kd">func</span> <span class="nf">viewDidLoad</span><span class="p">()</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO22CustomTabBarControllerC03setcdE6Hidden_8animatedySb_SbtF"></a>
+                    <a name="//apple_ref/swift/Method/setCustomTabBarHidden(_:animated:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO22CustomTabBarControllerC03setcdE6Hidden_8animatedySb_SbtF">setCustomTabBarHidden(_:<wbr>animated:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>Replacement for system hidden | 自行处理显隐</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@MainActor</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">setCustomTabBarHidden</span><span class="p">(</span><span class="n">_</span> <span class="nv">isHidden</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">,</span> <span class="nv">animated</span><span class="p">:</span> <span class="kt">Bool</span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO22CustomTabBarControllerC21viewDidLayoutSubviewsyyF"></a>
+                    <a name="//apple_ref/swift/Method/viewDidLayoutSubviews()" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO22CustomTabBarControllerC21viewDidLayoutSubviewsyyF">viewDidLayoutSubviews()</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>布局完成后，把自定义 tabBar 的高度桥接给子 VC 的安全区，
+让子 VC 用 safeArea 布局时底部自动抬升（不遮挡 tabBar）。</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@MainActor</span>
+<span class="kd">public</span> <span class="k">override</span> <span class="kd">func</span> <span class="nf">viewDidLayoutSubviews</span><span class="p">()</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO22CustomTabBarControllerC05setupdE0yyAC0dE4Data_pF"></a>
+                    <a name="//apple_ref/swift/Method/setupTabBar(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO22CustomTabBarControllerC05setupdE0yyAC0dE4Data_pF">setupTabBar(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        <p>传递给自定义的 TabBar</p>
+
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@MainActor</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">setupTabBar</span><span class="p">(</span><span class="n">_</span> <span class="nv">data</span><span class="p">:</span> <span class="kt"><a href="../../Enums/DTB/TabBarData.html">TabBarData</a></span><span class="p">)</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+                <li class="item">
+                  <div>
+                    <code>
+                    <a name="/s:6DTBKit3DTBO22CustomTabBarControllerC05setupdE5ItemsyySayAC0dE8ItemData_pGF"></a>
+                    <a name="//apple_ref/swift/Method/setupTabBarItems(_:)" class="dashAnchor"></a>
+                    <a class="token" href="#/s:6DTBKit3DTBO22CustomTabBarControllerC05setupdE5ItemsyySayAC0dE8ItemData_pGF">setupTabBarItems(_:<wbr>)</a>
+                    </code>
+                  </div>
+                  <div class="height-container">
+                    <div class="pointer-container"></div>
+                    <section class="section">
+                      <div class="pointer"></div>
+                      <div class="abstract">
+                        
+                      </div>
+                      <div class="declaration">
+                        <h4>Declaration</h4>
+                        <div class="language">
+                          <p class="aside-title">Swift</p>
+                          <pre class="highlight swift"><code><span class="kd">@MainActor</span>
+<span class="kd">public</span> <span class="kd">func</span> <span class="nf">setupTabBarItems</span><span class="p">(</span><span class="n">_</span> <span class="nv">items</span><span class="p">:</span> <span class="p">[</span><span class="kt"><a href="../../Enums/DTB/TabBarItemData.html">TabBarItemData</a></span><span class="p">])</span></code></pre>
+
+                        </div>
+                      </div>
+                    </section>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </section>
+        <section id="footer">
+          <p>&copy; 2026 <a class="link" href="https://darkthanblack.github.io" target="_blank" rel="external noopener">darkThanBlack</a>. All rights reserved. (Last updated: 2026-12-02)</p>
+          <p>Generated by <a class="link" href="https://github.com/realm/jazzy" target="_blank" rel="external noopener">jazzy ♪♫ v0.15.5</a>, a <a class="link" href="https://realm.io" target="_blank" rel="external noopener">Realm</a> project.</p>
+        </section>
+      </article>
+    </div>
+  </body>
+</html>
