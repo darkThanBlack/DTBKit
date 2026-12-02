@@ -1,6 +1,7 @@
 #!/bin/bash
 
 # Deploy scripts
+cd ..;
 git checkout main;
 xcodegen;
 git add .;
@@ -19,8 +20,10 @@ jazzy \
 mv jazzy_docs ~/Documents/jazzy_docs;
 git checkout gh-pages;
 git pull --ff;
-mv ~/Documents/jazzy_docs ./;
+rm -rf ./docs;
+mv ~/Documents/jazzy_docs ./docs;
 rm -rf ~/Documents/jazzy_docs;
+git status;
 # git add .;
 # git commit . -m 'deploy from jazzy';
 # git push;
