@@ -16,6 +16,9 @@ extension DTB.Providers {
     
     public static let consoleKey = DTB.ConstKey<any ConsoleProvider>("dtb.providers.console")
     
+    /// Console output provider.
+    ///
+    /// 接管 ``ConsoleManager`` 的日志、错误与断言输出。
     public protocol ConsoleProvider: AnyObject {
         
         func log(_ item: Any, file: String, line: Int, function: String)

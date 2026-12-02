@@ -14,7 +14,9 @@ import Foundation
 
 extension DTB {
     
+    /// A type that can tell whether its numeric value is zero, positive or negative.
     ///
+    /// 数值判定协议：在 ``OptionalCheckable`` 之上补充零值与正负判定。
     public protocol NumberCheckable: OptionalCheckable {
         
         func dtb_isZero() -> Bool

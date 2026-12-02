@@ -15,7 +15,9 @@ import CoreGraphics
 
 extension DTB {
     
-    /// Let's guess what's shit inside.
+    /// Let's guess what's inside if s.b. pass a shit.
+    ///
+    /// 从 `Any` 尽量猜测并转换到一个确定类型，代价是错误的值也有可能被转换出来，不能无脑使用
     public struct AnyConvert {
         
         public func `int64`(_ value: Any?) -> Int64? {

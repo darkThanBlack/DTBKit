@@ -9,42 +9,34 @@
 //  Contact me: [GitHub](https://github.com/darkThanBlack)
 //
 
-// Special thanks: ``KingFisher``
-
 import Foundation
 
-/// Static name space.
+/// Static "namespace".
 ///
-/// 静态对象命名空间。
+/// Inspired by [KingFisher.KF](https://github.com/onevcat/Kingfisher)
 public enum DTB {}
 
 //MARK: - DTB.Wrapper
 
 extension DTB {
-    /// Mainly instance wrapper.
-    ///
-    /// 对象容器。
+    
+    /// Mainly instance "wrapper".
     @dynamicMemberLookup
     public struct Wrapper<Base> {
         public let me: Base
         public init(_ value: Base) { self.me = value }
         
-        /// Default unbox, use it to get actual value.
+        /// Default "unbox", use it to get actual value.
         ///
-        /// 默认拆箱关键字。
-        ///
-        /// Usage example:
+        /// e.g.
         /// ```
-        ///     let label = UILabel().dtb.text("title").value
+        /// let label = UILabel().dtb.text("title").value
         /// ```
         @inline(__always)
         public var value: Base { return me }
     }
     
-    
-    /// Mainly static wrapper.
-    ///
-    /// 静态方法容器。
+    /// Mainly static "wrapper".
     public struct StaticWrapper<T> {
         public init() {}
     }
@@ -54,14 +46,10 @@ extension DTB {
 
 extension DTB {
     
-    /// Indicate which one implements the namespace for ``class``.
-    ///
-    /// 核心的引用对象协议。
+    /// Indicate which one implements the namespace for class.
     public protocol Kitable: AnyObject {}
     
-    /// Indicate which one implements the namespace for ``struct``.
-    ///
-    /// 核心的值对象协议。
+    /// Indicate which one implements the namespace for struct.
     public protocol Structable {}
 }
 
@@ -69,11 +57,9 @@ extension DTB.Kitable {
     
     /// Namespace for instance method.
     ///
-    /// 成员函数。
-    ///
-    /// Usage example:
+    /// e.g.
     /// ```
-    ///     UIView().dtb
+    /// UIView().dtb
     /// ```
     @inline(__always)
     public var dtb: DTB.Wrapper<Self> {
@@ -82,11 +68,9 @@ extension DTB.Kitable {
     
     /// Namespace for static method.
     ///
-    /// 静态方法。
-    ///
-    /// Usage example:
+    /// e.g.
     /// ```
-    ///     UIView.dtb
+    /// UIView.dtb
     /// ```
     @inline(__always)
     public static var dtb: DTB.StaticWrapper<Self> {
@@ -98,11 +82,9 @@ extension DTB.Structable {
     
     /// Namespace for instance method.
     ///
-    /// 成员函数。
-    ///
-    /// Usage example:
+    /// e.g.
     /// ```
-    ///     UIView().dtb
+    /// "text".dtb
     /// ```
     @inline(__always)
     public var dtb: DTB.Wrapper<Self> {
@@ -111,11 +93,9 @@ extension DTB.Structable {
     
     /// Namespace for static method.
     ///
-    /// 静态方法。
-    ///
-    /// Usage example:
+    /// e.g.
     /// ```
-    ///     UIView.dtb
+    /// String.dtb
     /// ```
     @inline(__always)
     public static var dtb: DTB.StaticWrapper<Self> {
@@ -125,12 +105,7 @@ extension DTB.Structable {
 
 //MARK: - Dynamic chainable
 
-/// KeyPath-based property chaining for reference types.
-///
-/// 通过 `@dynamicMemberLookup` 支持任意可写属性的链式赋值。
-///
-/// - Important: 只对引用类型开放。值类型的 `me` 是副本，写入不会回传到 `value`，
-///   所以这里用 `Base: AnyObject` 把它挡在编译期（而不是运行时静默 no-op）。
+/// KeyPath-based property chaining for reference types, class only.
 extension DTB.Wrapper where Base: AnyObject {
     
     public subscript<Value>(dynamicMember keyPath: ReferenceWritableKeyPath<Base, Value>) -> ((Value) -> DTB.Wrapper<Base>) {

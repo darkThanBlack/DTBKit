@@ -14,7 +14,7 @@ import CoreGraphics
 
 extension DTB {
     
-    ///
+    /// A type that can tell whether its value is empty or meaningless.
     public protocol OptionalCheckable {
         
         static func dtb_defaultValue() -> Self

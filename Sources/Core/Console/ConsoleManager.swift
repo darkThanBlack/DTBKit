@@ -14,7 +14,14 @@ import Foundation
 
 extension DTB {
     
-    /// Named web console.
+    /// Named like web console.
+    ///
+    /// 统一打印入口，取名参照了 web.console, 可以通过 ConsoleProvider 接管。
+    ///
+    /// e.g.
+    /// ```
+    /// DTB.console.log("error")
+    /// ```
     public final class ConsoleManager {
         
         public static let shared = ConsoleManager()

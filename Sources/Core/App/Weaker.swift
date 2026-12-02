@@ -14,9 +14,9 @@ import Foundation
 
 extension DTB {
     
-    /// 弱引用包装器
+    /// Weak "wrapper".
     ///
-    /// Weak wrapper
+    /// 让容器可以持有弱引用
     public class Weaker<T: AnyObject> {
         
         public weak var value: T?
