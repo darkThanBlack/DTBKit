@@ -201,6 +201,26 @@ UIViewController.dtb.popAnyway()          // 静态等价方法
 viewController.dtb.popToMainRootAnyway()  // → Bool（递归回到 root）
 ```
 
+### 图片 Provider（远程加载）
+
+```swift
+DTB.Providers.register(KFRemoteImageProvider(), key: DTB.Providers.remoteImageKey)
+DTB.Providers.register(KFImageViewSetImageProvider(), key: DTB.Providers.imageViewSetImageKey)
+DTB.Providers.register(KFButtonSetImageProvider(), key: DTB.Providers.buttonSetImageKey)
+
+imageView.dtb.setImage(with: url, placeholder: placeholder)
+button.dtb.setImage(with: url)
+UIImage.dtb.remote(url)
+```
+
+| Key | 协议 | 说明 |
+|-----|------|------|
+| `Providers.remoteImageKey` | `RemoteImageProvider` | 取图后回调 |
+| `Providers.imageViewSetImageKey` | `ImageViewSetImageProvider` | 直接给 ImageView 设图 |
+| `Providers.buttonSetImageKey` | `ButtonSetImageProvider` | 直接给 Button 设图 |
+
+本地图片（`LocalImageProvider` / `UIImage.dtb.local`）依赖主题 bundle 链，在 Theme 模块，见 [[theme]]。
+
 ## 关联
 - [[basic-types]] — 数值/时间/几何/转换
 - [[basic-utilities]] — 格式化/缓存/Optional/HighFidelity

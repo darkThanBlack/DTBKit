@@ -26,7 +26,6 @@ let key = DTB.ConstKey<SomeProviderProtocol>()
 
 // 属性
 key.key_       // → String，唯一标识符
-key.useLock_   // → Bool，是否使用锁（线程安全）
 ```
 
 类型安全的注册键。每个 Provider 类型有对应的 `ConstKey`，定义在各自模块中。
@@ -93,8 +92,10 @@ if let hudProvider = DTB.Providers.get(DTB.Providers.hudKey) {
 | `Providers.stringKey` | `StringProvider` | Theme | 国际化字符串 |
 | `Providers.fontKey` | `FontProvider` | Theme | 字体主题 |
 | `Providers.stylesKey` | `StylesProvider` | Theme | UI 样式 |
-| — | `LocalImageProvider` | Theme | 本地图片 |
-| — | `RemoteImageProvider` | Theme | 远程图片 |
+| `Providers.localImageKey` | `LocalImageProvider` | Theme | 本地图片（主题 bundle 链） |
+| `Providers.remoteImageKey` | `RemoteImageProvider` | Basic | 远程图片 |
+| `Providers.imageViewSetImageKey` | `ImageViewSetImageProvider` | Basic | ImageView 远程设图 |
+| `Providers.buttonSetImageKey` | `ButtonSetImageProvider` | Basic | Button 远程设图 |
 
 ## 关键理解
 

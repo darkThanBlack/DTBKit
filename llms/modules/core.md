@@ -35,7 +35,6 @@ DTB.StaticWrapper<T>     // 静态包装器，通过 Type.dtb 获取
 ```swift
 public struct ConstKey<T> {
     public let key_: String       // 唯一标识符（UUID）
-    public let useLock_: Bool     // 是否线程安全，默认 true
 }
 ```
 

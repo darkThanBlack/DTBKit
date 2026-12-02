@@ -13,7 +13,7 @@ Theme 模块通过 Provider 模式提供可定制的主题系统。内置实现�
 | Color | `Providers.colorKey` | 颜色系统 |
 | Font | `Providers.fontKey` | 字体系统 |
 | I18N | `Providers.stringKey` | 国际化字符串 |
-| Image | `LocalImageProvider` `RemoteImageProvider` | 本地/远程图片 |
+| Image | `Providers.localImageKey` | 本地图片（主题 bundle 链） |
 
 ## Color — 颜色系统
 
@@ -93,18 +93,12 @@ String.dtb(format: "dtb.deep.disk.load.time", "12:00")
 
 本地图片加载协议。
 
-### RemoteImageProvider
+远程加载（`RemoteImageProvider` / `ImageViewSetImageProvider` / `ButtonSetImageProvider`）与主题无关，位于 Basic 模块，见 [[basic]]。
 
-远程图片加载协议，Kingfisher/SDWebImage 模块实现了此协议。
-
-### UIButton / UIImageView / UIImage 扩展
+### UIImage 扩展
 
 ```swift
-button.dtb.setImage(with: "https://...")
-imageView.dtb.setImage(with: "https://...", placeholder: "placeholder")
-
 UIImage.dtb.local("dtb.circle")   // 本地图，bundle 可空
-UIImage.dtb.remote("https://...")
 ```
 
 ## ThemeManager

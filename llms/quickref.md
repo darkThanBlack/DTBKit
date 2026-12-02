@@ -88,7 +88,7 @@
 | 颜色 | theme.md | ThemeManager + DefaultColorProvider |
 | 字体 | theme.md | ThemeManager + DefaultFontProvider |
 | 国际化 | theme.md | ThemeManager + DefaultI18NProvider |
-| 图片 | theme.md | LocalImageProvider / RemoteImageProvider |
+| 图片 | theme.md / basic.md | LocalImageProvider（Theme）/ RemoteImageProvider（Basic） |
 | 按钮样式 | theme-styles.md | ButtonStyle |
 | 文本样式 | theme-styles.md | TextStyle |
 | 容器样式 | theme-styles.md | ContainerStyle |

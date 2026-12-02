@@ -61,7 +61,7 @@
 
 ### 适用文件
 
-`Sources/Basic/Factory/` 下六个工厂（`UIEdgeInsets` / `CGSize` / `CGRect` / `NSRange` / `Date` / `NSError`）全部以 `callAsFunction` 提供；`NSDecimalNumber.dtb(_:)`、`UIFont.dtb(size:weight:name:)`、`UIFont.Weight.dtb(_:)` 同为构造入口，遵循同一组约束。查找型入口（`UIColor` / `String` / `UIFont` / `UIImage` / `Bundle`）同样以 `callAsFunction` 提供；Provider 协议实现层的 `create*` 保持不变。
+`Sources/Basic/Factory/` 下六个工厂（`UIEdgeInsets` / `CGSize` / `CGRect` / `NSRange` / `Date` / `NSError`）全部以 `callAsFunction` 提供；`NSDecimalNumber.dtb(_:)`、`UIFont.dtb(size:weight:name:)`、`UIFont.Weight.dtb(_:)` 同为构造入口，遵循同一组约束。查找型入口（`UIColor` / `String` / `UIFont` / `Bundle`）同样以 `callAsFunction` 提供；Provider 协议实现层的 `create*` 保持不变。
 
 
 ## 进行中的组件设计
