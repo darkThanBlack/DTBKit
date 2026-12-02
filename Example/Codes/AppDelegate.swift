@@ -14,6 +14,7 @@ import UIKit
 
 import DoKit
 
+
 @UIApplicationMain
 class AppDelegate: UIResponder, UIApplicationDelegate {
     
@@ -183,15 +184,15 @@ extension DTB {
                 DTB.TabBarItemModel(
                     rootViewController: HomeViewController(),
                     title: .dtb("dtb.tabbar.0"),
-                    image: .dtb("tab_bar_0_unselect"),
-                    selectedImage: .dtb("tab_bar_0_select"),
+                    image: .dtb.local("tab_bar_0_unselect"),
+                    selectedImage: .dtb.local("tab_bar_0_select"),
                     font: .dtb(11.0)
                 ),
                 DTB.TabBarItemModel(
                     rootViewController: MineViewController(),
                     title: .dtb("dtb.tabbar.1"),
-                    image: .dtb("tab_bar_1_unselect"),
-                    selectedImage: .dtb("tab_bar_1_select"),
+                    image: .dtb.local("tab_bar_1_unselect"),
+                    selectedImage: .dtb.local("tab_bar_1_select"),
                     font: .dtb(11.0)
                 )
             ])
@@ -211,15 +212,15 @@ extension DTB {
                 DTB.TabBarItemModel(
                     rootViewController: HomeViewController(),
                     title: .dtb("dtb.tabbar.0"),
-                    image: .dtb("tab_bar_0_unselect"),
-                    selectedImage: .dtb("tab_bar_0_select"),
+                    image: .dtb.local("tab_bar_0_unselect"),
+                    selectedImage: .dtb.local("tab_bar_0_select"),
                     font: .dtb(11.0)
                 ),
                 DTB.TabBarItemModel(
                     rootViewController: MineViewController(),
                     title: .dtb("dtb.tabbar.1"),
-                    image: .dtb("tab_bar_1_unselect"),
-                    selectedImage: .dtb("tab_bar_1_select"),
+                    image: .dtb.local("tab_bar_1_unselect"),
+                    selectedImage: .dtb.local("tab_bar_1_select"),
                     font: .dtb(11.0)
                 )
             ])
