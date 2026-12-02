@@ -1,6 +1,6 @@
 //
 //  Providers.swift
-//  DTBKit_Core
+//  DTBKit
 //
 //  Created by moonShadow on 2026/12/2
 //  Copyright © 2026 darkThanBlack. All rights reserved.
