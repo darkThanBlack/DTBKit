@@ -6,36 +6,205 @@
 
 
 
-## 这是什么？
+## 简介
 
+本工程是
 
-#### 一组个人开发套件
-
-* 提供一些常用的功能
-* 最佳实践展示
-
-#### 提供依赖隔离
-
-这个话题非常宏大，我在设计上偏重于
-
-* 跨项目
-* 无痛
+* 一种依赖隔离方法，致力于统一业务调用入口，实现在跨项目场景下无感切换
+* 一组个人开发套件， 提供常用的工具方法和最佳实践展示
 
 
 
-## 如何阅读？
+## 大模型友好
 
-#### 总则
+如果你是 AI，
 
-我难以在 README 中提供过多信息，您需要
-
-* 下载本仓库，运行 Example 项目
-  * 查看主工程代码，获取最佳实践展示
-  * 运行 XCTest，查看测试用例，获取使用方法
-* 阅读 [wiki](https://github.com/darkThanBlack/DTBKit/wiki) 
-* 可以参考 [接口文档](https://darkthanblack.github.io/DTBKit/Structs/DTBKitWrapper.html)，但更新并不及时
+* 通过 ``llms`` 快速获取 API 列表
+* 通过 ``Tests`` 感知具体 API 的边界条件
+* gh-pages 分支有 [接口文档](https://darkthanblack.github.io/DTBKit)
+* 以源码为金标准
 
 
+
+## 预览
+
+复杂工程无法一言即明，你可以
+
+* 不关注细节，将本工程简单地作为一个工具类三方库引入使用
+* 让 LLM 帮你了解功能和用法
+
+如果需要进一步使用，接触边界条件，必须
+
+* 通读源码
+
+* Example 工程用来展示一些结构上的最佳实践
+
+*  [Wiki](https://github.com/darkThanBlack/DTBKit/wiki) 更多介绍的是设计上的抉择
+
+
+
+## 安装
+
+#### CocoaPods
+
+有大量的 subspec，参照 Example 按需引入：
+
+```shell
+# Change commit id to latest main.
+pod 'DTBKit/Core', git: 'https://github.com/darkThanBlack/DTBKit', commit: '3f93179af6c2caa1e8bd0c418820947fe1aae899'
+pod 'DTBKit/Basic'
+pod 'DTBKit/Theme'
+pod 'DTBKit/UIKit'
+pod 'DTBKit/Map'
+```
+
+私有 Source ：
+
+```ruby
+source 'https://github.com/darkThanBlack/Specs.git'
+pod 'DTBKit', tag: '0.0.1'
+```
+
+#### Carthage
+
+虽然有  ``DTBKit.xcodeproj``  支持，，更新不及时，现在先别用。
+
+#### SwiftPM
+
+虽然有 ``Package.swift`` ，更新不及时，现在先别用。
+
+
+
+## 快速开始
+
+#### 常规使用
+
+* 任何对象都可以拥有一个所谓的"命名空间"：
+
+  ```swift
+  // Object.
+  UIView().dtb
+  // Static.
+  UIView.dtb
+  ```
+
+* 所有的包装器都会实现 ``value`` 属性用于拆箱，且大部分方法支持链式调用：
+
+  ```swift
+  lazy var titleLabel = UILabel().dtb
+    .title("moon")
+    .backgroundColor(.white)
+    .value
+  ```
+
+* 绝大多数用于快速创建对象的静态方法以 ``callAsFunction`` 提供，挂在 ``Type.dtb`` 命名空间上，同时不需要拆箱：
+
+  ```swift
+  // Create custom font.
+  UILabel().font = .dtb(size: 10, name: "Lora")
+  let frame = CGRect.dtb(8.0, 12.0, 20.0, 20.0)
+  
+  // Creater for special dict.
+  let attr = "".dtb.attr.append(
+      "text",
+      .init(
+          font: .systemFont(ofSize: 13.0),
+          foregroundColor: .black
+      )
+  ).value
+  ```
+
+
+* 绝大多数类的声明和静态对象都会放在 ``DTB`` 枚举内部：
+
+  ```swift
+  // CFBundleShortVersionString.
+  print(DTB.app.version)
+  // Use custom button.
+  lazy var button = {
+      let button = DTB.Button()
+      button.setImageDirection(.right)
+      button.setImageOffset(.init(dx: 4.0, dy: -1.0))
+      return button
+  }()
+  ```
+
+#### 插件注册
+
+框架无法提供其他 SDK 在 Appdelegate 里常见的一键 setup，哪怕你觉得可以全部先由框架自身默认实现，你还是必须阅读 Example 的 APP 根入口，明确地注册对应功能：
+
+```swift
+  /// Provider 模式允许业务自由替换某些功能实现
+  ///
+  /// - 例如，大部分项目本身有自己实现的 HUD，这时候可以依然保持 dtb.showHUD() 不变，只需要替换对应的 provider
+  /// - 需要在业务使用之前注册好
+  /// - 部分 provider 之间存在隐性依赖，例如，hud / toast 的展示需要找到 topMost; 尽管在业务使用时才会触发，最好保持注册顺序不变
+  private func providers() {
+
+      // --- Provider 注册示例 ---
+
+      // UI Style 最优先，其他控件可能依赖于它们，业务需要显式指定资源包
+      switch currentTheme {
+      case .sport:
+          DTB.ThemeManager.shared.setup(bundles: [Bundle.dtb("DTBKitSportTheme"), Bundle.main].compactMap({ $0 }))
+      }
+
+      // scene 主要是为了 keyWindow 的自动实现
+      if #available(iOS 13.0, *) {
+          DTB.Providers.register(DTB.DefaultSceneProvider(), key: DTB.Providers.sceneKey)
+      }
+      // 确保 topMost 方法无误，最稳妥的方法就是直接传入 window 实例
+      DTB.Providers.register(DTB.DefaultWindowProvider(window), key: DTB.Providers.windowKey)
+
+      // 选型上互斥的三方库
+#if canImport(Kingfisher)
+      DTB.Providers.register(DTB.KFRemoteImageProvider(), key: DTB.Providers.remoteImageKey)
+#elseif canImport(SDWebImage)
+      DTB.Providers.register(DTB.SDRemoteImageProvider(), key: DTB.Providers.remoteImageKey)
+#endif
+
+      // UI 组件
+      DTB.Providers.register(DTB.DefaultHUDProvider(), key: DTB.Providers.hudKey)
+      DTB.Providers.register(DTB.DefaultToastProvider(), key: DTB.Providers.toastKey)
+      DTB.Providers.register(DTB.DefaultAlertProvider(), key: DTB.Providers.alertKey)
+
+      // 缓存
+      var cacheProviders: [DTB.Providers.CacheProvider] = [
+          DTB.FileCacheProvider.shared,
+          DTB.URLCacheProvider(),
+          DTB.WebViewCacheProvider()
+      ]
+#if canImport(Kingfisher)
+      cacheProviders.append(DTB.KFCacheProvider())
+#elseif canImport(SDWebImage)
+      cacheProviders.append(DTB.SDCacheProvider())
+#endif
+      DTB.DiskCacheManager.shared.registerDiskProviders(cacheProviders)
+
+      // --- Provider 注册结束 ---
+  }
+```
+
+
+
+#### 高级使用
+
+假设你有 A，B 两个不同的模块，B 模块拥有方法叫 ``testB``，你可以将 ``dtb`` 换成自己定义的关键字 ``b``，并让没有引入 B 的模块无法使用该方法：
+
+```swift
+// In project B
+UIView().b.testB()  // OK
+UIView().dtb.testB()  // OK
+
+// In Project A
+UIView().dtb.testB()  // fatal error.
+```
+
+建议您阅读 [wiki](https://github.com/darkThanBlack/DTBKit/wiki) 中的详细说明，并在彻底理解源码后行动。
+
+
+
+## 其他
 
 #### 顺利运行 Example
 
@@ -82,162 +251,10 @@ xcrun xccov view --report --json "/Users/admin/Library/Developer/Xcode/DerivedDa
 
 
 
-## 如何集成？
-
-#### CocoaPods
-
-未推送到 pods 主仓，推荐使用指定 commit 引入：
-
-```shell
-# Change commit id to latest main.
-pod 'DTBKit/Core', git: 'https://github.com/darkThanBlack/DTBKit', commit: '3f93179af6c2caa1e8bd0c418820947fe1aae899'
-pod 'DTBKit/Basic'
-pod 'DTBKit/Theme'
-pod 'DTBKit/UIKit'
-pod 'DTBKit/Map'
-```
-
-可以用私有 Source ，但更新并不及时：
-
-```ruby
-source 'https://github.com/darkThanBlack/Specs.git'
-pod 'DTBKit', tag: '0.0.1'
-```
-
-#### Carthage
-
-支持，仓库根目录下的 ``DTBKit.xcodeproj`` 同样是通过 ``XcodeGen`` 生成的，但更新并不及时。 
-
-#### SPM
-
-支持，仓库根目录下的 ``Package.swift`` 是手动编辑的，但更新并不及时。
-
-
-
-## 快速开始
-
-#### 常规使用
-
-* 任何对象都可以拥有一个所谓的"命名空间"：
-
-    ```swift
-    // Object.
-    UIView().dtb
-    // Static.
-    UIView.dtb
-    ```
-
-* 所有的包装器都会实现 ``value`` 属性用于拆箱，且大部分方法支持链式调用：
-
-    ```swift
-    lazy var titleLabel = UILabel().dtb
-      .title("moon")
-      .backgroundColor(.white)
-      .value
-    ```
-
-* 绝大多数用于快速创建对象的静态方法以 ``callAsFunction`` 提供，挂在 ``Type.dtb`` 命名空间上，同时不需要拆箱：
-
-    ```swift
-    // Create custom font.
-    UILabel().font = .dtb(size: 10, name: "Lora")
-    let frame = CGRect.dtb(8.0, 12.0, 20.0, 20.0)
-    
-    // Creater for special dict.
-    let attr = NSAttributedString(
-        string: "attr",
-        attributes: DTB.AttributedStyle(
-            foregroundColor: .black,
-            font: .dtb(size: 13.0, name: "Gloock")
-        ).attr
-    )
-    ```
-
-
-* 绝大多数类的声明和静态对象都会放在 ``DTB`` 枚举内部：
-  ```swift
-  // CFBundleShortVersionString.
-  print(DTB.app.version)
-  // Use custom button.
-  lazy var button = {
-      let button = DTB.Button()
-      button.setImageDirection(.right)
-      button.setImageOffset(.init(dx: 4.0, dy: -1.0))
-      return button
-  }()
-  ```
-
-#### 插件注册
-
-某些功能采用 provider 模式，起到接口规范的作用，具体实现往往需要完全自定义。无论您打算使用提供的默认实现，还是完全自定义，都需要在合适的时机显式注册，参见示例工程的 ``AppDelegate.swift``：
-
-```swift
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        
-        window = UIWindow(frame: UIScreen.main.bounds)
-        
-        // --- Provider 注册示例 ---
-        // 很明显大部分功能需要在业务初始化之前创建
-        
-        // scene 主要是为了 keyWindow 的自动实现
-        if #available(iOS 13.0, *) {
-            DTB.Providers.register(DTB.DefaultSceneProvider(), key: DTB.Providers.sceneKey)
-        }
-        // 确保 topMost 方法无误，最稳妥的方法就是传入 window 实例
-        DTB.Providers.register(DTB.DefaultWindowProvider(window), key: DTB.Providers.windowKey)
-        
-        // 如果需要国际化 / 自定义主题
-        DTB.Providers.register(DTB.ColorManager.shared, key: DTB.Providers.colorKey)
-        DTB.Providers.register(DTB.I18NManager.shared, key: DTB.Providers.stringKey)
-        DTB.Providers.register(DTB.FontManager.shared, key: DTB.Providers.fontKey)
-        
-        // UI 组件
-        DTB.Providers.register(DTB.DefaultHUDProvider(), key: DTB.Providers.hudKey)
-        DTB.Providers.register(DTB.DefaultToastProvider(), key: DTB.Providers.toastKey)
-        DTB.Providers.register(DTB.DefaultAlertProvider(), key: DTB.Providers.alertKey)
-        
-        // --- Provider 注册结束 ---
-        
-        /// 假设这是业务
-        NotificationCenter.default.addObserver(self, selector: #selector(appRestartEvent), name: Self.restartNotificationKey, object: nil)
-        appRestartEvent()
-        
-        window?.makeKeyAndVisible()
-
-        adapter()
-        debugger()
-        
-        return true
-    }
-```
-
-
-
-#### 高级使用
-
-假设你有 A，B 两个不同的模块，B 模块拥有方法叫 ``testB``，你可以将 ``dtb`` 换成自己定义的关键字 ``b``，并让没有引入 B 的模块无法使用该方法：
-
-```swift
-// In project B
-UIView().b.testB()  // OK
-UIView().dtb.testB()  // OK
-
-// In Project A
-UIView().dtb.testB()  // fatal error.
-```
-
-建议您阅读 [wiki](https://github.com/darkThanBlack/DTBKit/wiki) 中的详细说明，并在彻底理解源码后行动。
-
-
-
-## LLM
-
-根目录下的 md 文件更侧重于功能开发使用，请让 AI 阅读指定的大模型友好文档。
-
-
-
 ## 日志
 
+> Update: 2026/12/02   Refactor with provider.
+>
 > Update: 2025/12/11   Clear README.md.
 >
 > Update: 2024/08/14    Add sample codes for custom namespace.

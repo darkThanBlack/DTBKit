@@ -87,7 +87,6 @@ extension DTB {
             
             adapter()
             providers()
-            parsers()
             
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.0) {
                 self.appRestartEvent()
@@ -121,7 +120,11 @@ extension DTB {
             
             // --- Provider 注册示例 ---
             
-            // UI Style 最优先，其他控件可能依赖于它们
+            // UI Style 最优先，其他控件可能依赖于它们，业务需要显式指定资源包
+            switch currentTheme {
+            case .sport:
+                DTB.ThemeManager.shared.setup(bundles: [Bundle.dtb("DTBKitSportTheme"), Bundle.main].compactMap({ $0 }))
+            }
             
             // scene 主要是为了 keyWindow 的自动实现
             if #available(iOS 13.0, *) {
@@ -136,6 +139,9 @@ extension DTB {
 #elseif canImport(SDWebImage)
             DTB.Providers.register(DTB.SDRemoteImageProvider(), key: DTB.Providers.remoteImageKey)
 #endif
+            
+            // UI 底层
+            DTB.ThemeManager.shared.setup()
             
             // UI 组件
             DTB.Providers.register(DTB.DefaultHUDProvider(), key: DTB.Providers.hudKey)
@@ -156,14 +162,6 @@ extension DTB {
             DTB.DiskCacheManager.shared.registerDiskProviders(cacheProviders)
             
             // --- Provider 注册结束 ---
-        }
-        
-        /// 解析 bundle 和配置文件
-        private func parsers() {
-            switch currentTheme {
-            case .sport:
-                DTB.ThemeManager.shared.setup(bundles: [Bundle.dtb("DTBKitSportTheme"), Bundle.main].compactMap({ $0 }))
-            }
         }
         
         /// 通过摧毁和重建 rootViewController 来实现

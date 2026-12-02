@@ -32,6 +32,8 @@ extension DTB {
         static func receiveCall(_ controller: UIViewController?, view: WKWebView?, params: ParamsType?, callback: ((_ result: Any?) -> Void)?)
     }
     
+#if canImport(WKWebViewJavascriptBridge)
+
     ///
     public class JSBridgeHandler {
         
@@ -79,5 +81,7 @@ extension DTB {
         }
         
     }
+
+#endif
     
 }

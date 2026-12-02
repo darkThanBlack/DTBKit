@@ -1,0 +1,67 @@
+# https://github.com/yonaskolb/XcodeGen/blob/master/Docs/ProjectSpec.md
+# https://help.apple.com/xcode/mac/9.0/index.html?localePath=en.lproj
+
+name: DTBKit
+attributes:
+  ORGANIZATIONNAME: darkThanBlack
+
+packages:
+  SnapKit:
+    url: https://github.com/SnapKit/SnapKit
+    from: 5.0.0
+  Toast:
+    url: https://github.com/scalessec/Toast-Swift
+    from: 5.0.0
+  ObjectMapper:
+    url: https://github.com/tristanhimmelman/ObjectMapper
+    exactVersion: 4.2.0
+  Kingfisher:
+    url: https://github.com/onevcat/Kingfisher
+    from: 7.12.0
+  SDWebImage:
+    url: https://github.com/SDWebImage/SDWebImage
+    from: 5.21.3
+
+settings:
+  base:
+    GENERATE_INFOPLIST_FILE: true
+    SWIFT_VERSION: 5.0
+    TARGETED_DEVICE_FAMILY: 1
+    IPHONEOS_DEPLOYMENT_TARGET: 12.0
+
+targets:
+  DTBKit:
+    type: framework
+    platform: [iOS]
+    platformSuffix: ""
+    scheme:
+      management:
+        shared: true
+    info:
+      path: Sources/info.plist
+      properties:
+        CFBundleAllowMixedLocalizations: true
+        CFBundleDevelopmentRegion: zh_CN
+        CFBundleDisplayName: DTBKit
+        CFBundleExecutable: $(EXECUTABLE_NAME)
+        CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
+        CFBundleInfoDictionaryVersion: 6.0
+        CFBundlePackageType: FMWK
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleSupportedPlatforms: [iPhoneOS]
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: darkThanBlack.carthage.DTBKit
+    sources:
+      - path: Sources
+        excludes:
+          - "Resources"
+          - "info.plist"
+          - "**/.DS_Store"
+    dependencies:
+      - package: SnapKit
+      - package: Toast
+      - package: ObjectMapper
+      - package: Kingfisher
+      - package: SDWebImage
