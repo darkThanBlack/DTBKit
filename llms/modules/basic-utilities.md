@@ -1,318 +1,165 @@
-# Basic — 格式化/缓存/可选值/高保真
-
-> subspec: `DTBKit/Basic` | 源码: `Sources/Basic/Formatter/` `Sources/Basic/DiskCache/` `Sources/Basic/Optional/` `Sources/Basic/HF/` `Sources/Basic/Manager/`
+# Basic — 格式化 / 缓存 / 可选值 / 高保真
 
 ## 全局配置（DTB.config）
 
-`DTB.config` 是一个全局单例，存储框架各处的默认值。在 `AppDelegate` 中一次性配置即可。
+`DTB.ConfigManager` 存放「有且只有一种」的默认值，单次写入、多次读取。
 
 ```swift
-DTB.config.setDesignBaseSize(CGSize(width: 375, height: 812))
-DTB.config.setTime(zone: .current, locale: .current)
-DTB.config.setNumberFormatter(customFormatter)
-DTB.config.setDateFormatter(customFormatter)
-DTB.config.setDecimalBehavior(handler)
+DTB.config.designBaseSize     // CGSize，默认 375 x 667
+DTB.config.decimalBehavior    // NSDecimalNumberHandler，默认 plain / scale 15
+DTB.config.timeZone           // 默认 Asia/Shanghai
+DTB.config.locale             // 默认 zh-CN
+DTB.config.calendar           // 默认 gregorian
 ```
 
-### 配置项
-
-| 属性 | 类型 | 默认值 | 用途 |
-|------|------|--------|------|
-| `designBaseSize` | CGSize | (375, 667) | 高保真适配的设计稿基准 |
-| `decimalBehavior` | NSDecimalNumberHandler | plain, scale:15 | NSDecimalNumber 默认精度 |
-| `timeZone` | TimeZone | Asia/Shanghai | 全局时区 |
-| `locale` | Locale | zh-CN | 全局语言环境 |
-| `calendar` | Calendar | gregorian | 全局日历 |
-| `numberFormatter` | NumberFormatter | locale=zh-CN | 默认数字格式化器 |
-| `dateFormatter` | DateFormatter | "yyyy-MM-dd HH:mm:ss" | 默认日期格式化器 |
-
-### 配置方法
+写入：
 
 ```swift
-// 设计稿尺寸
 DTB.config.setDesignBaseSize(CGSize(width: 390, height: 844))
-
-// 全局时间设置（以 timeZone + locale 为准，自动更新 calendar 和 formatter）
-DTB.config.setTime(zone: .current, locale: .current, calendarIdentifier: .gregorian)
-
-// 全局时间设置（以 Calendar 为准，自动提取 timeZone 和 locale）
-DTB.config.setCalendar(myCalendar)
-
-// 替换 formatter
-DTB.config.setNumberFormatter(myFormatter)
-DTB.config.setDateFormatter(myFormatter)
-
-// 替换 decimal behavior
 DTB.config.setDecimalBehavior(handler)
+DTB.config.setTime(zone: .current, locale: .current, calendarIdentifier: .gregorian)
+DTB.config.setCalendar(calendar)
 ```
 
 ## 格式化（Formatter）
 
-### DateFormatter — Date ↔ String
+### DateFormatterConfig — Date ↔ String
 
 ```swift
-// Date → String
-date.dtb.string(formatter: myFormatter).value     // → String
-date.dtb.toString("yyyy-MM-dd")                    // → String（快捷方法）
+let config = DTB.DateFormatterConfig.date("yyyy-MM-dd HH:mm")
+// 也可直接 DTB.DateFormatterConfig()，逐项设置
+config.dateFormat = "yyyy/MM/dd"
+config.locale = .current
 
-// String → Date
-string.dtb.date(formatter: myFormatter)?.value     // → Date?
-string.dtb.toDate("yyyy-MM-dd")                    // → Date?（快捷方法）
+config.string(from: date)     // → String?
+config.date(from: "2026-12-02") // → Date?
 ```
 
-快捷方法内部使用 `DTB.config.dateFormatter`，临时修改其 `dateFormat` 后还原，因此**不是线程安全的**，建议在主线程使用或使用 `string(formatter:)` 传入独立实例。
-
-### NumberFormatter — Number ↔ String
-
-**预置格式（静态方法）：**
+`Date` / `String` 的收束入口：
 
 ```swift
-// 等长小数 — "2.10"（始终显示指定位小数）
-let a = 2.1.dtb.toString(.dtb.decimal())?.value
+date.dtb.toString()                                   // 默认 yyyy-MM-dd HH:mm
+date.dtb.toString(config)                             // → String
+date.dtb.string(formatter: config).value              // → DTB.Wrapper<String>
 
-// 去零小数 — "2.1"（最多指定位小数，末尾零省略）
-let b = 2.1.dtb.toString(.dtb.maxDecimal())?.value
-
-// 人民币 — "¥2.10"
-let c = 2.1.dtb.toString(.dtb.CNY)?.value
-
-// 人民币（元） — "2.1元"
-let d = 2.1.dtb.toString(.dtb.RMB)?.value
+"2026-12-02".dtb.toDate(config)                       // → Date?
+"2026-12-02".dtb.date(formatter: config)?.value       // → DTB.Wrapper<Date>?
 ```
 
-**自定义 NumberFormatter 链式配置：**
+字段覆盖 `DateFormatter` 的主要属性：`dateFormat` / `dateStyle` / `timeStyle` / `locale` / `timeZone` / `calendar` / `amSymbol` / `monthSymbols` 等。
+
+### NumberFormatterConfig — Number ↔ String
 
 ```swift
-let fmt = NumberFormatter().dtb
-    .decimal(2)                  // 小数位数
-    .rounded(.halfUp)            // 进位规则
-    .split(by: ",", size: 3)     // 分组分隔符
-    .prefix("¥", negative: "-¥") // 正/负前缀
-    .suffix("元")                // 正/负后缀
-    .value
+DTB.NumberFormatterConfig.decimal(2, splitGroup: ",", prefix: "¥")
+DTB.NumberFormatterConfig.maxDecimal(2, splitGroup: ",", suffix: "元")
+DTB.NumberFormatterConfig.CNY()     // "¥1,234.56"
+DTB.NumberFormatterConfig.RMB()     // "1,234.56元"
 
-let result = 1234.5.dtb.toString(fmt)   // "¥1,234.50元"
+config.string(from: 1234.5)          // → String?
+config.number(from: "1,234.5")       // → NSNumber?
 ```
 
-**链式方法一览：**
+链式设置：`decimal(_:)` / `maxDecimal(_:)` / `rounded(_:)` / `split(by:size:)` / `prefix(_:)` / `suffix(_:)`。
 
-| 方法 | 参数 | 说明 |
-|------|------|------|
-| `.decimal(_:)` | Int (默认 2) | 等长小数 |
-| `.maxDecimal(_:)` | Int (默认 2) | 去零小数（末尾零省略） |
-| `.split(by:size:)` | String, Int | 分组分隔（千分位等） |
-| `.rounded(_:)` | RoundingMode | 进位模式 |
-| `.prefix(_:negative:)` | String, String? | 正/负前缀 |
-| `.suffix(_:_:)` | String, String? | 正/负后缀 |
-| `.string(from:)` | NSNumber? | 格式化输出 → DTB.Wrapper\<String\>? |
-| `.number(from:)` | String? | 反向解析 → DTB.Wrapper\<NSNumber\>? |
-
-**数值 → 字符串（使用 NumberFormatter）：**
+收束入口：
 
 ```swift
-// 浮点类型 (Double/Float/CGFloat)
-value.dtb.toString(formatter)    // → String?
-value.dtb.string(formatter)?.value // → String?
+1234.5.dtb.toString(.CNY())                       // → String?
+1234.5.dtb.string(formatter: config)?.value       // → DTB.Wrapper<String>?
 
-// 整数类型 (Int/Int64 等)
-intValue.dtb.toString(formatter) // → String?
-intValue.dtb.string(formatter)?.value // → String?
-```
-
-整数类型的 `toString` 内部先转 `Double` 再格式化，因此对超大整数（> 2^53）有精度损失。
-
-**字符串 → 数值（反向解析）：**
-
-```swift
-string.dtb.toInt()               // → Int?（使用默认 formatter）
-string.dtb.toInt(customFmt)      // → Int?（使用自定义 formatter）
-string.dtb.toInt64()             // → Int64?
-string.dtb.toInt64(customFmt)    // → Int64?
-string.dtb.toDouble()            // → Double?
-string.dtb.toDouble(customFmt)   // → Double?
+"1,234.5".dtb.toNumber(.decimal())                // → NSNumber?
+"1,234.5".dtb.number(formatter: config)?.value    // → DTB.Wrapper<NSNumber>?
 ```
 
 ## 缓存管理（DiskCache）
 
-DTBKit 提供统一的磁盘缓存管理框架，基于 Provider 模式。业务方注册自定义缓存源后，统一计算大小和清理。
+### CacheProvider 协议
+
+```swift
+public protocol CacheProvider {
+    var primaryKey: String { get }
+    func calculateDiskSize(_ completed: ((Result<Int64, Error>) -> ())?)
+    func clearDisk(_ completed: ((Result<Void, Error>) -> ())?)
+}
+```
 
 ### DiskCacheManager
 
 ```swift
-// 注册/注销缓存源
-DTB.DiskCacheManager.shared.registerDiskProviders([
-    DTB.FileCacheProvider.shared,
-    DTB.URLCacheProvider(),
-    DTB.WebViewCacheProvider()
-])
-DTB.DiskCacheManager.shared.unregisterDiskProviders(["url_cache"])
+DTB.DiskCacheManager.shared.registerDiskProviders(providers)
+DTB.DiskCacheManager.shared.unregisterDiskProviders(["key"])
 
-// 计算所有已注册缓存大小（主线程回调）
-DTB.DiskCacheManager.shared.calculateDiskSizes { results in
-    // results: [primaryKey: sizeInBytes]
-}
+DTB.DiskCacheManager.shared.formatFileSize(bytes)            // → String
+DTB.DiskCacheManager.shared.querySize(url)                   // → Int64
 
-// 指定 key 计算
-DTB.DiskCacheManager.shared.calculateDiskSizes(by: ["file_cache"]) { results in }
-
-// 清理所有已注册缓存
-DTB.DiskCacheManager.shared.clearDisks { results in
-    // results: [primaryKey: success]
-}
-
-// 文件大小格式化
-let str = DTB.DiskCacheManager.shared.formatFileSize(1024000) // "1 MB"
-
-// 手机磁盘信息
-DTB.DiskCacheManager.shared.calculatePhoneDiskInfo { info in
-    // info?.total / info?.free / info?.totalUsed
-}
-
-// App 占用空间
-DTB.DiskCacheManager.shared.calculateAppDiskUsage { bytes in }
-
-// 递归计算指定目录大小（同步，需在后台线程调用）
-let size = DTB.DiskCacheManager.shared.querySize(dirURL)
+DTB.DiskCacheManager.shared.calculatePhoneDiskInfo { info in }   // PhoneInfo?
+DTB.DiskCacheManager.shared.calculateAppDiskUsage { bytes in }   // Int64
+DTB.DiskCacheManager.shared.calculateDiskSizes(by: ["key"]) { dict in }
+DTB.DiskCacheManager.shared.clearDisks(by: nil) { result in }
 ```
+
+`PhoneInfo` 提供 `total` / `free` / `totalUsed`。
 
 ### 内置 Provider
 
-| Provider | primaryKey | 说明 |
-|----------|------------|------|
-| `DTB.FileCacheProvider` | `file_cache` | /Library/Caches + /tmp |
-| `DTB.URLCacheProvider` | `url_cache` | URLCache.shared |
-| `DTB.WebViewCacheProvider` | `wkwebview_cache` | WKWebView 网站数据 |
-
-**FileCacheProvider：**
-
 ```swift
-// 注册额外目录
-DTB.FileCacheProvider.shared.registerFileUrls([customDirURL])
-DTB.FileCacheProvider.shared.unregisterFileUrls([customDirURL])
-```
-
-**URLCacheProvider：**
-
-```swift
-// 静态清理方法（可直接调用，不注册到 DiskCacheManager 也可使用）
-DTB.URLCacheProvider.clear {
-    print("URL 缓存已清理")
-}
-```
-
-**WebViewCacheProvider：**
-
-```swift
-// 清理指定数据类型
-DTB.WebViewCacheProvider.clear(types: [WKWebsiteDataTypeCookies]) {
-    print("Cookies 已清理")
-}
-
-// 清理所有（默认 clearDisk 的行为）
-DTB.WebViewCacheProvider.clear(
-    types: WKWebsiteDataStore.allWebsiteDataTypes()
-) { }
-```
-
-### 自定义 Provider
-
-实现 `DTB.Providers.CacheProvider` 协议：
-
-```swift
-class MyCacheProvider: DTB.Providers.CacheProvider {
-    var primaryKey: String { "my_cache" }
-    
-    func calculateDiskSize(_ completed: ((Result<Int64, Error>) -> ())?) {
-        completed?(.success(bytes))
-    }
-    
-    func clearDisk(_ completed: ((Result<Void, Error>) -> ())?) {
-        completed?(.success(()))
-    }
-}
+DTB.FileCacheProvider.shared
+DTB.URLCacheProvider()
+DTB.WebViewCacheProvider()
+DTB.KFCacheProvider()      // Kingfisher 模块
+DTB.SDCacheProvider()      // SDWebImage 模块
 ```
 
 ## 可选值兜底（Optional 扩展）
 
-已移至 Core 模块，见 [[core]]。
+见 [[core]]：
 
 ```swift
-let a: String? = nil
-a.dtb_or()                  // nil / 无效 → 默认值
-a.dtb_isInvalid() / a.dtb_isValid()
-
-let d: Double? = nil
-d.dtb_isInvalidOrZero() / d.dtb_isPositive() / d.dtb_isNegative()
+value.dtb_or(def) / dtb_isInvalid() / dtb_isValid()
+count.dtb_isInvalidOrZero() / dtb_isPositive() / dtb_isNegative()
 ```
 
 ## 高保真适配（HighFidelity）
 
-将设计稿像素值按屏幕尺寸等比缩放，解决不同屏幕尺寸下的适配问题。
+按设计稿尺寸等比缩放：
 
 ```swift
-// 数值类型
-10.dtb.hf()            // → CGFloat（按宽度等比缩放）
-10.5.dtb.hf()          // → CGFloat
-CGFloat(16).dtb.hf()   // → CGFloat
-
-// 指定轴向
-10.dtb.hf(.h)          // 按宽度缩放（默认）
-10.dtb.hf(.v)          // 按高度缩放
-
-// 自定义缩放行为
-let custom = DTB.HFBehaviors { value in
-    return value * 1.5
-}
-10.dtb.hf(custom)
+8.dtb.hf()                                  // 水平方向
+8.dtb.hf(.scale(.vertical))                 // 垂直方向
+8.dtb.hf(DTB.HFBehaviors { $0 * 2 })        // 自定义
 ```
 
-### 缩放公式
+基准来自 `DTB.config.designBaseSize`（默认 375 x 667），可在启动时替换。
 
-```swift
-// .h（默认）
-result = value * screenWidth / DTB.config.designBaseSize.width
+缩放公式：
 
-// .v
-result = value * screenHeight / DTB.config.designBaseSize.height
 ```
-
-默认设计稿基准为 iPhone 6/7/8 尺寸（375×667），可通过 `DTB.config.setDesignBaseSize` 修改。
-
-### Axis
-
-```swift
-DTB.Axis.h   // 水平轴，等价 NSLayoutConstraint.Axis.horizontal
-DTB.Axis.v   // 垂直轴，等价 NSLayoutConstraint.Axis.vertical
+horizontal: value * screen.width  / base.width
+vertical:   value * screen.height / base.height
 ```
 
 ## 正则表达式（DTB.Regulars）
 
-`DTB.Regulars` 配合 `String.dtb.isRegular(_:)` 做正则匹配，避免散落的魔法字符串。
+`DTB.Regulars` 只提供「表达式容器」，不内置预设；需要时自行扩展：
 
 ```swift
-// 直接创建
-let reg = DTB.Regulars("^[0-9]+$")
-string.dtb.isRegular(reg)         // → Bool
-
-// 自定义扩展
 extension DTB.Regulars {
-    public static func customID() -> Self {
-        return DTB.Regulars("^[A-Z]{2}\\\\d{6}$")
-    }
+    public static func phone() -> Self { .init("^\\d{11}$") }
 }
-string.dtb.isRegular(.customID())
+
+"13800000000".dtb.isRegular(.init("^\\d{11}$"))
+"abc123".dtb.isMatches("^[a-z]+\\d+$")
 ```
 
 ## 反射（ReflectManager）
 
 ```swift
-let dict = ReflectManager.shared.mirror(someNSObject)
-// → [String: Any]，递归反射所有属性
-// 自动处理循环引用，标记为 "[循环引用: TypeName]"
+ReflectManager.shared.mirror(object)    // → [String: Any]
 ```
 
 ## 关联
-- [[basic]] — Foundation/UIKit 扩展
-- [[basic-types]] — 数值/时间/几何/转换
-- [[../quickref]] — 按类型快速索引
 
+- [[core]] — Optional / Number 语义
+- [[basic-types]] — 数值与时间
+- [[theme]] — 主题资源

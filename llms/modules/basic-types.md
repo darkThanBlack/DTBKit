@@ -1,149 +1,155 @@
-# Basic — 数值/时间/几何/转换
-
-> subspec: `DTBKit/Basic` | 源码: `Sources/Basic/Number/` `Sources/Basic/Time/` `Sources/Basic/Frame/` `Sources/Basic/Convert/` `Sources/Basic/String/` `Sources/Basic/Collection/`
+# Basic — 数值 / 时间 / 几何 / 转换
 
 ## 数值类型
 
 ### 数值语义（NumberCheckable）
 
-协议定义在 Core 模块（`DTB.NumberCheckable`，继承 `DTB.OptionalCheckable`）。
-数值没有「空」的概念，只有有效性、零值与符号：
+见 [[core]]。内置 `Int` / `Int8…Int64` / `Float` / `Double`。
+
+### Double / Float / CGFloat（BinaryFloatingPoint）
 
 ```swift
-let d: Double? = value
-d.dtb_isInvalid()        // nil / NaN / inf → true
-d.dtb_isInvalidOrZero()  // 上述，或 == 0
-d.dtb_isPositive()       // 有效且 > 0
-d.dtb_isNegative()       // 有效且 < 0
-d.dtb_or()               // nil / 无效 → 0
+let v: Double = 3.14159
+
+v.dtb.doubleValue()          // → Double
+v.dtb.int()                  // → DTB.Wrapper<Int>
+v.dtb.int64()                // → DTB.Wrapper<Int64>
+v.dtb.nsNumber()             // → DTB.Wrapper<NSNumber>
+v.dtb.nsDecimal()            // → DTB.Wrapper<NSDecimalNumber>
+v.dtb.string()               // → DTB.Wrapper<String>
+
+v.dtb.sDate()                // 秒级时间戳 → DTB.Wrapper<Date>
+v.dtb.msDate()               // 毫秒级时间戳 → DTB.Wrapper<Date>
+v.dtb.sToMS()                // 秒 → 毫秒，DTB.Wrapper<Double>
+v.dtb.msToS()                // 毫秒 → 秒，DTB.Wrapper<Double>
+
+// 取整：返回 Double
+v.dtb.round(to: 2)           // 四舍五入
+v.dtb.floor(to: 2)           // 向下
+v.dtb.ceil(to: 2)            // 向上
+v.dtb.trunc(to: 2)           // 截断
+
+// 取整：返回 DTB.Wrapper<Double>，可继续链式
+v.dtb.rounded(to: 2).value
+v.dtb.floored(to: 2).value
+
+// 高保真缩放（见 basic-utilities）
+v.dtb.hf()                   // → CGFloat
 ```
 
-详见 [[core]]。
-
-### Double/Float/CGFloat（BinaryFloatingPoint）
+### Integer（FixedWidthInteger & SignedInteger）
 
 ```swift
-// 取整（返回 Double）
-value.dtb.round(to: 2)       // → Double（默认四舍五入到 2 位小数）
-value.dtb.trunc(to: 2)       // → Double（向 0 取整）
-value.dtb.ceil(to: 2)        // → Double（向上取整）
-value.dtb.floor(to: 2)       // → Double（向下取整）
+let i: Int = 1764000000
 
-// 取整（返回 DTB.Wrapper<Double>）
-value.dtb.rounded(to: 2)     // → DTB.Wrapper<Double>
-value.dtb.truncated(to: 2)   // → DTB.Wrapper<Double>
-value.dtb.ceiled(to: 2)      // → DTB.Wrapper<Double>
-value.dtb.floored(to: 2)     // → DTB.Wrapper<Double>
-```
+i.dtb.intValue()             // → Int
+i.dtb.int64Value()           // → Int64
+i.dtb.double()               // → DTB.Wrapper<Double>
+i.dtb.string()               // → DTB.Wrapper<String>
+i.dtb.nsNumber()             // → DTB.Wrapper<NSNumber>
+i.dtb.nsDecimal()            // → DTB.Wrapper<NSDecimalNumber>
 
-### Integer
+i.dtb.sDate()                // 秒级时间戳 → DTB.Wrapper<Date>
+i.dtb.msDate()               // 毫秒级时间戳 → DTB.Wrapper<Date>
+i.dtb.sToMS()                // → DTB.Wrapper<Double>
+i.dtb.msToS()                // → DTB.Wrapper<Double>
 
-```swift
-int.dtb.hf()                 // → CGFloat（高保真适配）
-int.dtb.hf(.width)           // 指定轴向
-int.dtb.toMS()               // → DTB.Wrapper<Double>（秒 → 毫秒, * 1000）
-int.dtb.toS()                // → DTB.Wrapper<Double>（毫秒 → 秒, / 1000）
-int.dtb.toDurationString(.text)   // → String?（"12小时33分"）
-int.dtb.toDurationString(.symbol) // → String?（"12'33\""）
-int.dtb.minutesString()      // → String（"02:30" 格式）
-int.dtb.weekDayString(.iso)  // → String?（1=周一, 默认 ISO 8601）
-int.dtb.weekDayString(.gregorian) // → String?（1=周日）
+i.dtb.toDurationString(.text)    // "12小时33分"
+i.dtb.minutesString()            // "02:30"
+i.dtb.weekDayString(.iso)        // "周一"（默认 ISO 8601）
 ```
 
 ### NSDecimalNumber
 
-高精度小数运算。`scale` 和 `rounding` 为 nil 时使用 `DTB.config.decimalBehavior` 作为默认值。
-
 ```swift
-// 创建（失败返回 notANumber）
-NSDecimalNumber.dtb("123.45")   // 支持: String, Double, Int64, NSDecimalNumber
+// 构造（失败返回 notANumber）
+NSDecimalNumber.dtb("123.45")       // 支持 String / Double / Int64 / NSDecimalNumber
+NSDecimalNumber.dtb(123)
 
-// 转换
-num.dtb.double()?.value    // → Double?（notANumber 返回 nil）
-num.dtb.string()?.value    // → String?（notANumber 返回 nil）
-num.dtb.doubleValue()      // → Double?
-num.dtb.stringValue()      // → String?
+// 转换（notANumber 时返回 nil）
+num.dtb.double()?.value             // DTB.Wrapper<Double>?
+num.dtb.string()?.value             // DTB.Wrapper<String>?
+num.dtb.doubleValue()               // Double?
+num.dtb.stringValue()               // String?
 
-// 精度运算
-num.dtb.plus(2.5)          // + | 支持: NSDecimalNumber, String, Double, Int64
-num.dtb.minus(1.0)         // -
-num.dtb.multi(3.0)         // *
-num.dtb.div(2.0)           // / | 除数为 0 返回 notANumber
-num.dtb.power(2)           // ^ | 幂运算
-num.dtb.multiPower10(3)    // * 10^ | 10 的幂次方
+// 精度运算，默认使用 DTB.config.decimalBehavior
+num.dtb.plus(2.5)                   // +
+num.dtb.minus(1.0)                  // -
+num.dtb.multi(3.0)                  // *
+num.dtb.div(2.0)                    // /（除数为 0 返回 notANumber）
+num.dtb.power(2)                    // ^
+num.dtb.multiPower10(3)             // * 10^
+
+// 自定义 scale / rounding
+num.dtb.plus(2.5, scale: 2, rounding: .plain)
 ```
 
 ## 时间
 
-### Date 扩展
+### Date 转换
 
 ```swift
-// 日期差值
-date.dtb.minus(to: otherDate, .day)?.value  // → Int?
-
-// 同日/月/年判断
-date.dtb.isSameDay()           // → Bool（与今天比较）
-date.dtb.isSameDay(otherDate)  // 与指定日期比较
-date.dtb.isSameMonth()         // → Bool
-date.dtb.isSameYear()          // → Bool
-
-// 日期增减
-date.dtb.addingDay(7)?.value   // → Date?（加 7 天）
-date.dtb.addingWeek(1)?.value  // → Date?
-date.dtb.addingMonth(1)?.value // → Date?
-date.dtb.addingYear(1)?.value  // → Date?
-
-// 起始/结束
-date.dtb.startOfDay()?.value   // → Date?（当天 00:00:00）
-date.dtb.startOfMonth()?.value // → Date?（当月第一天）
-date.dtb.startOfWeek()?.value  // → Date?（当周第一天，周一为始）
-date.dtb.startOfYear()?.value  // → Date?
-date.dtb.endOfDay()?.value     // → Date?（当天 23:59:59）
-date.dtb.endOfMonth()?.value   // → Date?
-date.dtb.endOfWeek()?.value    // → Date?
-date.dtb.endOfYear()?.value    // → Date?
-
-// 时间戳转换
-date.dtb.ms().value            // → Int64（毫秒时间戳）
-date.dtb.toString("yyyy-MM-dd") // → String（格式化）
-date.dtb.string(formatter: f).value // → String
-
-// 当日经过的分钟数
-date.dtb.dayMinutes()?.value   // → Int64?
+date.dtb.s()                  // → DTB.Wrapper<Int64>（秒）
+date.dtb.ms()                 // → DTB.Wrapper<Int64>（毫秒）
+date.dtb.dayMinutes()         // → DTB.Wrapper<Int64>?（当天分钟数）
 ```
+
+构造见 [[factory]]：`Date.dtb(s:)` / `Date.dtb(ms:)`。
+
+### 日历运算（TimeCalendar+Basic）
+
+```swift
+date.dtb.minus(to: other, .day)          // → DTB.Wrapper<Int>?
+date.dtb.isSame(to: other, [.year, .month])
+date.dtb.isSameDay()                     // 默认与 Date() 比较
+date.dtb.isSameMonth()
+date.dtb.isSameYear()
+
+date.dtb.dateComponents([.year, .month]) // → DateComponents
+date.dtb.adding(by: components)          // → Self?
+date.dtb.adding(1, unit: .day)           // → Self?
+date.dtb.addingDay(1)
+date.dtb.addingWeek(1)
+date.dtb.addingMonth(1)
+date.dtb.addingYear(1)
+
+date.dtb.startOfYear() / startOfMonth() / startOfWeek() / startOfDay()
+date.dtb.endOfYear()   / endOfMonth()   / endOfWeek()   / endOfDay()
+```
+
+日历来源是 `DTB.config.calendar`（默认 gregorian + Asia/Shanghai + zh-CN）。
 
 ### 相对时间（TimeRelative）
 
 ```swift
-date.dtb.toRelativeString()    // → String
-// 输出示例: "刚刚", "3分钟前", "今天 16:59", "昨天 18:06", "10-09 18:06"
+date.dtb.toRelativeString()
+// 刚刚 / 3分钟前 / 今天 16:59 / 昨天 18:06 / 10-09 18:06
 
-// 自定义规则
-let rules: [DTB.DateRelativeRule] = [...]
-date.dtb.toRelativeString(barrier: rules, baseDate: now)
+date.dtb.toRelativeString(barrier: [.today(), .yesterday()], baseDate: Date())
+```
 
-// 预置规则
-DTB.DateRelativeRule.defRules()     // 完整规则链
-DTB.DateRelativeRule.negative()     // 早于当前 → 格式化
-DTB.DateRelativeRule.oneMinute()    // 60s 内 → "刚刚"
-DTB.DateRelativeRule.oneHour()      // 3600s 内 → "x分钟前"
-DTB.DateRelativeRule.today()        // 今天 → "今天 HH:mm"
-DTB.DateRelativeRule.yesterday()    // 昨天 → "昨天 HH:mm"
-DTB.DateRelativeRule.tomorrow()     // 明天 → "明天 HH:mm"
-DTB.DateRelativeRule.sameYear()     // 同年 → "MM-dd HH:mm"
-DTB.DateRelativeRule.another()      // 其他 → "yyyy-MM-dd HH:mm"
+规则构造：
+
+```swift
+DTB.DateRelativeRule.defRules()
+DTB.DateRelativeRule.negative()
+DTB.DateRelativeRule.oneMinute()
+DTB.DateRelativeRule.oneHour()
+DTB.DateRelativeRule.today("HH:mm")
+DTB.DateRelativeRule.yesterday("HH:mm")
+DTB.DateRelativeRule.tomorrow("HH:mm")
+DTB.DateRelativeRule.sameYear("MM-dd HH:mm")
+DTB.DateRelativeRule.another("yyyy-MM-dd HH:mm")
 ```
 
 ### 时长（TimeDuration）
 
 ```swift
-// 星期名称规范
-DTB.WeekdayTypes.iso        // ISO 8601: 周一=1, 周日=7
-DTB.WeekdayTypes.gregorian  // 公历: 周日=1, 周六=7
-
-// 时长字符串转换格式
-DTB.DateDurationFormatTypes.text    // "12时33分28秒"
-DTB.DateDurationFormatTypes.symbol  // "12'33\""
+seconds.dtb.toDurationString(.text)      // "12小时33分"
+seconds.dtb.toDurationString(.symbol)    // "12'33\""
+seconds.dtb.minutesString()              // "02:30"
+seconds.dtb.weekDayString(.iso)          // "周一"
+seconds.dtb.weekDayString(.gregorian)    // "周日"
 ```
 
 ## 几何
@@ -151,82 +157,94 @@ DTB.DateDurationFormatTypes.symbol  // "12'33\""
 ### CGSize
 
 ```swift
-// 安全检查
-size.dtb.safe()          // → Self（宽/高为负时改为 0）
-size.dtb.isEmpty()       // → Bool（宽 ≤ 0 或高 ≤ 0）
-size.dtb.notEmpty()      // → Bool
-size.dtb.isSquare()      // → Bool（正方形）
+size.dtb.safe()                  // 负值归零
+size.dtb.isSquare()              // → Bool
+size.dtb.center()                // → CGPoint
+size.dtb.area()                  // → CGFloat
+size.dtb.longer() / shorter()
 
-// 计算
-size.dtb.center()        // → CGPoint（中心点）
-size.dtb.area()          // → CGFloat（面积）
-size.dtb.longer()        // → CGFloat（较长边）
-size.dtb.shorter()       // → CGFloat（较短边）
+size.dtb.inSquare()              // 取正方形（内切）
+size.dtb.outSquare()             // 取正方形（外接）
 
-// 正方形变换
-size.dtb.inSquare()      // → Self（内接正方形，取短边）
-size.dtb.outSquare()     // → Self（外接正方形，取长边）
+size.dtb.margin(all: 8)          // 内缩
+size.dtb.margin(dx: 8, dy: 4)
+size.dtb.margin(only: insets)
 
-// 间距（返回新尺寸）
-size.dtb.margin(all: 10)              // 外加间距
-size.dtb.margin(dx: 10, dy: 20)       // 水平/垂直间距
-size.dtb.margin(only: UIEdgeInsets)    // 自定义方向
-size.dtb.padding(all: 10)             // 内减间距
-size.dtb.padding(dx: 10, dy: 20)      // 水平/垂直内减
-size.dtb.padding(only: UIEdgeInsets)   // 自定义方向
+size.dtb.padding(all: 8)         // 外扩
+size.dtb.padding(dx: 8, dy: 4)
+size.dtb.padding(only: insets)
 
-// 等比缩放
-size.dtb.aspectFit(to: targetSize)    // → Self（内接缩放）
-size.dtb.aspectFill(to: targetSize)   // → Self（外接缩放）
+size.dtb.aspectFit(to: target)   // 等比适应
+size.dtb.aspectFill(to: target)  // 等比填充
 ```
 
 ### CGRect
 
-CGRect 通过 `Sources/Basic/Factory/CGRect+Factory.swift` 的 `CGRect.dtb(...)` 构造。
+```swift
+rect.dtb.safe()
+rect.dtb.margin(all: 8) / margin(dx:dy:) / margin(only:)
+rect.dtb.padding(all: 8) / padding(dx:dy:) / padding(only:)
+```
+
+构造见 [[factory]]。
 
 ## 类型转换
 
 ### AnyConvert（DTB.any）
 
-定义在 Core 模块，从 `Any?` 安全转换为具体类型（多形态输入，失败返回 `nil`）：
-
 ```swift
-DTB.any.int64(value)          // → Int64?
-DTB.any.int(value)            // → Int?
-DTB.any.double(value)         // → Double?
-DTB.any.cgFloat(value)        // → CGFloat?
+DTB.any.int64(any)       // → Int64?
+DTB.any.int(any)         // → Int?
+DTB.any.double(any)      // → Double?
+DTB.any.cgFloat(any)     // → CGFloat?
 ```
 
-`uiEdgeInsets` / `cgSize` / `cgVector` 由 Theme 模块以扩展提供，调用方式相同。
+Theme / UIKit 追加：
+
+```swift
+DTB.any.uiEdgeInsets(any)
+DTB.any.cgSize(any)
+DTB.any.cgVector(any)
+DTB.any.rectCorner(any)
+DTB.any.textAlignment(any)
+DTB.any.fillRule(any) / lineCap(any) / lineJoin(any) / gradientLayerType(any)
+```
 
 ### 专用 Convert
 
 ```swift
-// DateConvert: 见上面 "时间" 部分的 toString/toDate
-// DoubleConvert: 见上面 "数值类型" 部分的取整方法
-// IntegerConvert: 见上面 "Integer" 部分
-// StringConvert: 见 [[basic]] String 部分
+// String → 数值（失败返回 nil）
+"123".dtb.int()?.value
+"123".dtb.int64()?.value
+"123.45".dtb.double()?.value
+"abc".dtb.ns().value                 // NSString
+"123".dtb.nsDecimal().value
+"abc".dtb.attr().value               // NSMutableAttributedString
+
+// 数值 → String
+123.dtb.string().value
+1.5.dtb.string().value
 ```
 
-## NSString
+### NSString
 
 ```swift
-nsString.dtb.range(of: "searchString")  // → DTB.Wrapper<NSRange>
+"abc".dtb.ns()        // → DTB.Wrapper<NSString>
 ```
 
 ## Collection — 数组安全下标
 
 ```swift
-// 安全下标（防越界）
-array.dtb[0]           // → Element?（越界返回 nil）
-array.dtb[..<2]        // → ArraySlice<Element>（安全 Range）
-array.dtb[...2]        // → ArraySlice<Element>（安全 ClosedRange）
+let array = [1, 2, 3]
 
-// Collection 转 JSON 字符串
-collection.dtb.jsonString()?.value  // → String?（序列化为 JSON）
-collection.dtb.json()               // → T?（解码为 Codable 模型）
+array.dtb[1]          // → Int?
+array.dtb[99]         // → nil
+array.dtb[0..<2]      // → ArraySlice<Int>
+array.dtb[0...1]      // → ArraySlice<Int>
 ```
 
 ## 关联
-- [[basic]] — Foundation/UIKit 扩展
-- [[basic-utilities]] — 格式化/缓存/工具
+
+- [[core]] — NumberCheckable / OptionalCheckable
+- [[basic-utilities]] — 格式化 / 高保真
+- [[factory]] — 值类型构造入口

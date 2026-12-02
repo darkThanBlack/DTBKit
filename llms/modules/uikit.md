@@ -1,208 +1,427 @@
 # UIKit — 基础组件与视图
 
-> subspec: `DTBKit/UIKit` | 源码: `Sources/UIKit/Classes/` | 依赖: Basic + SportTheme
-
 ## 概述
 
-UIKit 模块提供了一系列 UI 组件，包括基础类、常用视图组件和布局工具。
+`DTBKit/UIKit` 依赖 `Basic` + `Theme` + `SportTheme` + SnapKit + Toast + MJRefresh。提供基础类、视图组件、布局工具、文件浏览器、滚动 / 缩放、自尺寸布局与 Segment。Alert / HUD / Toast / 导航 / WebView 见 [[uikit-system]]。
 
 ## 基础类
 
-### BaseView
+### BaseView / BaseControl
 
 ```swift
-open class BaseView: UIView {
-    // 提供通用的视图基类
-}
+open class BaseView: UIView, DTB.LayoutEventLazyFireable
+open class BaseControl: UIControl
 ```
 
-### BaseControl
-
-```swift
-open class BaseControl: UIControl {
-    // 提供通用的控件基类
-}
-```
+`BaseControl` 遵循 `ControlStateConfigable`，子类可以按 `UIControl.State` 存一套配置。
 
 ### BaseViewController
 
 ```swift
-open class BaseViewController: UIViewController {
-    // 提供通用的控制器基类
-}
+open class BaseViewController: UIViewController, SimpleNavigationBarHandler
 ```
+
+提供 `setupNavigatonBar(with:)`（见 [[uikit-system]]）。
+
+### LayoutEventLazyFireable
+
+```swift
+public protocol LayoutEventLazyFireable: UIView
+public enum LayoutEventLazyFireTiming: String, CaseIterable
+```
+
+把「首次布局完成」延后到真正需要时再触发，避免 `.zero` 中间态。
 
 ## 视图组件
 
 ### DTB.Button
 
 ```swift
-let button = DTB.Button()
-button.setImageDirection(.right)       // 图片位置
-button.setImageOffset(.init(dx: 4, dy: -1))  // 图片偏移
+DTB.Button()
 ```
 
-增强的 UIButton，支持图片方向和偏移控制。
+按状态配置（默认 `.normal`）：
 
-### DTB.Container
+```swift
+button.setConfig(buttonStyle, for: .normal)
+button.setShape(shapeStyle, for: .normal)
+button.setGradient(gradientStyle, for: .normal)
+button.setBackgroundColor(.red, for: .normal)
+button.setTitle("标题", for: .normal)
+button.setTextColor(.white, for: .normal)
+button.setFont(.systemFont(ofSize: 15), for: .normal)
+button.setAttributedText(attr, for: .normal)
+button.setImage(image, for: .normal)
+button.setTintColor(.red, for: .normal)
+button.setContentEdgeInsets(.init(top: 8, left: 16, bottom: 8, right: 16), for: .normal)
+button.setImageSize(CGSize(width: 16, height: 16), for: .normal)
+button.setImageDirection(.right, for: .normal)
+button.setImageOffset(CGVector(dx: 4, dy: 0), for: .normal)
+```
 
-通用的容器视图组件。
+### DTB.Container / ContainerView
 
-### EdgeLabel
+```swift
+let box = DTB.Container(child: label, style: containerStyle)
+let plain = DTB.ContainerView()
+plain.updateUI(containerStyle)
+```
 
-带内边距的 UILabel。
+`Container<C>` 按 `ContainerStyle` 的 `margin` / `padding` 包裹子视图。
 
-### GradientView
+### DTB.Label / EdgeLabel
 
-渐变背景视图。
+```swift
+let label = DTB.Label()          // BaseSelfSizingView 子类
+label.updateUI(labelStyle)
+label.text = "hello"
+label.attributedText = attr
+label.label { $0.textAlignment = .center }
+
+let edge = DTB.EdgeLabel()
+edge.edgeInsets = UIEdgeInsets(top: 4, left: 8, bottom: 4, right: 8)
+```
+
+### ShapeView / GradientView
+
+```swift
+shapeView.updateUI(shapeStyle)
+gradientView.updateUI(gradientStyle)
+```
 
 ### LinkTextView
 
-支持链接点击的 UITextView。
+```swift
+let textView = DTB.LinkTextView()
+textView
+    .addLink("dtb.policy.ts")
+    .addLink("dtb.policy.pp", value: "pp://")
+    .textAttr(attr)
+    .linkAttr(linkAttr)
+    .linkConfigsFinished()
+    .tapDelegate(self)
+```
 
-### ShapeView
-
-形状视图，支持圆角等裁剪。
+```swift
+public protocol LinkTextViewDelegate: AnyObject {
+    func linkTextView(_ view: DTB.LinkTextView, shouldInteract linkKey: String)
+}
+```
 
 ### VoidView / VoidLayer
 
-空白占位视图/层。
+空白占位视图 / 图层，配合 `LayoutManager.spacer()`、`sizedBox` 使用。
 
 ### Crumbs 系列
 
-面包屑导航相关组件：
-- `Crumb1`, `Crumb2`, `Crumb3` — 面包屑节点
-- `CrumbsView` — 面包屑导航视图
-- `CrumbsTableViewCell` — 面包屑表格单元格
-- `CrumbsSampleView` — 面包屑示例视图
+`Crumb1` / `Crumb3` 是内部行模板（`internal`），不对外暴露；`FileBrowser` 的行视图参照它实现。
 
-### PathBar / FileBrowser 系列
-
-文件浏览器的**纯 UI 组件**：面包屑路径条 + 列表。三种输入的性质是分开的 ——
-**路径是同步且确定的**（`update(paths:)` 喂进来）、**内容是异步的**（数据源回调）、**事件只报「第几项」**（换不换路径由上层决定）。
-数据源与事件全部 protocol 化：换一套实现（内存 / 本地沙盒 / 云端）只换数据源，UI 层零改动。
-**只管浏览**：没有选中态、没有上下拉刷新、没有分页。
+## 布局工具
 
 ```swift
-// 1. 数据源：路径 → 这一层的内容，异步作答
-//    必须回主线程回调；空数组 = 这一层确实没有内容（会显示空态文案）；缓存命中可以直接同步回调
-final class SandboxSource: DTB.FileBrowserDataSource {
-    func fileBrowser(_ browser: DTB.FileBrowserView,
-                     nodesOf path: [any DTB.PathNode],
-                     completion: @escaping ([any DTB.FileNode]) -> Void) {
-        let id = path.last!.nodeID            // 只关心当前层时用 path.last 就够了
-        DispatchQueue.global().async {
-            let nodes: [any DTB.FileNode] = [] // FileManager 读一层，吐 [SandboxNode]
-            DispatchQueue.main.async { completion(nodes) }
-        }
-    }
-}
+DTB.layout.setPriorityLow(view, .horizontal)
+DTB.layout.setPriorityHigh(view, .vertical)
+DTB.layout.setPriority(view, .defaultHigh, .horizontal)
 
-// 2. 组装
-let browser = DTB.FileBrowserView()
-browser.dataSource = source
-browser.delegate = self
-browser.update(paths: [root])   // 路径同步喂进去；内容由数据源异步补上（期间显示「加载中…」）
-
-browser.paths                   // 当前路径（根在最前）
-browser.nodes                   // 当前层内容；取内容期间是空的
-
-// 3. 事件：只报「第几项」，要不要换路径、换到哪儿都由这一层决定
-func fileBrowser(_ b: DTB.FileBrowserView, willSelectPath node: any DTB.PathNode) -> Bool {
-    return true                 // 默认实现就是 true；返回 false = 这次点击整个作废（这条路径进不去）
-}
-func fileBrowser(_ b: DTB.FileBrowserView, didSelectAt index: Int) {
-    let node = b.nodes[index]   // 文件夹 → 路径栈 push 后 update(paths:)；文件 → 预览 / 下载
-}
-func fileBrowser(_ b: DTB.FileBrowserView, didTapBreadcrumb node: any DTB.PathNode, at index: Int) {
-    // 路径栈 trim → update(paths:)
-}
+let spacer = DTB.layout.spacer()
+let box = DTB.layout.sizedBox(width: 8)
 ```
-
-完整装配示例（路径栈 + 路径上每一层的名字 + 异步 mock 数据源）见 `SGFileBrowserViewController`。
-
-节点：业务 model 实现 `DTB.FileNode` 即可 —— 必需 `nodeID`（**全局唯一 + 跨 reload 稳定 + 禁用展示名**）、
-`nodeName`、`nodeKind`；`nodeSize` / `nodeIconToken` 有默认值。
-（**没有 `isLocked`**：「哪些路径进不去」由 `willSelectPath` 表达，不是节点的属性。）
-
-| 组件 | 说明 |
-|---|---|
-| `DTB.PathBarView` | 面包屑路径条：可滚动、两端固定渐隐（提示末端还有内容）、当前层强调。吃 `[any PathNode]`，每次喂数据都对齐到当前层；事件走 `DTB.PathBarDelegate` |
-| `DTB.FileListView` | 列表哑组件：吃 `[any FileNode]`，行高自适应，事件走 `DTB.FileListViewDelegate`（只报第几行，不认业务模型） |
-| `DTB.FileRowView` | 行视图：即 `Crumb1` 的布局（H[文字列, spacer, 尾部图]）在左侧多一个图标盒 |
-| `DTB.FileBrowserView` | 组合件：路径条 + 列表 + 状态文案 + 取内容（`update(paths:)`）；事件统一走 `DTB.FileBrowserDelegate`。**不推栈、不缓存、不知道下一层是哪一层** |
-| `DTB.FileBrowserDataSource` | 内容源契约（`nodesOf:completion:`，异步）：`FileBrowserView` 持它取当前层内容 |
-| `DTB.FilePathStack` | 路径栈（纯逻辑，只认 id）：给上层做「现在在哪一层」用（push 防环 / trim 越界 clamp） |
-
-状态只有一句文案：取内容期间显示 `loadingText()`，回调回来是空数组则显示 `emptyText()`（列表与这句文案互斥）。
-外观与文案收束在 `DTB.FileBrowserDepends`（仿 `DTB.DiskUsageDepends`）：换皮 / 换文案 / 换图标只改这一个文件
-（尺寸与字号就地写字面量，不在这里）。默认图标走 SF Symbol（iOS 13+；低版本返回 nil，按「无图标」降级）。
-
-- `willSelectPath` 问的是**路径类操作**：面包屑上任一祖先项 + 列表里的**文件夹行**；文件行不上闸（它不是路径）。
-- `nodeID` 违约（空 / 同层重复）由框架兜底：`DTB.console.error` 并丢弃该行，不会渲染出两行同一个 id。
-- 过期回调由框架丢弃（请求序号）：来回快速点击不会渲染出旧路径的内容。
-- 节点**不持有子树**（不是 `subNode: [Self]` 那种树）：数据源回答「某节点下有什么」，于是「空文件夹」与「还没加载」天然可分。
 
 ## TableView 组件
 
-### ContainerTableViewCell
+```swift
+open class BaseTableViewCell: UITableViewCell
+open class ContainerTableViewCell: BaseTableViewCell
+```
 
-通用容器表格单元格。
+## 文件浏览器（FileBrowser）
 
-### IndexOrder（已废弃）
+### 节点契约
 
-列表中元素的位置枚举（`onlyOne`/`isFirst`/`isMiddle`/`isLast`），连同 `verticalCorners` 计算属性已被注释废弃。表格卡片的圆角样式应通过 JSON 配置文件定义，不再依赖运行时索引计算。
+```swift
+public protocol PathNode {
+    var nodeName: String? { get }
+}
+
+public protocol FileNode: PathNode {
+    var nodeKind: DTB.FileNodeKind { get }
+    var nodeSize: Int64? { get }
+    var nodeIconToken: String? { get }
+}
+
+public enum FileNodeKind: Equatable {
+    case folder
+    case file
+}
+```
+
+框架只读 `nodeName` 用于展示；身份（id / url）由业务自己的 model 携带——路径项和内容节点都直接传业务 model，框架取内容时会把同一个值原样回传，业务 `as?` 收窄即可。`nodeSize` / `nodeIconToken` 默认实现返回 `nil`。
+
+### FilePathStack
+
+```swift
+var stack = DTB.FilePathStack(rootID: "root")
+stack.depth
+stack.rootID
+stack.topID
+stack.index(of: "id")
+```
+
+纯值类型，只记录 id 序列；推栈 / 出栈由业务自己做。
+
+### PathBarView
+
+```swift
+public protocol PathBarViewDataSource: AnyObject {
+    func pathBarItemNumbers(_ bar: DTB.PathBarView) -> Int
+    func pathBar(_ bar: DTB.PathBarView, itemFor index: Int) -> any DTB.PathNode
+}
+
+public protocol PathBarViewDelegate: AnyObject {
+    func pathBar(_ bar: DTB.PathBarView, canSelectAt index: Int) -> Bool
+    func pathBar(_ bar: DTB.PathBarView, didSelectAt index: Int)
+}
+
+pathBar.dataSource = self
+pathBar.delegate = self
+pathBar.reloadData()
+```
+
+从左到右排列，两端渐隐提示可滚动，当前层自动滚到可见区域。
+
+### FileListView
+
+```swift
+public protocol FileListViewDelegate: AnyObject {
+    func fileListView(_ list: DTB.FileListView, didSelectAt index: Int)
+}
+
+listView.delegate = self
+listView.update(nodes)    // [any DTB.FileNode]
+```
+
+哑组件：给什么画什么，只上报行号。
+
+### FileBrowserView
+
+```swift
+public protocol FileBrowserPathDataSource: AnyObject {
+    func fileBrowserPathNumbers(_ browser: DTB.FileBrowserView) -> Int
+    func fileBrowser(_ browser: DTB.FileBrowserView, pathItemFor index: Int) -> any DTB.PathNode
+}
+
+public protocol FileBrowserNodeDataSource: AnyObject {
+    func fileBrowser(
+        _ browser: DTB.FileBrowserView,
+        nodesOf node: any DTB.PathNode,
+        completion: @escaping (Result<[any DTB.FileNode], Error>) -> Void
+    )
+}
+
+public protocol FileBrowserDelegate: AnyObject {
+    func fileBrowser(_ browser: DTB.FileBrowserView, canSelectPathAt index: Int) -> Bool
+    func fileBrowser(_ browser: DTB.FileBrowserView, didSelectPathAt index: Int)
+    func fileBrowser(_ browser: DTB.FileBrowserView, canSelectNodeAt index: Int) -> Bool
+    func fileBrowser(_ browser: DTB.FileBrowserView, didSelectNodeAt index: Int)
+}
+
+browser.pathDataSource = self
+browser.nodeDataSource = self
+browser.delegate = self
+browser.reloadData()
+```
+
+- 路径同步、内容异步：路径源答「现在有哪几层」，内容源答「末端节点这一层有什么」
+- 内容回调**必须回主线程**；`.success([])` 表示这一层确实没有内容
+- 过期回调由业务侧处理（框架不认请求序号）
+- `canSelectPathAt` / `canSelectNodeAt` 返回 `false` 时整次点击作废
+
+## 滚动与缩放
+
+### ZoomScrollView
+
+```swift
+open class ZoomScrollView: UIScrollView
+
+public struct ZoomConfig {
+    public var mechanism: ZoomMechanism = .frame
+    public var minimumScale: CGFloat = 0.5
+    public var maximumScale: CGFloat = 3.0
+}
+
+public enum ZoomMechanism { case transform, frame }
+
+public protocol ZoomScrollViewDelegate: AnyObject {
+    func viewForZooming(in zoomScrollView: DTB.ZoomScrollView) -> UIView?
+    func zoomScrollViewDidChangeScale(_ zoomScrollView: DTB.ZoomScrollView)
+}
+```
+
+```swift
+scrollView.scale                       // 只读，替代 zoomScale
+scrollView.update(config: config)
+scrollView.setScale(2.0)               // 程序化缩放，带中心点补偿
+scrollView.zoomTargetView()            // 子类可重写
+scrollView.zoomDidChangeScale(2.0)     // 子类可重写
+```
+
+自定义 pinch，禁用原生 zoom；`.transform` 只做位图缩放，`.frame` 会重排 frame。
+
+### ReusableScrollView / ReusableCell
+
+```swift
+public protocol ReusableScrollViewDataSource: AnyObject {
+    func numberOfItems(in scrollView: DTB.ReusableScrollView) -> Int
+    func reusableScrollView(_ scrollView: DTB.ReusableScrollView, frameForItemAt index: Int) -> CGRect
+    func reusableScrollView(_ scrollView: DTB.ReusableScrollView, cellForItemAt index: Int) -> UIView?
+}
+
+scrollView.reloadData()
+scrollView.invalidateFrameCache()
+let cell = scrollView.dequeueReusableCell(as: MyCell.self) ?? MyCell()
+```
+
+自驱式离屏回收：frame 全量拉取一次并缓存，之后只做「缓存 frame ∩ 视口」的纯数学比较；`delegate` 留给外层。性能指标：`visibleCellCount` / `cachedFrameCount` / `averageReconcileCost` / `resetPerf()`。
+
+## 自尺寸布局
+
+### BaseSelfSizingView
+
+```swift
+open class BaseSelfSizingView: UIView {
+    open func layoutInferSize(by size: CGSize) -> CGSize
+}
+```
+
+子类在 `layoutInferSize(by:)` 里布局并返回推断尺寸，基类负责缓存与 `invalidateIntrinsicContentSize`。
+
+### SelfSizingGridView
+
+```swift
+public struct SelfSizingGridConfig {
+    public var itemWidth: CGFloat?
+    public var itemHeight: CGFloat?
+    public var itemsPerLine: Int
+    public var lineSpacing: CGFloat
+    public var itemSpacing: CGFloat
+}
+
+public protocol SelfSizingGridDataSource: AnyObject {
+    func numberOfItems(in gridView: DTB.SelfSizingGridView) -> Int
+    func gridView(_ gridView: DTB.SelfSizingGridView, itemAt index: Int) -> UIView
+}
+
+grid.update(items: views)
+grid.update(config: config)
+grid.reloadData()
+```
+
+均分列宽；`itemHeight` 固定 → 横排，`itemWidth` 固定 → 竖排，双固定 → 换行。
+
+### SelfSizingFlowView
+
+```swift
+public struct SelfSizingFlowConfig {
+    public var axis: DTB.Axis = .horizontal
+    public var alignment: DTB.Alignment
+    public var lineSpacing: CGFloat
+    public var itemSpacing: CGFloat
+}
+
+public protocol SelfSizingFlowViewDataSource: AnyObject {
+    func numberOfItems(in flowView: DTB.SelfSizingFlowView) -> Int
+    func flowView(_ flowView: DTB.SelfSizingFlowView, itemAt index: Int) -> UIView
+}
+
+flow.update(items: views)
+flow.update(config: config)
+flow.reloadData()
+```
+
+item 自报尺寸，逐排排列、超界换排。
+
+## Segment
+
+### SegmentItem
+
+```swift
+open class DTB.SegmentItem: UIView {
+    open var isSelected: Bool
+    open func reloadAppearance()
+}
+```
+
+`DefaultSegmentItem` / `DefaultSegmentHeader` 是默认实现。
+
+### SegmentHeaderView
+
+```swift
+public protocol SegmentHeaderViewDataSource: AnyObject {
+    func segmentHeaderItemNumbers(_ header: DTB.SegmentHeaderView) -> Int
+    func segmentHeader(_ header: DTB.SegmentHeaderView, itemFor index: Int) -> DTB.SegmentItem
+}
+
+public protocol SegmentHeaderViewDelegate: AnyObject {
+    func segmentHeader(_ view: DTB.SegmentHeaderView, canSelectAt index: Int) -> Bool
+    func segmentHeader(_ view: DTB.SegmentHeaderView, didSelectAt index: Int)
+}
+
+header.setSelectedIndex(1)
+header.reloadData()
+```
+
+### SegmentView
+
+```swift
+public protocol SegmentViewDataSource: AnyObject {
+    func segmentItemNumbers(_ view: DTB.SegmentView) -> Int
+    func segmentHeader(_ view: DTB.SegmentView) -> DTB.SegmentHeaderView
+    func segment(_ view: DTB.SegmentView, itemFor index: Int) -> DTB.SegmentItem
+    func segment(_ view: DTB.SegmentView, pageFor index: Int) -> UIView
+}
+
+public protocol SegmentViewDelegate: AnyObject {
+    func segment(_ view: DTB.SegmentView, canSelectPageAt index: Int) -> Bool
+    func segment(_ view: DTB.SegmentView, willHidePageAt index: Int)
+    func segment(_ view: DTB.SegmentView, willShowPageAt index: Int)
+    func segment(_ view: DTB.SegmentView, didSelectPageAt index: Int)
+}
+
+segmentView.pageView(at: 0)
+segmentView.setSelectedIndex(1)
+segmentView.reloadData()
+```
+
+### SegmentCandy
+
+`SegmentCandy` 把 `SegmentViewDataSource` / `SegmentViewDelegate` 的样板收敛成一个协议：
+
+```swift
+final class MyVC: DTB.BaseViewController, DTB.SegmentCandy {
+    var segment: DTB.SegmentView { ... }
+    var childPages: [UIViewController] { [page0, page1] }
+    var movedIndexes: Set<Int> = []
+
+    func segmentHeader(_ view: DTB.SegmentView) -> DTB.SegmentHeaderView { ... }
+    func segment(_ view: DTB.SegmentView, itemFor index: Int) -> DTB.SegmentItem { ... }
+}
+
+reloadSegmentData()
+```
+
+协议扩展已经实现了 `segmentItemNumbers` / `pageFor` / `willHide` / `willShow` / `canSelect` / `didSelect`，业务只需提供 `segment`、`childPages`、`movedIndexes` 与标题项。
 
 ## 模型
 
-### CellModel / SectionModel
-
 ```swift
-// 表格数据模型
-struct CellModel { ... }
-struct SectionModel { ... }
-```
-
-### ImageData
-
-图片数据模型。
-
-### SampleData / SampleDelegate
-
-示例数据与代理协议。
-
-### TabBarModel / TabBarItemModel
-
-TabBar 数据模型。
-
-## 布局
-
-### LayoutManager
-
-```swift
-DTB.layout   // 全局布局管理器
-```
-
-基于 SnapKit 的布局辅助工具。
-
-### DTBStatics
-
-静态布局常量工具。
-
-### LayoutEventLazyFireable
-
-延迟触发布局事件的协议。
-
-## 动画
-
-### AlertAnimation
-
-```swift
-// Alert 弹出/消失的过渡动画
-DTB.AlertAnimation
+DTB.CellModel
+DTB.SectionModel
+DTB.ImageData
+DTB.TabBarModel
+DTB.TabBarItemModel
 ```
 
 ## 关联
-- [[../concepts/chain]] — 链式属性配置（`@dynamicMemberLookup`）
-- [[uikit-system]] — Alert/HUD/Toast/导航/WebView/Window
-- [[../factory]] — 系统类型构造入口
+
+- [[uikit-system]] — Alert / HUD / Toast / 导航 / WebView
+- [[theme-styles]] — 样式模型

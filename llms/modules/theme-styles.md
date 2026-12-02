@@ -1,14 +1,10 @@
 # Theme — 样式系统
 
-> subspec: `DTBKit/Theme` | 源码: `Sources/Theme/`
-
 ## 概述
 
-在颜色/字体/国际化基础上，Theme 模块提供了一套 UI 样式系统，用于统一管理按钮、文本、容器等 UI 元素的外观。
+样式是「主题 JSON → 结构体 → 视图属性」的中间层。`DefaultStylesProvider` 解析 `*_style.json`，视图通过 `updateUI(_:)` 应用。
 
-## 核心协议
-
-### StylesProvider
+## StylesProvider 协议
 
 ```swift
 public protocol StylesProvider {
@@ -21,99 +17,176 @@ public protocol StylesProvider {
 }
 ```
 
-`DefaultStylesProvider` 由 `ThemeManager` 持有，`setup` 时自动注册；业务替换时直接注册自定义实现。
+键：`DTB.Providers.stylesKey`。
 
 ## 样式类型
 
-### ButtonStyle
-
-按钮的外观配置（背景色、圆角、边框、字体、间距等）。
-
-### TextStyle
-
-文本标签的外观配置（字体、颜色、行间距、对齐方式等）。
-
-### ContainerStyle
-
-容器视图的外观配置（margin, padding, backgroundColor, shape, gradient）。
-
-**创建方式**：
+### ShapeStyle
 
 ```swift
-// 实例 / key / 内联字典均可
-let fromKey = DTB.ContainerStyle.style("dtb.card")
-let fromDict = DTB.ContainerStyle.style(["margin": ..., "padding": ...])
-
-// 直接构造
-let style = DTB.ContainerStyle(
-    margin: UIEdgeInsets(top: 8, left: 16, bottom: 8, right: 16),
-    padding: UIEdgeInsets(top: 12, left: 16, bottom: 12, right: 16),
-    backgroundColor: .white,
-    shape: DTB.ShapeStyle(...),
-    gradient: DTB.GradientStyle(...)
-)
+public struct ShapeStyle {
+    var corners: UIRectCorner?
+    var radius: CornerRadiusStyle?
+    var path: CGPath?
+    var fillColor: UIColor?
+    var strokeColor: UIColor?
+    var strokeStart: CGFloat?
+    var strokeEnd: CGFloat?
+    var lineWidth: CGFloat?
+    var miterLimit: CGFloat?
+    var fillRule: CAShapeLayerFillRule?
+    var lineCap: CAShapeLayerLineCap?
+    var lineJoin: CAShapeLayerLineJoin?
+    var lineDashPhase: CGFloat?
+    var lineDashPattern: [NSNumber]?
+}
 ```
 
-**已废弃**: `singleCard()` 和 `listCard(_:)` 静态方法已移除。卡片样式应通过 JSON 配置文件（如 `container_style.json`）+ `StylesProvider` 管理，而非硬编码在源码中。
+### CornerRadiusStyle
 
-### ShapeStyle / CornerRadiusStyle
+```swift
+public enum CornerRadiusStyle: Equatable {
+    case none
+    case fixed(CGFloat)
+    case widthPercent(CGFloat)     // [0, 1] × bounds.width
+    case heightPercent(CGFloat)    // [0, 1] × bounds.height
+}
 
-形状和圆角配置。
+radius.radii(for: bounds)          // → CGSize
+```
 
 ### GradientStyle
 
-渐变背景配置。
+```swift
+public struct GradientStyle {
+    var shapeMask: DTB.ShapeStyle?
+    var colors: [CGColor]?
+    var locations: [NSNumber]?
+    var startPoint: CGPoint?
+    var endPoint: CGPoint?
+    var type: CAGradientLayerType?
+}
+```
+
+### TextStyle
+
+```swift
+public struct TextStyle {
+    var font: UIFont?
+    var textColor: UIColor?
+}
+```
+
+### ContainerStyle
+
+```swift
+public struct ContainerStyle {
+    var margin: UIEdgeInsets?
+    var padding: UIEdgeInsets?
+    var backgroundColor: UIColor?
+    var shape: DTB.ShapeStyle?
+    var gradient: DTB.GradientStyle?
+}
+```
+
+### ButtonStyle
+
+```swift
+public struct ButtonStyle {
+    var backgroundColor: UIColor?
+    var contentEdgeInsets: UIEdgeInsets?
+    var title: String?
+    var textColor: UIColor?
+    var font: UIFont?
+    var attributedText: NSAttributedString?
+    var image: UIImage?
+    var tintColor: UIColor?
+    var imageSize: CGSize?
+    var imageDirection: DTB.FourDirection?
+    var imageOffset: CGVector?
+    var shape: DTB.ShapeStyle?
+    var gradient: DTB.GradientStyle?
+}
+```
+
+`ButtonStyle` 同时承载「数据」（title / image）与「样式」，应用入口是 `DTB.Button.setConfig(_:for:)`。
+
+### LabelStyle
+
+```swift
+public struct LabelStyle {
+    var backgroundColor: UIColor?
+    var contentEdgeInsets: UIEdgeInsets?
+    var textColor: UIColor?
+    var font: UIFont?
+    var numberOfLines: Int?
+    var textAlignment: NSTextAlignment?
+    var shape: DTB.ShapeStyle?
+    var gradient: DTB.GradientStyle?
+}
+```
 
 ### DirectionStyle（EightDirection / FourDirection）
 
-> 源码: `Sources/Theme/Styles/DirectionStyle.swift`，原位于 `Sources/UIKit/DTBKit+UI.swift`
-
-方向枚举，从 UIKit 层迁入 Theme/Styles：
-
 ```swift
-// 顺时针入方向
-DTB.EightDirection.right       // 右
-DTB.EightDirection.bottomRight
-DTB.EightDirection.bottom
-DTB.EightDirection.bottomLeft
-DTB.EightDirection.left
-DTB.EightDirection.topLeft
-DTB.EightDirection.top
-DTB.EightDirection.topRight
-
-// 四方向（与 UIEdgeInsets 一致）
-DTB.FourDirection.top
-DTB.FourDirection.left
-DTB.FourDirection.bottom
-DTB.FourDirection.right
+public enum FourDirection: String, CaseIterable { case top, left, bottom, right }
+public enum EightDirection: String, CaseIterable {
+    case right, bottomRight, bottom, bottomLeft, left, topLeft, top, topRight
+}
 ```
+
+`FourDirection` 与 `UIEdgeInsets` 的方位一致，用于图片方向。
 
 ## 使用方式
 
-```swift
-// 通过样式配置 UI 组件
-button.dtb.apply(ButtonStyle.primary)
-label.dtb.apply(TextStyle.heading)
-container.dtb.apply(ContainerStyle.card)
-```
-
-## ThemeConfigFile
-
-主题可以从配置文件加载：
+### 视图应用
 
 ```swift
-// Theme/Theme/ThemeConfigFile.swift
-// 支持 JSON 或 plist 格式的主题配置
+shapeView.updateUI(shapeStyle)
+gradientView.updateUI(gradientStyle)
+containerView.updateUI(containerStyle)
+label.updateUI(labelStyle)
+
+button.setConfig(buttonStyle, for: .normal)
+button.setShape(shapeStyle, for: .normal)
+button.setGradient(gradientStyle, for: .normal)
 ```
 
-## SportTheme 资源包
+### 字典解析（高级）
+
+每种样式都有静态解析入口，参数与 Provider 的 `param` 同源：
 
 ```swift
-pod 'DTBKit/SportTheme'
+DTB.ShapeStyle.style(jsonDict)
+DTB.GradientStyle.style(jsonDict)
+DTB.TextStyle.style(jsonDict)
+DTB.ContainerStyle.style(jsonDict)
+DTB.ButtonStyle.style(jsonDict)
+DTB.LabelStyle.style(jsonDict)
 ```
 
-提供一套默认的运动主题资源（颜色、图标、TabBar 图片等）。位于 `Sources/Resources/SportTheme/`。
+### 从 Provider 取
+
+```swift
+let style = DTB.Providers.get(DTB.Providers.stylesKey)?.createLabelStyle("dtb.title")
+```
+
+## 样式 JSON
+
+| 文件 | 对应模型 |
+|---|---|
+| `shape_style.json` | `ShapeStyle` |
+| `gradient_style.json` | `GradientStyle` |
+| `text_style.json` | `TextStyle` |
+| `container_style.json` | `ContainerStyle` |
+| `button_style.json` | `ButtonStyle` |
+| `label_style.json` | `LabelStyle` |
+
+### SportTheme 资源包
+
+`Sources/Resources/SportTheme` 打包为 `DTBKitSportTheme.bundle`，包含上述 json、`colors.json`、`string_zh.json`、字体与 `Assets.xcassets`。使用时在 `setup(bundles:)` 里显式加入。
 
 ## 关联
-- [[theme]] — 颜色/字体/国际化基础
-- [[uikit]] — UIKit 组件使用了样式系统
+
+- [[theme]] — Provider 与 ThemeManager
+- [[uikit]] — `ShapeView` / `GradientView` / `ContainerView` / `Label` / `Button`

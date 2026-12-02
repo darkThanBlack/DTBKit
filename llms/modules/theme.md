@@ -1,19 +1,18 @@
-# Theme — 颜色/字体/图片/国际化
-
-> subspec: `DTBKit/Theme` | 源码: `Sources/Theme/` | 依赖: Core
+# Theme — 颜色 / 字体 / 图片 / 国际化
 
 ## 概述
 
-Theme 模块通过 Provider 模式提供可定制的主题系统。内置实现由 `ThemeManager` 统一持有和注册，业务可替换单个 Provider。
+`DTBKit/Theme` 依赖 `Core`。主题数据来自 bundle 链里的 JSON / 字体 / 图片资源，由 `ThemeManager` 统一加载，通过 Provider 暴露给业务；读取入口收束在 `Type.dtb(...)`。
 
 ## 子模块
 
-| 子模块 | Provider Key | 说明 |
-|--------|-------------|------|
-| Color | `Providers.colorKey` | 颜色系统 |
-| Font | `Providers.fontKey` | 字体系统 |
-| I18N | `Providers.stringKey` | 国际化字符串 |
-| Image | `Providers.localImageKey` | 本地图片（主题 bundle 链） |
+| 资源 | JSON / 文件 | Provider |
+|---|---|---|
+| 颜色 | `colors.json` | `ColorProvider` |
+| 国际化 | `string_zh.json` / `string_en.json` | `StringProvider` |
+| 字体 | `*.ttf` / `*.otf` | `FontProvider` |
+| 图片 | bundle / xcassets | `LocalImageProvider` |
+| 样式 | `shape_style.json` / `gradient_style.json` / `text_style.json` / `container_style.json` / `button_style.json` / `label_style.json` | `StylesProvider` |
 
 ## Color — 颜色系统
 
@@ -25,15 +24,31 @@ public protocol ColorProvider {
 }
 ```
 
-### DefaultColorProvider（默认实现）
+### DefaultColorProvider
 
-由 `ThemeManager` 持有，`setup` 时自动注册，业务无需手动注册。读取 bundle 链中的 `colors.json`，按 `ColorMode` 选择 light / dark。
+由 `ThemeManager` 持有，`setup` 时自动注册。读取 bundle 链中的 `colors.json`，按 `ColorMode`（light / dark）选择，缺失深色值时用 `luminanceInvertedColor()` 自动推算。key 缺失时会尝试按 HEX 解析。
 
 ### UIColor 扩展
 
 ```swift
-UIColor.dtb("dtb.bg")            // 颜色，失败回落 .red
-UIColor.dtb(nullable: "dtb.bg")  // 颜色，失败返回 nil
+UIColor.dtb("dtb.bg")              // 失败回落 .red
+UIColor.dtb(nullable: "dtb.bg")    // 失败返回 nil
+
+UIColor.dtb.hex("#FF0000")
+UIColor.dtb.hex(0xFF0000)
+UIColor.dtb.hex("#FF0000", alpha: 0.5)
+UIColor.dtb.hex(argb: "#80FF0000")
+UIColor.dtb.hex(rgba: "#FF000080")
+UIColor.dtb.anyHex("rgb.a 形式 / Int64 / String")
+```
+
+颜色实例判断：
+
+```swift
+color.dtb.isLight()                   // WCAG 2，阈值 0.5
+color.dtb.isDark()
+color.dtb.luminance()                 // CIE 1931 相对亮度
+color.dtb.luminanceInvertedColor()    // 保持色相的亮度反转
 ```
 
 ## Font — 字体系统
@@ -46,17 +61,13 @@ public protocol FontProvider {
 }
 ```
 
-### FontStyle
+### DefaultFontProvider
+
+扫描 bundle 链中的 `.ttf` / `.otf` 并注册；同名只注册一次。支持从字典参数构造：
 
 ```swift
-public struct FontStyle {
-    // 预定义样式枚举或结构
-}
+["size": 13.0, "weight": "medium", "name": "Lora"]
 ```
-
-### DefaultFontProvider（默认实现）
-
-由 `ThemeManager` 持有，`setup` 时自动注册。负责扫描 bundle 链中的 `.ttf` / `.otf` 并完成注册。
 
 ### UIFont 扩展
 
@@ -64,6 +75,16 @@ public struct FontStyle {
 UIFont.dtb(size: 13.0, weight: .regular, name: "Lora")
 UIFont.dtb(["size": 13.0, "weight": "medium"])
 ```
+
+### UIFont.Weight 扩展
+
+```swift
+UIFont.Weight.dtb("semibold")     // → UIFont.Weight?
+UIFont.Weight.dtb(0.5)            // → UIFont.Weight?
+UIFont.Weight.medium.dtb.variant() // → "Medium"
+```
+
+`variant()` 规则为 `fontname-variant.extension`，未知值回落到原始数值字符串。
 
 ## I18N — 国际化
 
@@ -76,61 +97,82 @@ public protocol StringProvider {
 }
 ```
 
-### DefaultI18NProvider（默认实现）
+### DefaultI18NProvider
 
-由 `ThemeManager` 持有，`setup` 时自动注册。解析 `string_<language>.json`，按 `LanguageMode` 选择当前语言。
+读取 `string_<language>.json`，按 `LanguageMode` 选择当前语言；缺失时返回空串。
 
 ### String 扩展
 
 ```swift
-String.dtb("dtb.common.hint")              // → String
-String.dtb(format: "dtb.deep.disk.load.time", "12:00")
+String.dtb("dtb.common.hint")                                  // → String
+String.dtb(format: "dtb.deep.disk.load.time", "12:00")         // → String
 ```
 
 ## Image — 图片管理
 
 ### LocalImageProvider
 
-本地图片加载协议。
+```swift
+public protocol LocalImageProvider {
+    func create(_ param: Any?, bundle: Any?) -> UIImage?
+}
+```
 
-远程加载（`RemoteImageProvider` / `ImageViewSetImageProvider` / `ButtonSetImageProvider`）与主题无关，位于 Basic 模块，见 [[basic]]。
+按 bundle 链顺序查找，先命中先用；`param` 支持图片名或文件 URL，`bundle` 可指定优先搜索的 bundle。
 
 ### UIImage 扩展
 
 ```swift
-UIImage.dtb.local("dtb.circle")   // 本地图，bundle 可空
+UIImage.dtb.local("icon")                  // → UIImage?
+UIImage.dtb.local(path, bundle: bundle)    // → UIImage?
 ```
+
+远程加载见 [[basic]] 的 `UIImage.dtb.remote` 与 [[third-party]]。
 
 ## ThemeManager
 
-业务只需要接触 `ThemeManager`：
-
 ```swift
-// bundle 链：按应用顺序排列，后面的覆盖前面的
-// 必须显式包含 Bundle.main，否则主工程资源不参与
-DTB.ThemeManager.shared.setup(bundles: [主题包, Bundle.main])
+DTB.ThemeManager.shared.setup(bundles: [Bundle.dtb("DTBKitSportTheme"), Bundle.main].compactMap { $0 })
 
-// 色彩模式：followSystem / light / dark
+DTB.ThemeManager.shared.context             // DTB.ThemeContext
+DTB.ThemeManager.shared.bundles             // [Bundle]
+DTB.ThemeManager.shared.debugSnapshot       // DTB.ThemeSnapshot
+
+DTB.ThemeManager.shared.updateContext(ctx)
 DTB.ThemeManager.shared.update(colorMode: .dark)
-
-// 语言：followSystem / zh / en
-DTB.ThemeManager.shared.update(language: .zh)
-
-// 全量刷新
+DTB.ThemeManager.shared.update(language: .en)
 DTB.ThemeManager.shared.reloadData()
 ```
 
-`setup` 会自动注册内置的 Color / Font / I18N / Style / LocalImage Provider。
+规则：
 
-### 替换单个 Provider
+- `bundles` 越靠后优先级越高（后覆盖）；必须显式包含 `Bundle.main`
+- `reloadData()` 顺序固定：颜色 → 字符串 → 字体 → 样式（样式解析依赖前两者）
+- `updateContext` / `update(colorMode:)` 会把上下文写入 `UserDefaults`
 
-内置实现只负责默认值；业务可在 `setup` 之后注册自定义 Provider 覆盖对应 key：
+### ThemeContext
 
 ```swift
-DTB.Providers.register(MyColorProvider(), key: DTB.Providers.colorKey)
+public struct ThemeContext: Codable {
+    public var colorMode: ColorMode       // .followSystem / .light / .dark
+    public var language: LanguageMode     // .followSystem / .zh / .en
+}
 ```
 
+### ThemeSnapshot
+
+```swift
+DTB.ThemeSnapshot(
+    colors: [String: [String: UIColor]],
+    strings: [String: [String: String]],
+    fonts: Set<String>,
+    styles: [String: [String: Any]]
+)
+```
+
+`debugSnapshot` 供调试 / 画廊读取解析结果，不要把它当作业务数据源。
+
 ## 关联
-- [[theme-styles]] — 样式系统（基于 Theme 构建）
-- [[../concepts/provider]] — Provider 模式原理
-- [[third-party]] — Kingfisher/SDWebImage 实现了远程图片协议
+
+- [[theme-styles]] — 样式模型与解析
+- [[../concepts/provider]] — Provider 注册

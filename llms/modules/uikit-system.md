@@ -1,42 +1,59 @@
 # UIKit — 系统交互
 
-> subspec: `DTBKit/UIKit` | 依赖: Basic + SportTheme
-> 
-> **注意**: Window/Scene Provider 的源码已移至 `Sources/Basic/Window/`，但 API 仍在此处统一说明。
-
 ## Alert — 弹窗
+
+### 数据模型
+
+```swift
+public struct AlertAction {
+    public var title: String?
+    public var handler: ((Self) -> Void)?
+    public var extra: Any?
+}
+
+public struct Alert {
+    public var title: String?
+    public var message: String?
+    public var actions: [AlertAction]
+    public var extra: Any?
+}
+
+public struct AttributeAlertAction { /* title: NSAttributedString? */ }
+public struct AttributeAlert { /* title / message: NSAttributedString? */ }
+```
+
+`Alert` / `AttributeAlert` 两套分离：一个是纯字符串，一个是富文本。
 
 ### AlertProvider 协议
 
 ```swift
 public protocol AlertProvider {
-    func show(alert: AlertCreater)
+    func showAlert(on viewController: UIViewController?, param: Any?)
 }
 ```
 
-### AlertCreater
+`param` 是 `Any?`：`as? Alert` / `as? AttributeAlert` 走默认弹窗，`as? UIViewController` 则直接 present 自定义页面。
+
+### 调用
 
 ```swift
-let alert = DTB.AlertCreater()
-    .title("提示")
-    .message("确定要删除吗？")
-    .addAction(
-        DTB.AlertActionCreater()
-            .title("取消")
-            .style(.cancel)
-    )
-    .addAction(
-        DTB.AlertActionCreater()
-            .title("确定")
-            .style(.destructive)
-            .handler { ... }
-    )
+// 静态：默认取当前 topMost
+UIViewController.dtb.showAlert(param: DTB.Alert(
+    title: "提示",
+    message: "确定吗？",
+    actions: [
+        .init(title: "取消"),
+        .init(title: "确定", handler: { _ in })
+    ]
+))
 
-// 显示
-alert.show()  // 使用已注册的 AlertProvider
+// 实例：指定弹出的 VC
+vc.dtb.showAlert(DTB.Alert(title: "提示"))
 ```
 
-### DefaultAlertProvider
+### DefaultAlertProvider / DefaultAlertViewController
+
+默认实现是居中卡片（仿 `UIAlertController(.alert)`），由 `ThemeManager` 之外显式注册：
 
 ```swift
 DTB.Providers.register(DTB.DefaultAlertProvider(), key: DTB.Providers.alertKey)
@@ -44,67 +61,119 @@ DTB.Providers.register(DTB.DefaultAlertProvider(), key: DTB.Providers.alertKey)
 
 ## HUD — 加载指示器
 
-### HUDProvider 协议
-
 ```swift
 public protocol HUDProvider {
-    func show(message: String?)
-    func hide()
+    func showHUD(on view: UIView?, param: Any?)
+    func hideHUD(on view: UIView?, param: Any?)
 }
 ```
 
-### DefaultHUDProvider
+调用：
+
+```swift
+// 静态：可指定宿主 view
+UIView.dtb.showHUD(on: view, param: "加载中...")
+UIView.dtb.hideHUD(on: view)
+
+// 实例链式
+view.dtb.showHUD("加载中...")
+view.dtb.hideHUD()
+```
+
+默认实现：
 
 ```swift
 DTB.Providers.register(DTB.DefaultHUDProvider(), key: DTB.Providers.hudKey)
 ```
 
-使用：
-```swift
-// 框架内部通过 Provider 调用
-DTB.Providers.get(DTB.Providers.hudKey)?.show(message: "加载中...")
-DTB.Providers.get(DTB.Providers.hudKey)?.hide()
-```
-
 ## Toast — 轻提示
-
-### ToastProvider 协议
 
 ```swift
 public protocol ToastProvider {
-    func show(message: String)
+    func toast(on view: UIView?, param: Any?)
 }
 ```
 
-### DefaultToastProvider
+```swift
+UIView.dtb.toast("完成")
+view.dtb.toast("完成")
+
+DTB.Providers.register(DTB.DefaultToastProvider(), key: DTB.Providers.toastKey)
+```
+
+## 转场容器
+
+三个 `open class` 模板：scrim、遮罩点击、自定义转场由基类负责，子类只填 `contentView`。
+
+| 类 | 形态 | 可覆写 / 可读 |
+|---|---|---|
+| `BaseAlertViewController` | 居中缩放 | `contentView` / `maskTapView` / `maskTapEventHandler` |
+| `BasePresentFitViewController` | 底部上滑、高度 fit 内容 | `contentView` / 遮罩点击 |
+| `BaseSideBarViewController` | 左侧抽屉 | `contentView` / `widthRatio`（默认 0.85） |
+
+配套动画与 presentation：
 
 ```swift
-DTB.Providers.register(DTB.DefaultToastProvider(), key: DTB.Providers.toastKey)
+DTB.AlertAnimation
+DTB.PresentAnimation
+DTB.SideBarAnimation
+DTB.AlertPresentationController
+DTB.AlertTransitioningHandler
 ```
 
 ## 导航与页面结构
 
-### 系统模式
+### SimpleNavigationBar
 
 ```swift
-DTB.SystemNavigationController   // 系统导航控制器
-DTB.SystemTabBarController       // 系统 TabBar 控制器
+setupNavigatonBar(with: DTB.SimpleNavigationBar.Config(
+    theme: .pure,           // .pure / .gradient / .clear
+    title: "标题",
+    leftStyle: .pop,        // .pop / .dismiss / .popAndDismiss
+    rightStyle: .more,      // .more
+    popHandler: nil,
+    dismissHandler: nil,
+    moreHandler: nil
+))
+
+navigationBar.update(with: config)
+navigationBar.getStatusBarStyle()     // → UIStatusBarStyle
 ```
 
-### 自定义模式
+协议：
 
 ```swift
-DTB.CustomNavigationController   // 自定义导航控制器
-DTB.CustomTabBarController       // 自定义 TabBar 控制器
-DTB.SimpleTabBar                 // 简易 TabBar
+public protocol CustomNavigationBar
+public protocol CustomNavigationBarHandler
+public protocol SimpleNavigationBarHandler: CustomNavigationBarHandler where BarType == DTB.SimpleNavigationBar
 ```
 
-### 导航栏
+`BaseViewController` 已遵循 `SimpleNavigationBarHandler`。
+
+### TabBar
 
 ```swift
-DTB.SimpleNavigationBar          // 简易导航栏
-// CustomNavigationBarHandler    — 自定义导航栏处理器
+// 系统模式
+let tab = DTB.SystemTabBarController()
+tab.setupTabBar(tabBarData)
+tab.setupTabBarItems(items)
+
+// 自定义模式
+let custom = DTB.CustomTabBarController(customTabBar: bar)
+custom.setupTabBar(tabBarData)
+custom.setupTabBarItems(items)
+custom.setCustomTabBarHidden(true, animated: true)
 ```
+
+数据协议：
+
+```swift
+public protocol TabBarData
+public protocol TabBarItemData
+public protocol CustomTabBarProvider: UIView
+```
+
+模型：`DTB.TabBarModel` / `DTB.TabBarItemModel`。
 
 ## WebView
 
@@ -112,84 +181,57 @@ DTB.SimpleNavigationBar          // 简易导航栏
 
 ```swift
 let webView = DTB.WebView()
-webView.load(URL(string: "https://...")!)
+webView.loadURL("https://example.com")
+webView.register(plugin)
+webView.remove(identifier: "plugin.id")
+webView.plugins     // [WebViewPlugin]
+```
+
+### WebViewPlugin
+
+```swift
+public protocol WebViewPlugin: AnyObject {
+    var identifier: String { get }
+    var priority: Int { get }
+    func didMoveToSuperview(in webView: WKWebView)
+    func didMoveToWindow(in webView: WKWebView)
+    func willMoveToSuperview(_ newSuperview: UIView?, in webView: WKWebView)
+    func shouldAllowNavigation(_ action: WKNavigationAction, in webView: WKWebView) -> Bool
+    func shouldAllowNavigationResponse(_ response: WKNavigationResponse, in webView: WKWebView) -> Bool
+    // 其余 WKNavigationDelegate 生命周期回调
+}
+```
+
+内置插件：
+
+```swift
+DTB.EmptyPageWebPlugin
+DTB.MJRefreshWebPlugin
+DTB.ProgressWebPlugin
+DTB.SystemAlertWebPlugin
+DTB.SystemHUDWebPlugin
+DTB.TerminateWebPlugin
+DTB.TitleWebPlugin
+DTB.UserAgentWebPlugin
 ```
 
 ### JSBridge
 
 ```swift
-// JSBridgePlugin — 插件协议
-// JSBridgeVO     — 数据传输对象
-
-// 注册自定义 JS 桥接插件
-webView.register(plugin: MyPlugin())
-```
-
-### WebPlugin 系列
-
-内置的 WebView 插件：
-
-| 插件 | 说明 |
-|------|------|
-| `EmptyPageWebPlugin` | 空白页处理 |
-| `MJRefreshWebPlugin` | 下拉刷新 |
-| `ProgressWebPlugin` | 加载进度条 |
-| `SystemAlertWebPlugin` | 系统弹窗 |
-| `SystemHUDWebPlugin` | 加载指示器 |
-| `TerminateWebPlugin` | 页面关闭 |
-| `TitleWebPlugin` | 页面标题 |
-| `UserAgentWebPlugin` | UserAgent |
-| `WebViewPlugin` | 基础插件协议 |
-
-## Window/Scene
-
-> 源码已从 `Sources/UIKit/Window/` 移至 `Sources/Basic/Window/`，但 API 不变。
-
-### WindowProvider
-
-```swift
-extension DTB.Providers {
-    public protocol WindowProvider {
-        func keyWindow() -> UIWindow?
-    }
+public protocol JSBridgePlugin {
+    static func funcName() -> String
+    associatedtype ParamsType: Codable
+    static func receiveCall(_ controller: UIViewController?, view: WKWebView?, params: ParamsType?, callback: ((_ result: Any?) -> Void)?)
 }
 
-// 使用入口（DTB.StaticWrapper）
-UIWindow.dtb.keyWindow()    // → UIWindow?
+let handler = DTB.JSBridgeHandler(inject: controller, view: webView)
+handler.register(receive: MyPlugin.self)
+handler.callTest()
 ```
 
-注册：
-```swift
-DTB.Providers.register(
-    DTB.DefaultWindowProvider(window),
-    key: DTB.Providers.windowKey
-)
-```
-
-`DefaultWindowProvider` 提供了三级降级查找：iOS 15+ Scene keyWindow → iOS 13+ Scene windows → UIApplication.shared.keyWindow。
-
-### SceneProvider
-
-```swift
-extension DTB.Providers {
-    public protocol SceneProvider {
-        func keyWindowScene() -> UIWindowScene?
-    }
-}
-
-// 使用入口（DTB.StaticWrapper）
-UIWindowScene.dtb.keyWindowScene()  // → UIWindowScene?
-```
-
-注册：
-```swift
-DTB.Providers.register(
-    DTB.DefaultSceneProvider(scene),
-    key: DTB.Providers.sceneKey
-)
-```
+`DTB.JSBridgeVO` 提供 JS 侧的 `success` / `message` / `code` / `result` 结构。`JSBridgeHandler` 依赖 `WKWebViewJavascriptBridge`，该模块不存在时不可用。
 
 ## 关联
-- [[../concepts/provider]] — Alert/HUD/Toast/Window 都使用 Provider 模式
-- [[uikit]] — 基础 UI 组件
-- [[../factory]] — 系统类型构造入口
+
+- [[uikit]] — 组件与视图
+- [[../concepts/provider]] — Provider 注册

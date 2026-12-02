@@ -1,63 +1,36 @@
 # Core 模块
 
-> subspec: `DTBKit/Core` | 源码: `Sources/Core/` | 依赖: 无
-
 ## 概述
 
-Core 是 DTBKit 的最底层模块，定义了命名空间系统、DTB.Wrapper 类型和基础设施。所有其他模块都依赖 Core。
+最小依赖层，只依赖 Foundation / CoreGraphics。提供命名空间、全局单例、Provider 注册与可选值校验。
 
 ## 核心类型
 
-### DTB 枚举
+### DTB
 
 ```swift
 public enum DTB {}
-
-// 全局入口
-DTB.app        // → AppManager，内存字典 + 应用信息
-DTB.console    // → ConsoleManager，日志打印
-DTB.any        // → AnyConvert，Any 安全转换
 ```
 
-三个入口都定义在 `DTBKit+Core.swift` 中。其他模块会向 `DTB` 添加更多静态入口。
+命名空间根。`DTB.app`、`DTB.console`、`DTB.config`（Basic）、`DTB.any` 都是它的静态成员。
 
 ### DTB.Wrapper / DTB.StaticWrapper
 
-```swift
-DTB.Wrapper<Base>        // 实例包装器，通过 object.dtb 获取
-DTB.StaticWrapper<T>     // 静态包装器，通过 Type.dtb 获取
-```
-
-详见 [[../concepts/namespace]]。
+见 [[../concepts/namespace]]。
 
 ### ConstKey\<T\>
 
 ```swift
-public struct ConstKey<T> {
-    public let key_: String       // 唯一标识符（UUID）
+public struct ConstKey<ValueType> {
+    public let key_: String
+    public init(_ key: String = UUID().uuidString)
 }
 ```
 
-Provider 注册的键。泛型参数 `T` 保证类型安全。
+类型安全的键。用于 Provider 注册、`UserDefaults`、`AppManager`：
 
 ```swift
-// 创建
-let key = DTB.ConstKey<MyProtocol>()
-
-// 作为 Provider Key（通常定义为静态常量）
-extension DTB.Providers {
-    public static let hudKey = DTB.ConstKey<HUDProvider>()
-}
-```
-
-### Notifications
-
-```swift
-extension DTB {
-    public enum Notifications {
-        // 各模块在此扩展通知名称
-    }
-}
+let key = DTB.ConstKey<[URL]>("dtb.all.bundles.url")
 ```
 
 ### AppManager
@@ -65,66 +38,67 @@ extension DTB {
 ```swift
 public final class AppManager {
     public static let shared = AppManager()
-    
-    // 存储
-    func set<T>(_ value: T?, key: ConstKey<T>)
-    func get<T>(_ key: ConstKey<T>) -> T?
-    
-    // 版本号 (CFBundleShortVersionString)
-    var version: String { get }
-    // 构建号 (CFBundleVersion)
-    var build: String { get }
-    // 调试模式判断
-    func isDebug() -> Bool
+    public func get<Value>(_ key: DTB.ConstKey<Value>) -> Value?
+    public func set<Value>(_ value: Value?, key: DTB.ConstKey<Value>)
+    public func getWeak<Value: AnyObject>(_ key: DTB.ConstKey<Value>) -> Value?
+    public func setWeak<Value: AnyObject>(_ value: Value?, key: DTB.ConstKey<Value>)
 }
 ```
 
-线程安全的内存 KV 存储。底层是 `[String: Any]` 字典 + 信号量锁。
+内存级键值存储。Basic 模块为它补充了 `isDebug()`、`displayName`、`version`、`build`。
 
 ### ConsoleManager
 
 ```swift
-public final class ConsoleManager {
-    public static let shared = ConsoleManager()
-    
-    func log(_ items: Any..., separator: String = " ", terminator: String = "\n")
-    func dump(_ items: Any..., separator: String = " ", terminator: String = "\n")
+DTB.console.log(...)
+DTB.console.error(...)
+DTB.console.assert(...)
+```
+
+输出由 `ConsoleProvider` 接管；未注册时走默认实现。
+
+```swift
+public protocol ConsoleProvider: AnyObject {
+    func log(_ item: Any, file: String, line: Int, function: String)
+    func error(_ item: Any?, file: String, line: Int, function: String)
+    func assert(_ item: Any?, file: String, line: Int, function: String)
 }
 ```
 
-`print` 的替代品。debug 模式下输出，release 模式静默。
+注册：
+
+```swift
+DTB.Providers.register(MyConsoleProvider(), key: DTB.Providers.consoleKey)
+```
 
 ### Weaker
 
-弱引用包装器，用于集合中持有弱引用对象。
-
 ```swift
-public struct Weaker<T: AnyObject> {
-    public weak var object: T?
+public class Weaker<T: AnyObject> {
+    public weak var value: T?
+    public init(_ value: T? = nil)
 }
 ```
 
+让容器可以持有弱引用（数组 / 字典里放 `Weaker`）。
+
 ### AnyConvert（DTB.any）
 
-从 `Any?` 安全转换为具体类型。多形态输入：整数 / 浮点 / `String` / `NSNumber`，失败返回 `nil`。
-
 ```swift
-DTB.any.int64(value)          // → Int64?
-DTB.any.int(value)            // → Int?
-DTB.any.double(value)         // → Double?
-DTB.any.cgFloat(value)        // → CGFloat?
+DTB.any.int64(value)
+DTB.any.int(value)
+DTB.any.double(value)
+DTB.any.cgFloat(value)
 ```
 
-`uiEdgeInsets` / `cgSize` / `cgVector` 在 Theme 模块以扩展提供，调用方式相同。
+把 `Any?` 宽松转成具体数值；失败返回 `nil`。Theme / UIKit 模块为它追加了 `uiEdgeInsets` / `cgSize` / `cgVector` / `rectCorner` / 文本与图层枚举的解析。
 
 ### OptionalCheckable / NumberCheckable
 
-对象的「空」与数字的「无效」是两个概念，协议只承诺「能判断可用性 + 有默认值」：
-
 ```swift
 public protocol OptionalCheckable {
-    static func dtb_defaultValue() -> Self   // nil / 无效时的值
-    func dtb_isInvalid() -> Bool             // 非 nil 前提下是否不可用
+    static func dtb_defaultValue() -> Self
+    func dtb_isInvalid() -> Bool
 }
 
 public protocol NumberCheckable: OptionalCheckable {
@@ -134,55 +108,47 @@ public protocol NumberCheckable: OptionalCheckable {
 }
 ```
 
-| 类型 | `dtb_isInvalid()` | `dtb_defaultValue()` |
-|---|---|---|
-| `String` / `Array` / `Dictionary` / `Set` | `isEmpty` | `""` / `[]` / `[:]` |
-| `Int` / `Int8` … `Int64` | 恒 `false`（只有 nil 缺失） | `0` |
-| `Float` / `Double` | `!isFinite`（NaN / inf） | `0` |
+内置遵守者：
+
+| 协议 | 类型 |
+|---|---|
+| `OptionalCheckable` | `String` `Dictionary` `Array` `Set` `CGSize` `CGRect` `NSRange` |
+| `NumberCheckable` | `Int` `Int8` `Int16` `Int32` `Int64` `Float` `Double` |
 
 ### Optional 扩展
 
-兜底与判定直接挂在 `Optional` 上，统一 `dtb_` 前缀：
-
 ```swift
-let a: String? = nil
-a.dtb_or()                  // ""（nil / 无效 → 默认值）
-a.dtb_or("兜底")            // 显式兜底
-a.dtb_isInvalid()           // nil / 无效 → true
-a.dtb_isValid()             // 非 nil 且有效 → true
+let name: String? = nil
+name.dtb_or("default")      // → String（无效时用默认值）
+name.dtb_isInvalid()        // → Bool
+name.dtb_isValid()          // → Bool
 
-// 数字
-let d: Double? = .nan
-d.dtb_isInvalidOrZero()     // nil / 无效 / 0
-d.dtb_isPositive()          // 有效且 > 0
-d.dtb_isNegative()          // 有效且 < 0
+let count: Int? = nil
+count.dtb_isInvalidOrZero() // → Bool
+count.dtb_isPositive()      // → Bool
+count.dtb_isNegative()      // → Bool
 ```
 
-与 `DTB.any` 组合：
+### Notifications
 
 ```swift
-DTB.any.int64(dict["width"]).dtb_or()   // Int64
+public enum DTB.Notifications {}
 ```
 
-> 为什么没有 `a?.dtb.dtb_or()`：`?` 之后整条链恒为 `Optional`，成员查找落在 `DTB.Wrapper` 上，
-> 只有已成型的 `Optional` 能命中扩展。
+`NSNotification.Name` 的命名空间。UIKit 模块在其中定义了 `appNeedRestart`。
 
 ## 使用示例
 
 ```swift
-// 存储自定义数据
-let key = DTB.ConstKey<String>()
-DTB.app.set("hello", key: key)
-let value: String? = DTB.app.get(key)
+DTB.console.log("start")
 
-// 日志（仅在 debug 模式下输出）
-DTB.console.log("当前版本:", DTB.app.version)
+let cached = DTB.app.get(myKey) ?? []
+DTB.app.set(cached, key: myKey)
 
-// Provider 注册
-DTB.Providers.register(myProvider, key: DTB.Providers.hudKey)
-let provider = DTB.Providers.get(DTB.Providers.hudKey)
+let port = DTB.any.int(json["port"]) ?? 8080
 ```
 
 ## 关联
-- [[../concepts/namespace]] — 命名空间系统详细说明
-- [[../concepts/provider]] — Provider 机制详细说明
+
+- [[../concepts/namespace]] · [[../concepts/provider]]
+- [[basic]] — `DTB.config` 与 `AppManager` 扩展

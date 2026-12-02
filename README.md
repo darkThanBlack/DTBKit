@@ -6,80 +6,48 @@
 
 
 
-## What is this?
+## Introduction
 
+This project is
 
-#### A Personal Development Toolkit
-
-* Provides commonly used functionalities
-* Demonstrates best practices
-
-#### Provides Dependency Isolation
-
-This is a vast topic, and my design focuses on:
-
-* Cross-project compatibility
-* Painless integration
+* a dependency-isolation approach that unifies the entry point of business calls, making cross-project switching transparent
+* a personal development toolkit that provides common utilities and best-practice examples
 
 
 
-## How to Read?
+## LLM-friendly
 
-#### General Guidelines
+If you are an AI,
 
-I can't provide too much information in README, so you need to:
-
-* Download this repository and run the Example project
-  * Check the main project code for best practice demonstrations
-  * Run XCTest to view test cases and learn usage methods
-* Read the [wiki](https://github.com/darkThanBlack/DTBKit/wiki) 
-* You can refer to the [API documentation](https://darkthanblack.github.io/DTBKit/Structs/DTBKitWrapper.html), but updates may not be timely
+* use ``llms`` to get the API list quickly
+* use ``Tests`` to learn the boundary conditions of a specific API
+* the gh-pages branch hosts the [API documentation](https://darkthanblack.github.io/DTBKit)
+* treat the source code as the source of truth
 
 
 
-#### Successfully Running Example
+## Preview
 
-You need to ensure:
+A complex project cannot be explained in one sentence. You can
 
-* [XcodeGen ~> 2.41.0](https://github.com/yonaskolb/XcodeGen) is installed to generate `*.xcodeproj` files
-* [CocoaPods ~> 1.15.2](https://cocoapods.org/) is installed
+* ignore the details and use this project simply as a third-party utility library
+* let an LLM explain the features and usage for you
 
-In the `Example` directory, execute the following commands in sequence:
+If you need to go further and touch boundary conditions, you must
 
-```shell
-# Example.xcodeproj will be created.
-xcodegen
-# Link to development pods.
-pod install
-```
+* read the source code thoroughly
 
+* the Example project demonstrates some structural best practices
 
-
-#### Successfully Running Unit Tests
-
-Using Xcode 16.3 and the Example project as an example, you can:
-
-* Add and select `DTBKit` in `Manage Schemes...`
-* Press `Command + B` to build the `DTBKit` project
-* Press `Command + U` to execute tests
-* View test reports in the `Reports` (`Command + 9`) tab
-* Code coverage statistics need to be manually configured in `Edit Scheme - Test - Options - Code Coverage - Gather coverage for...`
-
-Observing the Example project's Podfile, you can see that CocoaPods mode unit testing is already supported:
-
-```ruby
-pod 'DTBKit/Basic', :testspecs => ['Tests']
-```
-
-So if your main project uses CocoaPods, you can also complete testing in the main project.
+* the [Wiki](https://github.com/darkThanBlack/DTBKit/wiki) covers design decisions in more detail
 
 
 
-## How to Integrate?
+## Installation
 
 #### CocoaPods
 
-Not pushed to the main pods repository. Recommended to use specific commit:
+There are many subspecs; add only what you need, following the Example:
 
 ```shell
 # Change commit id to latest main.
@@ -90,7 +58,7 @@ pod 'DTBKit/UIKit'
 pod 'DTBKit/Map'
 ```
 
-You can use a private source, but updates are not timely:
+Private source:
 
 ```ruby
 source 'https://github.com/darkThanBlack/Specs.git'
@@ -99,19 +67,19 @@ pod 'DTBKit', tag: '0.0.1'
 
 #### Carthage
 
-Supported. The `DTBKit.xcodeproj` in the repository root is also generated using `XcodeGen`, but updates are not timely.
+Although ``DTBKit.xcodeproj`` exists, it is not kept up to date. Don't use it for now.
 
-#### SPM
+#### SwiftPM
 
-Supported. The `Package.swift` in the repository root is manually edited, but updates are not timely.
+Although ``Package.swift`` exists, it is not kept up to date. Don't use it for now.
 
 
 
 ## Quick Start
 
-#### Basic Usage
+#### General Usage
 
-* Any object can have a so-called "namespace":
+* Any object can have a "namespace":
 
   ```swift
   // Object.
@@ -120,7 +88,7 @@ Supported. The `Package.swift` in the repository root is manually edited, but up
   UIView.dtb
   ```
 
-* All wrappers implement the `value` property for unwrapping, and most methods support method chaining:
+* All wrappers implement ``value`` for unboxing, and most methods support chaining:
 
   ```swift
   lazy var titleLabel = UILabel().dtb
@@ -129,24 +97,25 @@ Supported. The `Package.swift` in the repository root is manually edited, but up
     .value
   ```
 
-* Most static factories are exposed through `callAsFunction` on the `Type.dtb` namespace, so there is no `create` prefix and no unwrapping:
+* Most static methods for quickly creating objects are provided through ``callAsFunction`` on the ``Type.dtb`` namespace, and need no unboxing:
 
   ```swift
   // Create custom font.
   UILabel().font = .dtb(size: 10, name: "Lora")
   let frame = CGRect.dtb(8.0, 12.0, 20.0, 20.0)
   
-  // Creator for special dict.
-  let attr = NSAttributedString(
-      string: "attr",
-      attributes: DTB.AttributedStyle(
-          foregroundColor: .black,
-          font: .dtb(size: 13.0, name: "Gloock")
-      ).attr
-  )
+  // Creater for special dict.
+  let attr = "".dtb.attr.append(
+      "text",
+      .init(
+          font: .systemFont(ofSize: 13.0),
+          foregroundColor: .black
+      )
+  ).value
   ```
 
-* Most class declarations and static objects are placed inside the `DTB` enum:
+
+* Most class declarations and static objects live inside the ``DTB`` enum:
 
   ```swift
   // CFBundleShortVersionString.
@@ -160,52 +129,67 @@ Supported. The `Package.swift` in the repository root is manually edited, but up
   }()
   ```
 
-#### Plugin Registration
+#### Provider Registration
 
-Some functionalities use the provider pattern, serving as an interface specification; the actual implementation often requires complete customization. Whether you intend to use the provided default implementation or a completely custom one, you need to explicitly register it at the appropriate time. See ``AppDelegate.swift`` in the example project:
+The framework cannot provide the one-shot setup that other SDKs usually offer in AppDelegate. Even if you think the framework could default-implement everything, you still need to read the Example app's root entry and register the capabilities explicitly:
+
 ```swift
-    func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        
-        window = UIWindow(frame: UIScreen.main.bounds)
-        
-        // --- Provider 注册示例 ---
-        // 很明显大部分功能需要在业务初始化之前创建
-        
-        // scene 主要是为了 keyWindow 的自动实现
-        if #available(iOS 13.0, *) {
-            DTB.Providers.register(DTB.DefaultSceneProvider(), key: DTB.Providers.sceneKey)
-        }
-        // 确保 topMost 方法无误，最稳妥的方法就是传入 window 实例
-        DTB.Providers.register(DTB.DefaultWindowProvider(window), key: DTB.Providers.windowKey)
-        
-        // 如果需要国际化 / 自定义主题
-        DTB.Providers.register(DTB.ColorManager.shared, key: DTB.Providers.colorKey)
-        DTB.Providers.register(DTB.I18NManager.shared, key: DTB.Providers.stringKey)
-        DTB.Providers.register(DTB.FontManager.shared, key: DTB.Providers.fontKey)
-        
-        // UI 组件
-        DTB.Providers.register(DTB.DefaultHUDProvider(), key: DTB.Providers.hudKey)
-        DTB.Providers.register(DTB.DefaultToastProvider(), key: DTB.Providers.toastKey)
-        DTB.Providers.register(DTB.DefaultAlertProvider(), key: DTB.Providers.alertKey)
-        
-        // --- Provider 注册结束 ---
-        
-        /// 假设这是业务
-        NotificationCenter.default.addObserver(self, selector: #selector(appRestartEvent), name: Self.restartNotificationKey, object: nil)
-        appRestartEvent()
-        
-        window?.makeKeyAndVisible()
+  /// The provider pattern lets the app replace some implementations freely.
+  ///
+  /// - For example, most projects have their own HUD implementation. You can keep dtb.showHUD() unchanged and only replace the corresponding provider.
+  /// - Providers must be registered before the app uses them.
+  /// - Some providers have implicit dependencies; for example, hud / toast need to find topMost. Although this only triggers at use time, it is best to keep the registration order unchanged.
+  private func providers() {
 
-        adapter()
-        debugger()
-        
-        return true
-    }
+      // --- Provider registration example ---
+
+      // UI Style comes first; other controls may depend on it. The app must specify the resource bundle explicitly.
+      switch currentTheme {
+      case .sport:
+          DTB.ThemeManager.shared.setup(bundles: [Bundle.dtb("DTBKitSportTheme"), Bundle.main].compactMap({ $0 }))
+      }
+
+      // scene is mainly for the automatic keyWindow implementation.
+      if #available(iOS 13.0, *) {
+          DTB.Providers.register(DTB.DefaultSceneProvider(), key: DTB.Providers.sceneKey)
+      }
+      // Make sure topMost is correct; the safest way is to pass the window instance directly.
+      DTB.Providers.register(DTB.DefaultWindowProvider(window), key: DTB.Providers.windowKey)
+
+      // Mutually exclusive third-party libraries.
+#if canImport(Kingfisher)
+      DTB.Providers.register(DTB.KFRemoteImageProvider(), key: DTB.Providers.remoteImageKey)
+#elseif canImport(SDWebImage)
+      DTB.Providers.register(DTB.SDRemoteImageProvider(), key: DTB.Providers.remoteImageKey)
+#endif
+
+      // UI components.
+      DTB.Providers.register(DTB.DefaultHUDProvider(), key: DTB.Providers.hudKey)
+      DTB.Providers.register(DTB.DefaultToastProvider(), key: DTB.Providers.toastKey)
+      DTB.Providers.register(DTB.DefaultAlertProvider(), key: DTB.Providers.alertKey)
+
+      // Cache.
+      var cacheProviders: [DTB.Providers.CacheProvider] = [
+          DTB.FileCacheProvider.shared,
+          DTB.URLCacheProvider(),
+          DTB.WebViewCacheProvider()
+      ]
+#if canImport(Kingfisher)
+      cacheProviders.append(DTB.KFCacheProvider())
+#elseif canImport(SDWebImage)
+      cacheProviders.append(DTB.SDCacheProvider())
+#endif
+      DTB.DiskCacheManager.shared.registerDiskProviders(cacheProviders)
+
+      // --- End of provider registration ---
+  }
 ```
+
+
 
 #### Advanced Usage
 
-Suppose you have two different modules A and B, where module B has a method called `testB`. You can replace `dtb` with your own custom keyword `b` and prevent modules that haven't imported B from using that method:
+Suppose you have two modules, A and B, and module B has a method called ``testB``. You can replace the ``dtb`` keyword with your own ``b``, so that modules which do not import B cannot use that method:
 
 ```swift
 // In project B
@@ -216,23 +200,65 @@ UIView().dtb.testB()  // OK
 UIView().dtb.testB()  // fatal error.
 ```
 
-I recommend reading the detailed explanation in the [wiki](https://github.com/darkThanBlack/DTBKit/wiki) and taking action only after fully understanding the source code.
+You are advised to read the detailed explanation in the [wiki](https://github.com/darkThanBlack/DTBKit/wiki) and act only after fully understanding the source code.
 
 
 
-## LLM
+## Misc
 
-The markdown files in the root directory focus more on feature development usage. Please have AI read the specified LLM-friendly documentation.
+#### Running the Example
+
+Make sure you have
+
+* installed [XcodeGen ~> 2.41.0](https://github.com/yonaskolb/XcodeGen), used to generate ``*.xcodeproj`` files
+* installed [CocoaPods ~> 1.15.2](https://cocoapods.org/)
+
+In the ``Example`` directory, run the following in order:
+
+`````shell
+# Example.xcodeproj will be created.
+xcodegen
+# Link to development pods.
+pod install
+`````
 
 
 
-## Change Log
+#### Running Unit Tests
 
-> Update: 2025/12/11    Clear README.md.
+Using Xcode 16.3 and the Example project as an example, you can
+
+* add and select ``DTBKit`` in ``Manage Schemes...``
+* press ``Command + B`` to build the ``DTBKit`` project
+* press ``Command + U`` to run the tests
+* view the test report in the ``Reports`` tab (``Command + 9``)
+* code coverage must be enabled manually in ``Edit Scheme - Test - Options - Code Coverage - Gather coverage for...``
+
+Looking at the Example project's Podfile, you can see that CocoaPods-mode unit tests are already supported:
+
+```ruby
+pod 'DTBKit/Basic', :testspecs => ['Tests']
+```
+
+So if your main project integrates through CocoaPods, you can also complete testing in your main project.
+
+Export JSON:
+
+`````shell
+# Show in finder first
+xcrun xccov view --report --json "/Users/admin/Library/Developer/Xcode/DerivedData/CodeCoverage-fvpfpntmluthmyemiuyedoekllue/Logs/Test/Test-DTBKit_Basic-2026.08.11_18-01-44-+0800.xcresult" > /tmp/coverage.json 2>/dev/null
+`````
+
+
+
+## Changelog
+
+> Update: 2026/12/02   Refactor with provider.
+>
+> Update: 2025/12/11   Clear README.md.
 >
 > Update: 2024/08/14    Add sample codes for custom namespace.
 >
 > Update: 2024/09/20    Add Carthage / SwiftPM support.
 >
 > Update: 2024/09/21    Deploy jazzy docs on gh-pages.
-
