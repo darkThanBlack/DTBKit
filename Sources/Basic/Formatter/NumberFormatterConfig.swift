@@ -253,7 +253,7 @@ extension DTB {
         ///
         /// 线程安全：`DTB.app` 有锁
         public func make() -> NumberFormatter {
-            let cacheKey = DTB.ConstKey<[NumberFormatterConfig: NumberFormatter]>("dtb.formatter.number.cache", useLock: true)
+            let cacheKey = DTB.ConstKey<[NumberFormatterConfig: NumberFormatter]>("dtb.formatter.number.cache")
             var cache = DTB.app.get(cacheKey) ?? [:]
             if let cached = cache[self] {
                 return cached

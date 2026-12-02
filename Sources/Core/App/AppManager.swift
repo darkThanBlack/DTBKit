@@ -20,58 +20,39 @@ extension DTB {
         public static let shared = AppManager()
         private init() {}
         
-        ///
         private var memory: [String: Any] = [:]
         
-        ///
         private var weakMemory: [String: DTB.Weaker<AnyObject>] = [:]
         
-        ///
         private let mLock = NSLock()
         
-        ///
         private let wLock = NSLock()
         
-        /// 从一个被单例持有的字典中读取数据，是否加锁取决于 ``key.useLock`` 参数。
+        /// Read data from a dictionary owned by a singleton.
         ///
-        /// Read data from a dictionary owned by a singleton, do lock when ``key.useLock``.
+        /// 从单例持有的字典中读取数据。
         @inline(__always)
         public func get<Value>(_ key: DTB.ConstKey<Value>) -> Value? {
-            guard key.useLock_ else {
-                return memory[key.key_] as? Value
-            }
             mLock.lock()
             defer { mLock.unlock() }
             return memory[key.key_] as? Value
         }
         
-        /// 向一个被单例持有的字典中写入数据，是否加锁取决于 ``key.useLock`` 参数。
+        /// Write data to a dictionary owned by a singleton.
         ///
-        /// Write data from a dictionary owned by a singleton, do lock when ``key.useLock``.
+        /// 向单例持有的字典中写入数据，传 nil 表示移除。
         @inline(__always)
         public func set<Value>(_ value: Value?, key: DTB.ConstKey<Value>) {
-            guard key.useLock_ else {
-                memory[key.key_] = value
-                return
-            }
             mLock.lock()
             defer { mLock.unlock() }
             memory[key.key_] = value
         }
         
-        /// 从一个被单例持有的字典中读取弱引用对象，是否加锁取决于 ``key.useLock`` 参数。
+        /// Read weak wrapped data from a dictionary owned by a singleton.
         ///
-        /// Read weak wrapped data from a dictionary owned by a singleton, do lock when ``key.useLock``.
+        /// 从单例持有的字典中读取弱引用对象，对象已释放时顺手清掉该 key。
         @inline(__always)
         public func getWeak<Value: AnyObject>(_ key: DTB.ConstKey<Value>) -> Value? {
-            guard key.useLock_ else {
-                if let result = weakMemory[key.key_]?.value as? Value {
-                    return result
-                } else {
-                    weakMemory[key.key_] = nil
-                    return nil
-                }
-            }
             wLock.lock()
             defer { wLock.unlock() }
             if let result = weakMemory[key.key_]?.value as? Value {
@@ -82,15 +63,11 @@ extension DTB {
             }
         }
         
-        /// 向一个被单例持有的字典中写入弱引用对象，是否加锁取决于 ``key.useLock`` 参数。
+        /// Write weak wrapped data to a dictionary owned by a singleton.
         ///
-        /// Write weak wrapped data from a dictionary owned by a singleton, do lock when ``key.useLock``.
+        /// 向单例持有的字典中写入弱引用对象。
         @inline(__always)
         public func setWeak<Value: AnyObject>(_ value: Value?, key: DTB.ConstKey<Value>) {
-            guard key.useLock_ else {
-                weakMemory[key.key_] = DTB.Weaker(value)
-                return
-            }
             wLock.lock()
             defer { wLock.unlock() }
             weakMemory[key.key_] = DTB.Weaker(value)

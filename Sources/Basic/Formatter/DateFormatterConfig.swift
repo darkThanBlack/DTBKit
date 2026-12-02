@@ -158,7 +158,7 @@ extension DTB {
         ///
         /// 线程安全：`DTB.app` 有锁
         public func make() -> DateFormatter {
-            let cacheKey = DTB.ConstKey<[DateFormatterConfig: DateFormatter]>("dtb.formatter.date.cache", useLock: true)
+            let cacheKey = DTB.ConstKey<[DateFormatterConfig: DateFormatter]>("dtb.formatter.date.cache")
             var cache = DTB.app.get(cacheKey) ?? [:]
             if let cached = cache[self] {
                 return cached

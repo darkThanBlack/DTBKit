@@ -179,16 +179,6 @@ final class CoreTests: XCTestCase {
 
         XCTAssertEqual(stringKey.key_, "string_key")
         XCTAssertEqual(intKey.key_, "int_key")
-        XCTAssertTrue(stringKey.useLock_)
-        XCTAssertTrue(intKey.useLock_)
-
-        // 禁用锁的 key
-        let noLockKey = DTB.ConstKey<String>("no_lock_key", useLock: false)
-        XCTAssertFalse(noLockKey.useLock_)
-
-        // 启用锁的 key
-        let lockKey = DTB.ConstKey<String>("lock_key", useLock: true)
-        XCTAssertTrue(lockKey.useLock_)
     }
     
     /// AppManager 内存管理测试
@@ -201,8 +191,6 @@ final class CoreTests: XCTestCase {
         
         let weakKey = DTB.ConstKey<TestClass>("weak_key")
         let strongKey = DTB.ConstKey<TestClass>("strong_key")
-        let weakNoLockKey = DTB.ConstKey<TestClass>("weak_no_lock_key", useLock: false)
-        let strongNoLockKey = DTB.ConstKey<TestClass>("strong_no_lock_key", useLock: false)
         
         // 字符串存储
         DTB.app.set("test_value", key: stringKey)
@@ -221,11 +209,6 @@ final class CoreTests: XCTestCase {
         XCTAssertEqual(DTB.app.get(strongKey), testObject)
         DTB.app.set(nil, key: strongKey)
         XCTAssertNil(DTB.app.get(strongKey))
-        // 无锁版本
-        DTB.app.set(testObject, key: strongNoLockKey)
-        XCTAssertEqual(DTB.app.get(strongNoLockKey), testObject)
-        DTB.app.set(nil, key: strongNoLockKey)
-        XCTAssertNil(DTB.app.get(strongNoLockKey))
         
         // 相同 rawValue 的 key 会造成覆盖
         let anotherStringKey = DTB.ConstKey<String>("test_string")
@@ -236,20 +219,15 @@ final class CoreTests: XCTestCase {
         DTB.app.setWeak(testObject, key: weakKey)
         XCTAssertNotNil(DTB.app.getWeak(weakKey))
         XCTAssertEqual(DTB.app.getWeak(weakKey)?.name, "weak_test")
-        // 无锁版本
-        DTB.app.setWeak(testObject, key: weakNoLockKey)
-        XCTAssertNotNil(DTB.app.getWeak(weakNoLockKey))
-        XCTAssertEqual(DTB.app.getWeak(weakNoLockKey)?.name, "weak_test")
         
         // 释放对象后，取值应该立即为空
         testObject = nil
         XCTAssertNil(DTB.app.getWeak(weakKey))
-        XCTAssertNil(DTB.app.getWeak(weakNoLockKey))
     }
     
     /// AppManager 线程安全测试
     func testAppManagerStorageLock() throws {
-        let lockedKey = DTB.ConstKey<TestClass>("locked_key", useLock: true)
+        let lockedKey = DTB.ConstKey<TestClass>("locked_key")
 
         // 基本功能测试
         let testObj1 = TestClass(name: "locked_test")
@@ -315,7 +293,7 @@ final class CoreTests: XCTestCase {
         }
         
         // 弱引用并发测试
-        let weakLockedKey = DTB.ConstKey<TestClass>("weak_locked_key", useLock: true)
+        let weakLockedKey = DTB.ConstKey<TestClass>("weak_locked_key")
         let weakConcurrentExpectation = expectation(description: "Weak reference concurrent operations")
         weakConcurrentExpectation.expectedFulfillmentCount = 50
         
@@ -404,21 +382,9 @@ final class CoreTests: XCTestCase {
     
     private let plan_performance_count: Int = 100000
     
-    /// 0.048 sec.
-    func testAppManagerStorageNoLockPerformance() throws {
-        let nonLockKey = DTB.ConstKey<String>("non_lock_key", useLock: false)
-        measure {
-            // 测试无锁版本（作为 baseline）
-            for i in 0..<plan_performance_count {
-                DTB.app.set("performance_test_\(i)", key: nonLockKey)
-                _ = DTB.app.get(nonLockKey)
-            }
-        }
-    }
-    
     /// 0.053 sec.
     func testAppManagerStorageLockPerformance() throws {
-        let lockKey = DTB.ConstKey<String>("locked_key", useLock: true)
+        let lockKey = DTB.ConstKey<String>("locked_key")
         measure {
             // 测试加锁版本
             for i in 0..<plan_performance_count {
